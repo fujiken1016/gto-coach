@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>クラップスの確率と控除率｜パスライン勝率49.29%・控除率1.41%</title>
+<meta name="description" content="クラップスのパスラインは勝率49.29%・控除率1.41%（ドントパスは1.36%）。オッズ10倍込みで0.18%。100ラウンドで合計がプラスなのは40.5%（オッズなし）。1ハンドの平均は8.53ロール。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/craps">
+<meta property="og:title" content="クラップスの確率と控除率｜パスライン勝率49.29%・控除率1.41%">
+<meta property="og:image" content="https://shoubu-lab.com/og_craps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_craps.jpg">
+<meta property="og:description" content="クラップスのパスラインは勝率49.29%・控除率1.41%（ドントパスは1.36%）。オッズ10倍込みで0.18%。100ラウンドで合計がプラスなのは40.5%（オッズなし）。1ハンドの平均は8.53ロール。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/craps">
+<meta property="og:site_name" content="GTO Coach">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"クラップスの確率と控除率｜パスライン勝率49.29%・控除率1.41%","description":"クラップスのパスラインは勝率49.29%・控除率1.41%（ドントパスは1.36%）。オッズ10倍込みで0.18%。100ラウンドで合計がプラスなのは40.5%（オッズなし）。1ハンドの平均は8.53ロール。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/craps","inLanguage":"ja","datePublished":"2026-11-29T13:30:00+09:00","dateModified":"2026-11-29T13:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"クラップスの確率","item":"https://shoubu-lab.com/betting/craps"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+/* /betting/craps 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ クラップスの確率</div>
+<h1>クラップスの確率は？パスラインの勝率、賭け方別の控除率、100ラウンド続けた結果まで</h1>
+<figure class="eye"><img src="/betting/img/dice-1024.webp" srcset="/betting/img/dice-640.webp 640w, /betting/img/dice-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="転がるサイコロのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+クラップスのパスラインは、49.29%で勝ち、控除率は1.41%です（全部の場合を数えた厳密値）。オッズを付けると賭け金全体の控除率は下がり、10倍なら0.18%です。<b>ただし、オッズを付けても1ラウンドの期待損失（0.0141単位）は変わりません。</b>この記事は、確率の計算を確かめるための解説です。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">クラップスの確率の結論</a></li>
+<li><a href="#h-pass">パスラインはなぜ49.29%か</a></li>
+<li><a href="#h-edge">賭け方ごとの控除率</a></li>
+<li><a href="#h-odds">オッズを付けると、何が変わるか</a></li>
+<li><a href="#h-100">100ラウンド続けたら、合計はどうなるか</a></li>
+<li><a href="#h-len">1ラウンド・1ハンドは何ロールか</a></li>
+<li><a href="#h-rule">数えたルール</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">クラップスの確率の結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">49.29%</p><p class="tt">パスラインが勝つ確率（1ラウンドあたり）</p></div><div class="tl"><p class="tn">1.41%</p><p class="tt">パスラインの控除率</p></div><div class="tl"><p class="tn">0.18%</p><p class="tt">オッズ10倍を使ったときの、賭け金全体の控除率</p></div><figcaption>2個のサイコロの全36通りから、1ラウンドが終わるまでの全部の場合を分数で数えた厳密値です。</figcaption></figure>
+<ul>
+<li><b>パスラインが勝つのは49.29%、負けるのは50.71%です。</b>控除率は1.41%（7/495）で、ドントパス（12は引き分け）は1.36%です。</li>
+<li><b>プレイス6・8は1.52%、プレイス5・9は4.00%、エニー7は16.67%です。</b>パスラインより高い賭けが多くなります。</li>
+<li><b>オッズ10倍を付けると、賭け金全体の控除率は0.18%まで下がります。</b>でも、1ラウンドの期待損失は、パスライン1単位あたり0.0141単位のままです。</li>
+<li>100ラウンド続けたあとに、合計がプラスなのは、オッズなしで40.5%、オッズ3倍で48.2%です。</li>
+</ul>
+<p>※賭け金は仮想の単位です。タイは「勝ちでも負けでもない」引き分けで、返却されます。</p>
+
+<h2 id="h-pass">パスラインはなぜ49.29%か</h2>
+<p>先に用語です。最初の1投を「カムアウト」と呼び、7か11なら勝ち、2・3・12なら負けです。ほかの目が出たらその目が「ポイント」になり、7より先に同じ目が出れば勝ちです。「オッズ」は、ポイントが立ってから足せる上乗せ賭けで、配当は損得なしの比率です。</p>
+<p><b>パスラインは、最初の1回で決まる確率が3分の1、残り3分の2は「ポイント」を決めてから勝負します。</b>ポイントが立ったら、同じ数字を7より先に出せれば勝ちです。</p>
+<div class="tablebox fit"><table><caption>パスラインの1ラウンドの結果</caption><thead><tr><th scope="col">最初の出目</th><th scope="col">確率</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">7か11</th><td>22.2%</td><td>勝ち</td></tr><tr><th scope="row">2・3・12</th><td>11.1%</td><td>負け</td></tr><tr><th scope="row">4・5・6・8・9・10</th><td>66.7%</td><td>同じ数字が先なら勝ち（27.1%）／7が先なら負け（39.6%）</td></tr></tbody></table></div>
+<p>※最初の出目の確率は、2個のサイコロの36通りのうち、7が6通り、11が2通り、2・3・12が合わせて4通りです。ポイントの出方は、4と10が3通り、5と9が4通り、6と8が5通りです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">カムアウトで勝ち（7・11）</p><div class="br2"><span class="bl2">勝ち</span><span class="bt2x"><i style="width:44.44%"></i></span><span class="bv2">22.2%</span></div></div><div class="bg2"><p class="bn2">ポイントを決めて勝ち</p><div class="br2"><span class="bl2">勝ち</span><span class="bt2x"><i style="width:54.14%"></i></span><span class="bv2">27.1%</span></div></div><div class="bg2"><p class="bn2">カムアウトで負け（2・3・12）</p><div class="br2"><span class="bl2">負け</span><span class="bt2x"><i style="width:22.22%"></i></span><span class="bv2">11.1%</span></div></div><div class="bg2"><p class="bn2">ポイントを決められず負け（7）</p><div class="br2"><span class="bl2">負け</span><span class="bt2x"><i style="width:79.19%"></i></span><span class="bv2">39.6%</span></div></div><figcaption>※パスライン1ラウンドの結果の内訳。バーは50%を満点とした長さです。勝ちの合計は49.29%、負けの合計は50.71%です。</figcaption></figure>
+<p>ポイントが立った後の勝率は、数字によって違います。数字が出やすいほど、7より先に出る確率が高くなります。</p>
+<div class="tablebox fit"><table><caption>ポイントが立ったあとに、ポイントが7より先に出る確率</caption><thead><tr><th scope="col">ポイント</th><th scope="col">成立確率</th><th scope="col">勝つ確率</th><th scope="col">通算勝率</th></tr></thead><tbody><tr><th scope="row">4</th><td>8.3%</td><td>33.3%</td><td>2.8%</td></tr><tr><th scope="row">5</th><td>11.1%</td><td>40.0%</td><td>4.4%</td></tr><tr><th scope="row">6</th><td>13.9%</td><td>45.5%</td><td>6.3%</td></tr><tr><th scope="row">8</th><td>13.9%</td><td>45.5%</td><td>6.3%</td></tr><tr><th scope="row">9</th><td>11.1%</td><td>40.0%</td><td>4.4%</td></tr><tr><th scope="row">10</th><td>8.3%</td><td>33.3%</td><td>2.8%</td></tr></tbody></table></div>
+<ul>
+<li>ポイントが6か8だと、勝つ確率は45.5%で、いちばん高くなります（出方が5通り、7は6通り）。</li>
+<li>ポイントが4か10だと、勝つ確率は33.3%で、いちばん低くなります（出方が3通り、7は6通り）。</li>
+<li>全部を足すと、勝つ確率は22.22%＋27.07%＝49.29%（244/495）です。</li>
+</ul>
+
+<h2 id="h-edge">賭け方ごとの控除率</h2>
+<p><b>パスラインは1.41%、ドントパスは1.36%で、クラップスの賭けの中でもっとも低い部類です。</b>ほかの賭けは、1.52%から16.67%まであります。</p>
+<div class="tablebox fit"><table><caption>賭け方別の控除率（賭けが決着する1回あたり）</caption><thead><tr><th scope="col">賭け方</th><th scope="col">配当</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">パスライン</th><td>1:1</td><td>1.41%</td></tr><tr><th scope="row">ドントパス</th><td>1:1</td><td>1.36%</td></tr><tr><th scope="row">プレイス6・8</th><td>7:6</td><td>1.52%</td></tr><tr><th scope="row">フィールド（12が3倍）</th><td>1:1（12は3:1）</td><td>2.78%</td></tr><tr><th scope="row">プレイス5・9</th><td>7:5</td><td>4.00%</td></tr><tr><th scope="row">フィールド（12が2倍）</th><td>1:1（2・12は2:1）</td><td>5.56%</td></tr><tr><th scope="row">プレイス4・10</th><td>9:5</td><td>6.67%</td></tr><tr><th scope="row">ビッグ6・8</th><td>1:1</td><td>9.09%</td></tr><tr><th scope="row">ハード6・8</th><td>9:1</td><td>9.09%</td></tr><tr><th scope="row">ハード4・10</th><td>7:1</td><td>11.11%</td></tr><tr><th scope="row">エニークラップス</th><td>7:1</td><td>11.11%</td></tr><tr><th scope="row">11（ヨー）</th><td>15:1</td><td>11.11%</td></tr><tr><th scope="row">2または12</th><td>30:1</td><td>13.89%</td></tr><tr><th scope="row">エニー7</th><td>4:1</td><td>16.67%</td></tr></tbody></table></div>
+<p>※控除率＝その賭けが1回決着するときの、期待収支のマイナス分です。ドントパスは、12を引き分けとして数えました。フィールドは、（　）の中が12の配当で、カジノによって違います（2倍と3倍）。プレイス・ビッグ・ハードウェイ・プロポジションは、決着するまでの回数が賭けによって違います。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">パスライン</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:8.32%"></i></span><span class="bv2">1.41%</span></div></div><div class="bg2"><p class="bn2">ドントパス</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:8.02%"></i></span><span class="bv2">1.36%</span></div></div><div class="bg2"><p class="bn2">プレイス6・8</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:8.91%"></i></span><span class="bv2">1.52%</span></div></div><div class="bg2"><p class="bn2">プレイス5・9</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:23.53%"></i></span><span class="bv2">4.00%</span></div></div><div class="bg2"><p class="bn2">プレイス4・10</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:39.22%"></i></span><span class="bv2">6.67%</span></div></div><div class="bg2"><p class="bn2">ビッグ6・8</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:53.48%"></i></span><span class="bv2">9.09%</span></div></div><div class="bg2"><p class="bn2">ハード4・10</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:65.36%"></i></span><span class="bv2">11.11%</span></div></div><div class="bg2"><p class="bn2">エニー7</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:98.04%"></i></span><span class="bv2">16.67%</span></div></div><figcaption>※控除率の比較。バーは17%を満点とした長さです。パスラインとドントパスは、他の賭けよりずっと低くなります。</figcaption></figure>
+<ul>
+<li>プレイス6・8（1.52%）は、パスラインに近い値で、ほかのプレイスより低くなります。</li>
+<li>フィールドは、12が3倍なら2.78%、2倍なら5.56%です。同じ賭けでも、配当の違いで2倍になります。</li>
+<li>1回のサイコロで決まるエニー7（16.67%）や2・12（13.89%）は、高い控除率です。</li>
+</ul>
+
+<h2 id="h-odds">オッズを付けると、何が変わるか</h2>
+<p><b>オッズ倍率を上げると、賭け金全体の控除率は下がりますが、1ラウンドの期待損失は変わりません。</b>オッズは、真のオッズ（損も得もない配当）で払われる賭けなので、それ自体の控除率は0%です。</p>
+<div class="tablebox fit"><table><caption>パスラインにオッズ（真のオッズでの上乗せ賭け）を付けたときの控除率</caption><thead><tr><th scope="col">オッズ</th><th scope="col">総控除率</th><th scope="col">期待損失</th><th scope="col">賭け金計</th></tr></thead><tbody><tr><th scope="row">なし</th><td>1.414%</td><td>0.0141単位</td><td>1単位</td></tr><tr><th scope="row">1倍</th><td>0.848%</td><td>0.0141単位</td><td>2単位</td></tr><tr><th scope="row">2倍</th><td>0.606%</td><td>0.0141単位</td><td>3単位</td></tr><tr><th scope="row">3倍</th><td>0.471%</td><td>0.0141単位</td><td>4単位</td></tr><tr><th scope="row">5倍</th><td>0.326%</td><td>0.0141単位</td><td>6単位</td></tr><tr><th scope="row">10倍</th><td>0.184%</td><td>0.0141単位</td><td>11単位</td></tr></tbody></table></div>
+<p>※総控除率は、賭け金全体にかかる控除率です。期待損失は、パスライン1単位あたりの1ラウンドの値です。賭け金の合計は、ポイントが立ったときの、パスライン＋オッズです。控除率＝パスラインの期待損失（0.0141単位）÷（パスライン1単位＋ポイントが立つ確率2/3×オッズ倍率）。ポイントが立たないラウンドでは、オッズを賭けられません。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">オッズなし</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:94.28%"></i></span><span class="bv2">1.41%</span></div></div><div class="bg2"><p class="bn2">オッズ1倍</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:56.57%"></i></span><span class="bv2">0.85%</span></div></div><div class="bg2"><p class="bn2">オッズ2倍</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:40.40%"></i></span><span class="bv2">0.61%</span></div></div><div class="bg2"><p class="bn2">オッズ3倍</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.43%"></i></span><span class="bv2">0.47%</span></div></div><div class="bg2"><p class="bn2">オッズ5倍</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:21.76%"></i></span><span class="bv2">0.33%</span></div></div><div class="bg2"><p class="bn2">オッズ10倍</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:12.30%"></i></span><span class="bv2">0.18%</span></div></div><figcaption>※賭け金全体にかかる控除率。バーは1.5%を満点とした長さです。倍率を上げるほど、控除率の数字は下がります。</figcaption></figure>
+<ul>
+<li>オッズ10倍の控除率0.184%は、パスライン単独（1.414%）の約7.7分の1です。</li>
+<li>ただし、賭け金の総額が増えるので、1ラウンドの期待損失は、どの倍率でも0.0141単位です。</li>
+<li>倍率が高いほど、1ラウンドの勝ち負けの大きさ（ばらつき）が増えます。次の章で、100ラウンドの結果を見ます。</li>
+</ul>
+
+<h2 id="h-100">100ラウンド続けたら、合計はどうなるか</h2>
+<p><b>オッズなしで100ラウンド続けた終わりに、合計がプラスなのは40.5%、マイナスなのは51.7%です。</b>オッズを付けると、ばらつきが約3.8倍（3倍オッズ）になります。</p>
+<div class="tablebox"><table><caption>パスラインを100ラウンド続けたあとの合計（パスライン1単位。ポイントが立てばオッズも賭ける）</caption><thead><tr><th scope="col">オッズ</th><th scope="col">合計がプラス</th><th scope="col">ちょうど0</th><th scope="col">合計がマイナス</th><th scope="col">平均の収支（単位）</th><th scope="col">ばらつき（標準偏差）</th><th scope="col">+20単位以上</th><th scope="col">−20単位以下</th></tr></thead><tbody><tr><th scope="row">なし</th><td>40.5%</td><td>7.9%</td><td>51.7%</td><td>−1.41</td><td>10.0</td><td>2.0%</td><td>3.9%</td></tr><tr><th scope="row">1倍</th><td>46.8%</td><td>0.2%</td><td>53.0%</td><td>−1.41</td><td>18.9</td><td>13.0%</td><td>16.4%</td></tr><tr><th scope="row">3倍</th><td>48.2%</td><td>0.1%</td><td>51.7%</td><td>−1.41</td><td>38.4</td><td>28.8%</td><td>31.7%</td></tr><tr><th scope="row">10倍</th><td>49.0%</td><td>0.4%</td><td>50.7%</td><td>−1.41</td><td>108.1</td><td>42.0%</td><td>43.7%</td></tr></tbody></table></div>
+<p>※パスライン1単位。ポイントが立てば、倍率ぶんのオッズも賭けます。オッズの配当は、4・10は2:1、5・9は3:2、6・8は6:5です。ばらつきは、100ラウンドの合計の標準偏差（単位）です。各ラウンドが独立という前提で、全部の場合を数えました。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">オッズなし</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:40.45%"></i></span><span class="bv2">40.5%</span></div></div><div class="bg2"><p class="bn2">オッズ1倍</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:46.80%"></i></span><span class="bv2">46.8%</span></div></div><div class="bg2"><p class="bn2">オッズ3倍</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:48.23%"></i></span><span class="bv2">48.2%</span></div></div><div class="bg2"><p class="bn2">オッズ10倍</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:48.96%"></i></span><span class="bv2">49.0%</span></div></div><figcaption>※100ラウンド続けた終わりに、合計がプラスになっている確率。バーは0〜100%。</figcaption></figure>
+<ul>
+<li>平均の収支は、どの倍率でも−1.41単位です。オッズが期待損失を変えないためです。</li>
+<li>オッズ10倍だと、ばらつきが108.1単位です。+20単位以上は42.0%、−20単位以下は43.7%と、どちらにも大きく動きます。</li>
+<li>オッズなしでは、ちょうど0で終わる確率が7.9%あります。勝ち負けの数が同じなら、0になります。</li>
+</ul>
+<p>500ラウンドまで続けると、さらにマイナス側へ寄ります。</p>
+<div class="tablebox fit"><table><caption>500ラウンド続けたあとの合計</caption><thead><tr><th scope="col">オッズ</th><th scope="col">プラス</th><th scope="col">マイナス</th><th scope="col">平均</th><th scope="col">ばらつき</th></tr></thead><tbody><tr><th scope="row">なし</th><td>35.9%</td><td>60.7%</td><td>−7.07</td><td>22.4</td></tr><tr><th scope="row">3倍</th><td>46.6%</td><td>53.4%</td><td>−7.07</td><td>85.9</td></tr></tbody></table></div>
+<p>※500ラウンド続けて合計がプラスになるのは、オッズなしで35.9%、3倍で46.6%です。ラウンド数が増えるほど、期待損失（−7.07単位）の影響が大きくなります。</p>
+<p>勝ち越しの確率を、勝つ確率と回数を変えて数えるには、<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>が使えます。</p>
+
+<h2 id="h-len">1ラウンド・1ハンドは何ロールか</h2>
+<p><b>1ラウンドの平均は3.38ロール、シューター（サイコロを振る人）が7アウトするまでの1ハンドは平均8.53ロールです。</b>半分のハンドは、6ロール以内に終わります。</p>
+<div class="tablebox fit"><table><caption>1ラウンドとハンド（シューターが7アウトするまで）の長さ</caption><thead><tr><th scope="col">長さ</th><th scope="col">目安</th></tr></thead><tbody><tr><th scope="row">1ラウンドの平均ロール数</th><td>3.376回</td></tr><tr><th scope="row">1ロールで終わるラウンド</th><td>33.3%</td></tr><tr><th scope="row">10ロールを超えるラウンド</th><td>3.5%</td></tr><tr><th scope="row">1ハンドの平均ロール数</th><td>8.53回</td></tr><tr><th scope="row">1ハンド：半分が終わるロール数</th><td>6回</td></tr><tr><th scope="row">1ハンド：90%が終わるロール数</th><td>17回</td></tr><tr><th scope="row">20ロール以上続くハンド</th><td>7.3%</td></tr><tr><th scope="row">50ロール以上続くハンド</th><td>0.09%</td></tr></tbody></table></div>
+<p>※1ラウンドは、パスラインが決着するまで。1ハンドは、シューターがサイコロを振り始めてから、ポイントが立っている間に7を出す（7アウト）までです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">2ロール以内</p><div class="br2"><span class="bl2">ハンド</span><span class="bt2x"><i style="width:11.11%"></i></span><span class="bv2">11.1%</span></div></div><div class="bg2"><p class="bn2">5ロール以内</p><div class="br2"><span class="bl2">ハンド</span><span class="bt2x"><i style="width:42.39%"></i></span><span class="bv2">42.4%</span></div></div><div class="bg2"><p class="bn2">20ロール以上</p><div class="br2"><span class="bl2">ハンド</span><span class="bt2x"><i style="width:7.29%"></i></span><span class="bv2">7.3%</span></div></div><figcaption>※シューターが7アウト（ポイントが立っている間に7）になるまでのロール数。バーは0〜100%。</figcaption></figure>
+<ul>
+<li>ハンドが20ロール以上続くのは7.3%、50ロール以上は0.09%です。長いハンドは、めったにありません。</li>
+<li>11.1%のハンドは、最初の2ロール以内に終わります（ポイントが立ってすぐ7が出る場合です）。</li>
+<li>連敗や連勝の確率は、<a href="/betting/renpai">連敗確率の計算機</a>で、勝つ確率を入れて数えられます。</li>
+</ul>
+
+<h2 id="h-rule">数えたルール</h2>
+<p><b>数えたのは、カジノで一般的なクラップス（パスライン・ドントパス・オッズ・フィールド・プレイスなど）です。</b>2個のサイコロの和で、勝ち負けが決まります。</p>
+<ol>
+<li>最初の1回（カムアウトロール）で、7か11が出ればパスラインの勝ち、2・3・12なら負けです。</li>
+<li>それ以外（4・5・6・8・9・10）が出たら、その数字がポイントになります。</li>
+<li>ポイントが立ったら、そのポイントが7より先に出れば勝ち、7が先に出れば負けです（7アウト）。</li>
+<li>ドントパスは、パスラインの逆です。12が最初に出たときは引き分けになります。</li>
+</ol>
+<p>※ドントパスで12を引き分けとする方式（バー12）と、2を引き分けとする方式があります。どちらも控除率は同じです。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>各ロールが独立で、サイコロの目が均等に出るという前提です。</li>
+<li>オッズの倍率の上限や、賭けの最低額・最高額は、カジノによって違います。ここでは、全部のポイントで同じ倍率としました（3-4-5倍のような倍率の変動はありません）。</li>
+<li>賭け方の組み合わせ（パスラインとプレイスの併用など）は、含みません。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>賭け方（金額の増やし方）を変えても、期待損失は変わりません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、確かめたこと</h2>
+<p>サイコロの和の36通りから、パスライン・ドントパス・各賭けの勝ち・負けの確率を、分数で数えました。100ラウンドは、1ラウンドの結果の全部の場合を、100回ぶん足し合わせました（畳み込み）。ハンドの長さは、「最初のロール」「ポイントが立っている」の2状態で、ロールごとに確率を更新して数えました。</p>
+<ol>
+<li>パスラインの勝つ確率が244/495、控除率が7/495（1.414%）になりました。公開されている値と同じです。</li>
+<li>公開されている控除率と、主な賭けで一致しました（Wizard of Oddsの表：プレイス6・8は1.52%、エニー7は16.67%など）。オッズ込みの控除率は、1倍から10倍まで、ページの式から出した分数と同じでした。</li>
+<li>ハンドの平均が8.53ロールになりました。サイコロの和の確率から、全部の場合を数えた値です。</li>
+<li>別の方法で数え直しました。C言語で、サイコロを実際に2個振る試行を、パスラインの100ラウンドを900万回（9億ラウンド）、ハンドの長さを9000万回繰り返しました。厳密な値との差は、最大でも標準誤差の1.8倍でした。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Craps Appendix 1」<a href="https://wizardofodds.com/games/craps/appendix/1/">https://wizardofodds.com/games/craps/appendix/1/</a> （各賭けの控除率と、パスラインにオッズを付けたときの控除率の式（1・2・3・5・10倍の値は、この式で計算）。2026年11月29日に確認）</li>
+<li>Wikipedia「Craps」<a href="https://en.wikipedia.org/wiki/Craps">https://en.wikipedia.org/wiki/Craps</a> （各賭けの配当と控除率の一覧。2026年11月29日に確認）</li>
+</ul>
+<p>検索した範囲では、パスラインにオッズを付けたときの100ラウンド・500ラウンドの結果や、ハンドの長さの分布を、1つのページに並べた日本語の表は見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>パスラインは勝率49.29%・控除率1.41%、ドントパスは1.36%です。プロポジション（エニー7など）は、11〜17%です。</li>
+<li>オッズを付けると、賭け金全体の控除率は下がります（10倍で0.18%）が、1ラウンドの期待損失は変わりません。</li>
+<li>100ラウンド続けて合計がプラスなのは、オッズなしで40.5%です。ばらつきは、オッズが大きいほど増えます。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/baccarat">バカラの確率と控除率</a>を開いて、同じ「100回の結果」を、カードのゲームと見比べることです。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">クラップスで、いちばん控除率が低い賭けは？</span><br>パスライン（1.41%）とドントパス（1.36%）が低い部類です。オッズ賭けそのものの控除率は0%ですが、パスライン（かドントパス）を賭けたあとでないと足せません。付けると賭け金全体の控除率は下がり、10倍で0.18%です。どの賭けも平均はマイナスです。</li>
+<li><span class="fq">オッズを付けると、期待損失は減りますか？</span><br>減りません。オッズ自体の控除率は0%ですが、賭け金が増えるので、1ラウンドの期待損失はパスライン1単位あたり0.0141単位のままです。下がるのは、賭け金に対する割合です。</li>
+<li><span class="fq">パスラインを100ラウンド続けると、プラスで終わりますか？</span><br>オッズなしでプラスなのは40.5%で、半分以上はマイナスで終わります。平均は−1.41単位です。</li>
+<li><span class="fq">1回のハンドは、何ロールくらい続きますか？</span><br>平均8.53ロールで、半分は6ロール以内に終わります。20ロール以上続くのは7.3%です。</li>
+<li><span class="fq">この数字で、勝つ賭け方はわかりますか？</span><br>勝つ賭け方は、わかりません。控除率は賭けの種類で1.36%から16.67%まで違いますが、どの賭けでも平均はマイナスです。賭け金の増やし方（金額の変え方）を変えても、期待損失は変わりません。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
