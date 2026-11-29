@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>シックボーの確率と控除率｜大小2.78%・ゾロ目16.2%</title>
+<meta name="description" content="シックボー（サイコロ3個）の控除率を216通りの全数え上げで計算。大・小は2.78%、数字1つは7.87%、ゾロ目指定は16.2%。マカオ式の配当表だと最大47%。100ラウンドで合計がプラスなのは大・小で35.3%。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/sic-bo">
+<meta property="og:title" content="シックボーの確率と控除率｜大小2.78%・ゾロ目16.2%">
+<meta property="og:image" content="https://shoubu-lab.com/og_sic_bo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_sic_bo.jpg">
+<meta property="og:description" content="シックボー（サイコロ3個）の控除率を216通りの全数え上げで計算。大・小は2.78%、数字1つは7.87%、ゾロ目指定は16.2%。マカオ式の配当表だと最大47%。100ラウンドで合計がプラスなのは大・小で35.3%。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/sic-bo">
+<meta property="og:site_name" content="GTO Coach">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"シックボーの確率と控除率｜大小2.78%・ゾロ目16.2%","description":"シックボー（サイコロ3個）の控除率を216通りの全数え上げで計算。大・小は2.78%、数字1つは7.87%、ゾロ目指定は16.2%。マカオ式の配当表だと最大47%。100ラウンドで合計がプラスなのは大・小で35.3%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/sic-bo","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-11-29T15:40:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"シックボーの確率","item":"https://shoubu-lab.com/betting/sic-bo"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+/* /betting/sic-bo 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ シックボーの確率</div>
+<h1>シックボーの確率は？大小・合計・ゾロ目の控除率と、配当表による違い、100ラウンドの結果</h1>
+<figure class="eye"><img src="/betting/img/dice-1024.webp" srcset="/betting/img/dice-640.webp 640w, /betting/img/dice-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="転がるサイコロのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+シックボーの大・小は、3個のサイコロがすべて同じ目（ゾロ目）になると負けなので、当たる確率は48.61%、控除率は2.78%です（216通りを全部数えた厳密値）。<b>同じゲームでも、配当表（イギリス式・マカオ式など、賭けごとの配当の一覧）によって、控除率が大きく違います。</b>ゾロ目を1つ指定する賭けは、イギリス式で16.20%、マカオ式で30.09%です。この記事は、確率の計算を確かめるための解説です。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">シックボーの確率の結論</a></li>
+<li><a href="#h-rule">ルールと、数えた条件</a></li>
+<li><a href="#h-216">216通りと、合計の確率</a></li>
+<li><a href="#h-edge">賭け方ごとの控除率</a></li>
+<li><a href="#h-reg">配当表で何が変わるか</a></li>
+<li><a href="#h-small">大・小は、なぜ48.61%か</a></li>
+<li><a href="#h-sum">合計の賭けは、控除率がどう違うか</a></li>
+<li><a href="#h-100">100ラウンド続けたら、合計はどうなるか</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">シックボーの確率の結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.78%</p><p class="tt">大・小の控除率</p></div><div class="tl"><p class="tn">7.87%</p><p class="tt">数字1つ（1個・2個・3個で1・2・3倍）の控除率</p></div><div class="tl"><p class="tn">16.20%</p><p class="tt">ゾロ目を1つ指定（180倍）の控除率</p></div><figcaption>サイコロ3個の216通りを、全部数えた厳密値です（イギリス式の配当表）。</figcaption></figure>
+<ul>
+<li><b>大・小は48.61%で当たり、控除率は2.78%です。</b>ゾロ目（6通り）が出ると、大も小も負けになるためです。</li>
+<li><b>2つの数字の組（6倍）も、イギリス式なら2.78%です。</b>ただし、マカオ式の5倍では16.67%まで上がります。</li>
+<li>数字1つは7.87%、合計の賭けは7.41〜15.28%、ゾロ目の賭けは13.89〜16.20%です（イギリス式）。</li>
+<li>100ラウンド続けて合計がプラスなのは、大・小で35.3%、ゾロ目指定で37.1%です。</li>
+</ul>
+<p>※賭け金は仮想の単位です。控除率は、賭けが決着する1回あたりの、期待収支のマイナス分です。</p>
+
+<h2 id="h-rule">ルールと、数えた条件</h2>
+<p><b>シックボーは、3個のサイコロを振って、出る目の数や合計に賭けるゲームです。</b>賭けは何個でも同時にできますが、この記事では賭けを1つずつ数えます。</p>
+<ol>
+<li>3個のサイコロは、すべて区別します。出方は6×6×6＝216通りで、どれも同じ確率です。</li>
+<li>「大」は合計11〜17、「小」は合計4〜10です。3個とも同じ目（ゾロ目）が出ると、大も小も負けです。奇数・偶数も同じで、ゾロ目は負けです。</li>
+<li>「数字1つ」は、選んだ数字が1個・2個・3個出ると、それぞれ1倍・2倍・3倍が払われます（イギリス式とマカオ式）。</li>
+<li>「合計」の賭けは、合計がその数字のとき当たりです。ゾロ目でも、合計が合えば当たります（Wizard of Oddsの確率の表の数に合わせました）。</li>
+<li>「2つの数字の組」は、選んだ2つの違う数字が、どちらも出れば当たりです。「ダブル」は、選んだ数字が2個以上出れば当たりです。</li>
+<li>配当は、賭け金のほかに払われる倍率です。ここでは、イギリス式（Wikipediaの英国の表。Wizard of Oddsでは、アトランティックシティの配当です）とマカオ式の2つの配当表で数えました。</li>
+</ol>
+
+<h2 id="h-216">216通りと、合計の確率</h2>
+<p><b>3個のサイコロの合計は、10と11が最も出やすく、それぞれ27通り（12.50%）です。</b>端の4と17は、3通り（1.39%）しかありません。</p>
+<div class="tablebox fit"><table><caption>3個のサイコロの合計と通り数（全216通り）</caption><thead><tr><th scope="col">合計</th><th scope="col">通り数</th><th scope="col">確率</th><th scope="col">ゾロ目を含む通り数</th></tr></thead><tbody><tr><th scope="row">4・17</th><td>3</td><td>1.39%</td><td>0</td></tr><tr><th scope="row">5・16</th><td>6</td><td>2.78%</td><td>0</td></tr><tr><th scope="row">6・15</th><td>10</td><td>4.63%</td><td>1</td></tr><tr><th scope="row">7・14</th><td>15</td><td>6.94%</td><td>0</td></tr><tr><th scope="row">8・13</th><td>21</td><td>9.72%</td><td>0</td></tr><tr><th scope="row">9・12</th><td>25</td><td>11.57%</td><td>1</td></tr><tr><th scope="row">10・11</th><td>27</td><td>12.50%</td><td>0</td></tr></tbody></table></div>
+<p>※合計が4・5・6・7・8・9・10のとき、通り数は3・6・10・15・21・25・27です。合計が11〜17は、21から引いた合計と同じ通り数です（11は10と同じ27通り）。合計3と18は、賭けの対象になりません。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">合計4（と17）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:10.68%"></i></span><span class="bv2">1.39%</span></div></div><div class="bg2"><p class="bn2">合計5（と16）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:21.37%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">合計6（と15）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:35.61%"></i></span><span class="bv2">4.63%</span></div></div><div class="bg2"><p class="bn2">合計7（と14）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:53.42%"></i></span><span class="bv2">6.94%</span></div></div><div class="bg2"><p class="bn2">合計8（と13）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:74.79%"></i></span><span class="bv2">9.72%</span></div></div><div class="bg2"><p class="bn2">合計9（と12）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:89.03%"></i></span><span class="bv2">11.57%</span></div></div><div class="bg2"><p class="bn2">合計10（と11）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:96.15%"></i></span><span class="bv2">12.50%</span></div></div><figcaption>※合計の確率（合計11〜17は、21から引いた合計と同じ）。バーは13%を満点とした長さです。真ん中の10・11が最も出やすく、12.50%です。</figcaption></figure>
+<ul>
+<li>ゾロ目は216通りのうち6通り（2.78%）です。合計6（2-2-2）と合計9（3-3-3）には、ゾロ目が1通りずつ含まれます。</li>
+<li>数字を1つ選ぶと、その数字が0個出るのが125通り、1個が75通り、2個が15通り、3個が1通りです（合計216通り）。</li>
+</ul>
+
+<h2 id="h-edge">賭け方ごとの控除率</h2>
+<p><b>控除率がもっとも低いのは大・小・奇数・偶数と、2つの数字の組（イギリス式の6倍）で、どれも2.78%です。</b>ゾロ目やダブルの賭けは、13.89〜18.52%になります。</p>
+<div class="tablebox fit"><table><caption>賭け方別の控除率（各欄は上が配当、下が控除率）</caption><thead><tr><th scope="col">賭け方</th><th scope="col">確率</th><th scope="col">イギリス式</th><th scope="col">マカオ式</th></tr></thead><tbody><tr><th scope="row">大・小（小）</th><td>48.61%</td><td>1倍<br>2.78%</td><td>1倍<br>2.78%</td></tr><tr><th scope="row">奇数・偶数（偶数）</th><td>48.61%</td><td>1倍<br>2.78%</td><td>1倍<br>2.78%</td></tr><tr><th scope="row">数字1つ（例：1）</th><td>42.13%</td><td>1・2・3倍<br>7.87%</td><td>1・2・3倍<br>7.87%</td></tr><tr><th scope="row">2つの数字の組（例：1と2）</th><td>13.89%</td><td>6倍<br>2.78%</td><td>5倍<br>16.67%</td></tr><tr><th scope="row">ダブルを指定（例：1が2個以上）</th><td>7.41%</td><td>10倍<br>18.52%</td><td>8倍<br>33.33%</td></tr><tr><th scope="row">どれかのゾロ目</th><td>2.78%</td><td>30倍<br>13.89%</td><td>24倍<br>30.56%</td></tr><tr><th scope="row">ゾロ目を指定（例：1-1-1）</th><td>0.46%</td><td>180倍<br>16.20%</td><td>150倍<br>30.09%</td></tr></tbody></table></div>
+<p>※この表の控除率は、Wizard of Odds・Wikipediaの表（2026年11月29日に確認）と、全部の賭けで一致しました。数字1つの配当は、イギリス式・マカオ式とも、1個1倍・2個2倍・3個3倍です（オーストラリア式などは、3個で12倍など別の表です）。当たる確率は、イギリス式の賭けで、2つの数字の組が13.89%（30通り）、ダブルが7.41%（16通り）、どれかのゾロ目が2.78%（6通り）、ゾロ目指定が0.46%（1通り）です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">大・小</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">2つの数字の組</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">数字1つ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">7.87%</span></div></div><div class="bg2"><p class="bn2">合計7</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">9.72%</span></div></div><div class="bg2"><p class="bn2">どれかのゾロ目</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">13.89%</span></div></div><div class="bg2"><p class="bn2">ゾロ目を指定</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">16.20%</span></div></div><div class="bg2"><p class="bn2">ダブルを指定</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">18.52%</span></div></div><figcaption>※イギリス式の配当表での控除率の比較。バーは20%を満点とした長さです。大・小と2つの数字の組が最も低く、2.78%です。</figcaption></figure>
+<ul>
+<li>数字1つは、当たる確率が42.13%（91通り）で、3個出たときだけ3倍です。控除率は7.87%になります。</li>
+<li>どれかのゾロ目（30倍）は、6通りが当たりで、控除率は13.89%です。特定のゾロ目（180倍）は、当たる確率が0.46%で、控除率は16.20%です。</li>
+<li>ダブルは、選んだ数字が2個以上（16通り）で当たります。配当が10倍だと控除率は18.52%、マカオ式の8倍では33.33%です。</li>
+</ul>
+
+<p>※数字は、216通りを全部数えた値です（2026年11月29日に実測）。</p>
+
+<h2 id="h-reg">配当表で何が変わるか</h2>
+<p><b>同じ賭けでも、配当表が違うと控除率が大きく変わります。</b>大・小は、どこでも1倍なので同じ2.78%ですが、ほかの賭けは配当表次第です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">大・小</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">2つの数字の組</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">16.67%</span></div></div><div class="bg2"><p class="bn2">合計7</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">9.72%</span></div></div><div class="bg2"><p class="bn2">ダブルを指定</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">33.33%</span></div></div><div class="bg2"><p class="bn2">どれかのゾロ目</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">30.56%</span></div></div><div class="bg2"><p class="bn2">合計5</p><div class="br2"><span class="bl2">マカオ式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">47.22%</span></div></div><figcaption>※マカオ式の配当表での控除率の比較。バーは50%を満点とした長さです。同じ賭けでも、配当表によって控除率が約2倍から6倍も変わります。</figcaption></figure>
+<ul>
+<li>2つの数字の組は、6倍なら2.78%、5倍なら16.67%です。配当が1倍違うだけで、控除率は約6倍になります。</li>
+<li>ゾロ目指定は、180倍なら16.20%、150倍なら30.09%です。</li>
+<li>合計5は、30倍なら13.89%ですが、マカオ式の18倍では47.22%と、全部の賭けでいちばん高くなります。</li>
+<li>配当表が違う場合も、同じ式で控除率を計算できます。控除率＝1−（当たる通り数×（配当＋1）÷216）です。</li>
+</ul>
+
+<p>※数字は、216通りを全部数えた値です（2026年11月29日に実測）。</p>
+
+<h2 id="h-small">大・小は、なぜ48.61%か</h2>
+<figure class="tiles "><div class="tl"><p class="tn">105通り</p><p class="tt">小が当たる（合計4〜10・ゾロ目を除く）</p></div><div class="tl"><p class="tn">105通り</p><p class="tt">大が当たる（合計11〜17・ゾロ目を除く）</p></div><div class="tl"><p class="tn">6通り</p><p class="tt">ゾロ目（大も小も負け）</p></div><figcaption>216通り＝105＋105＋6。ゾロ目の6通りが、大・小の控除率2.78%（6/216）のもとです。</figcaption></figure>
+<p><b>小が当たるのは、合計4〜10のうちゾロ目でない105通りで、105÷216＝48.61%です。</b>合計4〜10は107通りで、そのうち2-2-2（合計6）と3-3-3（合計9）はゾロ目なので、除きます。</p>
+<ul>
+<li>合計4〜10は、全部で3＋6＋10＋15＋21＋25＋27＝107通りです。ここから、ゾロ目の2-2-2（合計6）と3-3-3（合計9）の2通りを引いて、105通りです。</li>
+<li>大も同じ105通りです。大と小で、ゾロ目の6通りと合わせて、105＋105＋6＝216通りになります。</li>
+<li>1倍の配当で、期待収支は（105−111）÷216＝−6/216＝−0.0278単位です。控除率は2.78%（6/216＝1/36）です。</li>
+</ul>
+<p>大と小の両方に1単位ずつ賭けると、ゾロ目以外では必ず片方が当たり、片方が負けて、損得は0です。ゾロ目の6通り（2.78%）だけ、両方が負けて2単位を失います。<b>平均の収支は−0.0556単位で、賭け金の合計（2単位）に対する控除率は、1つだけ賭けたときと同じ2.78%です。</b>両方に賭けても、控除率は変わりません。</p>
+
+<p>※数字は、216通りを全部数えた値です（2026年11月29日に実測）。</p>
+
+<h2 id="h-sum">合計の賭けは、控除率がどう違うか</h2>
+<p>ここでは、ゾロ目でも合計が合えば当たり、として数えました（Wizard of Oddsの確率の表と同じ前提です。違う読み方は「この計算の限界」にあります）。<b>この前提では、イギリス式の合計9（と12）が7.41%でもっとも低く、合計7（と14）が9.72%で、ほかは12.04〜15.28%です（合計4が最も高くなります）。</b>最も出やすい10・11は、控除率は12.50%です。</p>
+<div class="tablebox fit"><table><caption>合計の賭け（その合計1つに賭ける）の控除率（各欄は上が配当、下が控除率）</caption><thead><tr><th scope="col">合計</th><th scope="col">確率</th><th scope="col">イギリス式</th><th scope="col">マカオ式</th></tr></thead><tbody><tr><th scope="row">4（と17）</th><td>1.39%</td><td>60倍<br>15.28%</td><td>50倍<br>29.17%</td></tr><tr><th scope="row">5（と16）</th><td>2.78%</td><td>30倍<br>13.89%</td><td>18倍<br>47.22%</td></tr><tr><th scope="row">6（と15）</th><td>4.63%</td><td>18倍<br>12.04%</td><td>14倍<br>30.56%</td></tr><tr><th scope="row">7（と14）</th><td>6.94%</td><td>12倍<br>9.72%</td><td>12倍<br>9.72%</td></tr><tr><th scope="row">8（と13）</th><td>9.72%</td><td>8倍<br>12.50%</td><td>8倍<br>12.50%</td></tr><tr><th scope="row">9（と12）</th><td>11.57%</td><td>7倍<br>7.41%</td><td>6倍<br>18.98%</td></tr><tr><th scope="row">10（と11）</th><td>12.50%</td><td>6倍<br>12.50%</td><td>6倍<br>12.50%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">合計4（と17）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">15.28%</span></div></div><div class="bg2"><p class="bn2">合計5（と16）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">13.89%</span></div></div><div class="bg2"><p class="bn2">合計6（と15）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">12.04%</span></div></div><div class="bg2"><p class="bn2">合計7（と14）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">9.72%</span></div></div><div class="bg2"><p class="bn2">合計8（と13）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">12.50%</span></div></div><div class="bg2"><p class="bn2">合計9（と12）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">7.41%</span></div></div><div class="bg2"><p class="bn2">合計10（と11）</p><div class="br2"><span class="bl2">イギリス式</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">12.50%</span></div></div><figcaption>※合計の賭けの控除率（イギリス式）。バーは17%を満点とした長さです。合計9が最も低く、合計4が最も高くなります。</figcaption></figure>
+<p>※合計の賭けの控除率も、Wikipedia・Wizard of Oddsの表（2026年11月29日）と一致しました。マカオ式の合計4・5・6・9の配当は、イギリス式よりかなり低く、控除率が約19〜47%になります。合計11〜17は、21から引いた合計と同じ確率・同じ配当です。</p>
+<ul>
+<li>出やすい合計ほど、配当が低くなります。配当の差が、確率の差より小さいと、控除率は高くなります。</li>
+<li>合計10は、確率が最も高い12.50%ですが、配当が6倍なので、控除率は12.50%です。出やすさと有利さは、別のものです。</li>
+<li>合計9（イギリス式の7倍）は、この前提では7.41%と、合計の賭けでもっとも低くなります。ゾロ目を負けとする読み方では、11.11%に上がります。</li>
+</ul>
+
+<h2 id="h-100">100ラウンド続けたら、合計はどうなるか</h2>
+<p><b>大・小を100ラウンド続けた終わりに、合計がプラスなのは35.3%、マイナスなのは57.1%です。</b>ゾロ目指定（180倍）は、100ラウンドで1回でも当たれば、合計はプラスになります。</p>
+<div class="tablebox"><table><caption>100ラウンド続けたあとの合計（賭け金1単位ずつ・イギリス式）</caption><thead><tr><th scope="col">賭け方</th><th scope="col">合計がプラス</th><th scope="col">ちょうど0</th><th scope="col">合計がマイナス</th><th scope="col">平均の収支（単位）</th><th scope="col">ばらつき（標準偏差）</th><th scope="col">+20単位以上</th><th scope="col">−20単位以下</th></tr></thead><tbody><tr><th scope="row">小（1倍）</th><td>35.3%</td><td>7.7%</td><td>57.1%</td><td>−2.8</td><td>10.0</td><td>1.5%</td><td>5.2%</td></tr><tr><th scope="row">数字1つ</th><td>22.5%</td><td>2.7%</td><td>74.7%</td><td>−7.9</td><td>11.1</td><td>0.8%</td><td>14.8%</td></tr><tr><th scope="row">2つの数字の組（6倍）</th><td>41.7%</td><td>0.0%</td><td>58.3%</td><td>−2.8</td><td>24.2</td><td>14.8%</td><td>25.1%</td></tr><tr><th scope="row">合計10（6倍）</th><td>26.5%</td><td>0.0%</td><td>73.5%</td><td>−12.5</td><td>23.2</td><td>7.0%</td><td>39.5%</td></tr><tr><th scope="row">ゾロ目指定（180倍）</th><td>37.1%</td><td>0.0%</td><td>62.9%</td><td>−16.2</td><td>122.9</td><td>37.1%</td><td>62.9%</td></tr></tbody></table></div>
+<p>※賭け金1単位を毎回賭けた場合。1回の配当は、イギリス式の表（小1倍、数字1つ1・2・3倍、2つの数字の組6倍、合計10は6倍、ゾロ目指定180倍）です。各ラウンドが独立という前提で、全部の場合を足し合わせました（畳み込み）。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">小（1倍）</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:35.25%"></i></span><span class="bv2">35.3%</span></div></div><div class="bg2"><p class="bn2">2つの数字の組</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:41.67%"></i></span><span class="bv2">41.7%</span></div></div><div class="bg2"><p class="bn2">ゾロ目指定</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:37.13%"></i></span><span class="bv2">37.1%</span></div></div><div class="bg2"><p class="bn2">合計10</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:26.48%"></i></span><span class="bv2">26.5%</span></div></div><div class="bg2"><p class="bn2">数字1つ</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:22.52%"></i></span><span class="bv2">22.5%</span></div></div><figcaption>※100ラウンド続けた終わりに、合計がプラスになっている確率。バーは0〜100%。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">35.3%</p><p class="tt">大・小を100ラウンドして、合計がプラス</p></div><div class="tl"><p class="tn">37.1%</p><p class="tt">ゾロ目指定で、100ラウンドに1回以上当たる</p></div><div class="tl"><p class="tn">94.0%</p><p class="tt">どれかのゾロ目が、100ラウンドに1回以上出る</p></div><figcaption>イギリス式の配当表で、全部の場合を数えた値です（2026年11月29日に計算）。</figcaption></figure>
+<ul>
+<li>平均の収支は、賭け方で−2.8単位（大・小）から−16.2単位（ゾロ目指定）まで違い、控除率が高いほど大きく減ります。</li>
+<li>ゾロ目指定は、100ラウンドで1回でも当たる確率が37.1%（1−(215/216)の100乗）です。当たれば+81単位で、当たらなければ−100単位になります。</li>
+<li>どれかのゾロ目なら、100ラウンドで1回以上出る確率は94.0%です。出ないのは6.0%です。</li>
+<li>2つの数字の組は、平均が−2.8単位でも、ばらつきが24.2単位あり、+20単位以上が14.8%、−20単位以下が25.1%です。大・小は、ばらつきが10.0単位です。</li>
+</ul>
+<p>連敗が続く確率を、勝つ確率を入れて数えるには、<a href="/betting/renpai">連敗確率の計算機</a>が使えます。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>イギリス式とマカオ式の2つの配当表だけを数えました。ニュージーランド式・オーストリア式・オーストラリア式・オンラインの表など、ほかの配当表は、控除率が違います。</li>
+<li>合計の賭けで、ゾロ目（合計6の2-2-2、合計9の3-3-3など）を当たりにするかは、資料で割れています。Wizard of Oddsの確率の表（合計6が4.63%、合計9が11.57%）は当たりに含めていて、このページもそれに合わせました。Wikipediaは本文で「合計の賭けはゾロ目で負け」と書く一方、表の控除率の計算では含めています。ゾロ目を負けにすると、イギリス式の合計6は20.83%、合計9は11.11%（マカオ式は37.50%と22.22%）になり、合計の賭けでいちばん低いのは、合計7の9.72%に変わります。合計4・5・7・8・10は、ゾロ目を含まないので変わりません。</li>
+<li>2つの数字の組のマカオ式は、5倍と6倍の両方の記載がある資料があります。ここでは、Wizard of Oddsの記載（5倍）に合わせました。</li>
+<li>複数の賭けを同時にしたときの組み合わせは含みません（大と小の両方など、一部だけ触れました）。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>どの賭けも、平均はマイナスです。賭け金の増やし方を変えても、期待損失は変わりません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、確かめたこと</h2>
+<p>3個のサイコロの216通りを全部並べて、賭けごとに、出目ごとの収支を数えました。収支の平均から控除率を出し、100ラウンドは、1ラウンドの収支の分布を繰り返し足し合わせました。</p>
+<ol>
+<li>イギリス式の控除率が、Wikipediaの表の控除率と一致しました（大・小2.78%、数字1つ7.87%、2つの数字の組2.78%、ダブル18.52%、どれかのゾロ目13.89%、ゾロ目指定16.20%、合計の賭け7.41〜15.28%）。</li>
+<li>マカオ式の控除率が、Wizard of Oddsの表と一致しました（ダブル33.33%、どれかのゾロ目30.56%、ゾロ目指定30.09%、合計4は29.17%、合計5は47.22%）。</li>
+<li>公開されている値との違いが1つあります。Wikipediaのマカオ式の表では、合計4・17（50倍）の控除率が27.78%と書かれています。50倍で数えると、1−3×51÷216＝29.17%になり、Wizard of Oddsの表と同じです。Wikipediaのこのセルは、計算式に、50倍の行なのに51倍の値が使われています。また、Wikipediaの確率欄は、合計6を4.17%（9通り）と書いていて、ゾロ目を除いた数になっています。このページの4.63%（10通り）とは、その点が違います。</li>
+<li>別の方法で数え直しました。C言語で、サイコロを実際に3個振る試行を、100ラウンド×300万セッション（3億ラウンド）繰り返しました（5つの賭けの100ラウンド）。厳密な値との差は、最大でも標準誤差の2.7倍でした。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Sic Bo」<a href="https://wizardofodds.com/games/sic-bo/">https://wizardofodds.com/games/sic-bo/</a> （賭けごとの確率・配当・控除率、マカオ式・アトランティックシティ式の表。2026年11月29日に確認）</li>
+<li>Wikipedia「Sic bo」<a href="https://en.wikipedia.org/wiki/Sic_bo">https://en.wikipedia.org/wiki/Sic_bo</a> （英国などの配当表と控除率。合計の賭けのゾロ目の扱いは、本文と表で食い違っています。2026年11月29日に確認）</li>
+</ul>
+<p>2026年11月29日に日本語で検索した範囲では、大・小の控除率や216通りの数え方を述べるページはありました。ただ、配当表ごとの控除率の違い、100ラウンドの結果の分布、公開表の食い違いの検算まで並べたものは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>大・小は2.78%で、ゾロ目の6通りが負けになるぶんです。大と小の両方に賭けても、控除率は同じです。</li>
+<li>同じ賭けでも、配当表で控除率が大きく変わります（2つの数字の組は、6倍で2.78%、5倍で16.67%）。</li>
+<li>ゾロ目指定は、100ラウンドで1回でも当たる確率が37.1%ですが、平均は−16.2単位です。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/craps">クラップスの確率と控除率</a>を開いて、同じ「サイコロのゲーム」の控除率と見比べることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/roulette-edge">ルーレットの控除率</a>、<a href="/betting/baccarat">バカラの確率</a>、<a href="/betting/three-card-poker">スリーカードポーカーの確率</a>、<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>にあります。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">シックボーで、控除率がいちばん低い賭けは？</span><br>大・小・奇数・偶数と、イギリス式の2つの数字の組（6倍）で、どれも2.78%です。マカオ式の2つの数字の組（5倍）は16.67%まで上がります。</li>
+<li><span class="fq">大と小の両方に賭ければ、損をしませんか？</span><br>しません。ゾロ目（6通り・2.78%）では両方が負けるので、平均は−0.0556単位（賭け金の合計に対して2.78%）の損です。1つだけ賭けたときの控除率と同じです。</li>
+<li><span class="fq">ゾロ目を指定すると、どれくらい当たりますか？</span><br>1回で当たるのは1/216（0.46%）です。100ラウンド続けると、1回以上当たる確率は37.1%です。ただし平均の収支は100ラウンドで−16.2単位のマイナスです。</li>
+<li><span class="fq">配当表で、控除率はどこが変わりますか？</span><br>数字1つの3個目の配当（3倍か12倍）、合計の賭けの配当、ゾロ目の配当（150〜180倍）です。同じ賭けでも、控除率が約2倍から6倍も変わります。控除率は、1−（当たる通り数×（配当＋1）÷216）で計算できます。</li>
+<li><span class="fq">この数字で、勝つ方法はわかりますか？</span><br>勝つ方法は、わかりません。控除率は賭けで2.78%から47%まで違いますが、どの賭けでも平均はマイナスです。賭け金の増やし方を変えても、期待損失は変わりません。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

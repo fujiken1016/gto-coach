@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>スリーカードポーカーの確率と控除率｜アンティ＋プレイは3.37%</title>
+<meta name="description" content="スリーカードポーカーのアンティ＋プレイは控除率3.37%（賭け金あたり2.01%）。Q-6-4以上でレイズする理由を全数計算で確認。ペアプラスは配当表で2.3〜7.3%。100ハンドで合計がプラスなのは40.4%。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/three-card-poker">
+<meta property="og:title" content="スリーカードポーカーの確率と控除率｜アンティ＋プレイは3.37%">
+<meta property="og:image" content="https://shoubu-lab.com/og_three_card_poker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_three_card_poker.jpg">
+<meta property="og:description" content="スリーカードポーカーのアンティ＋プレイは控除率3.37%（賭け金あたり2.01%）。Q-6-4以上でレイズする理由を全数計算で確認。ペアプラスは配当表で2.3〜7.3%。100ハンドで合計がプラスなのは40.4%。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/three-card-poker">
+<meta property="og:site_name" content="GTO Coach">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"スリーカードポーカーの確率と控除率｜アンティ＋プレイは3.37%","description":"スリーカードポーカーのアンティ＋プレイは控除率3.37%（賭け金あたり2.01%）。Q-6-4以上でレイズする理由を全数計算で確認。ペアプラスは配当表で2.3〜7.3%。100ハンドで合計がプラスなのは40.4%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/three-card-poker","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-11-29T15:40:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"スリーカードポーカーの確率","item":"https://shoubu-lab.com/betting/three-card-poker"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style>
+/* /betting/three-card-poker 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ スリーカードポーカーの確率</div>
+<h1>スリーカードポーカーの確率は？Q-6-4の根拠、控除率、ペアプラスの配当表ごとの差</h1>
+<figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+スリーカードポーカーのアンティ＋プレイは、レイズの境目をQ-6-4にすると控除率が3.37%になります（全部の場合を数えた厳密値）。賭けた金額で割ると2.01%です。<b>ペアプラスは、同じゲームでも配当表によって2.3%から7.3%まで変わります。</b>この記事は、確率の計算を確かめるための解説です。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">スリーカードポーカーの結論</a></li>
+<li><a href="#h-rule">ルールと、数えた条件</a></li>
+<li><a href="#h-hand">3枚の手の確率</a></li>
+<li><a href="#h-q64">なぜQ-6-4でレイズするのか</a></li>
+<li><a href="#h-alt">レイズの決め方で、控除率はどう変わるか</a></li>
+<li><a href="#h-pp">ペアプラスは配当表で別のゲームになる</a></li>
+<li><a href="#h-100">100ハンド続けたら、合計はどうなるか</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">スリーカードポーカーの結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">3.37%</p><p class="tt">アンティ＋プレイの控除率（アンティ1単位あたり）</p></div><div class="tl"><p class="tn">2.01%</p><p class="tt">実際に賭けた金額に対する控除率（プレイ分を含める）</p></div><div class="tl"><p class="tn">7.28%</p><p class="tt">ペアプラス（いちばん多い配当表の場合）</p></div><figcaption>22,100通りの手札×18,424通りのディーラーの手＝約4億700万通りを、全部数えた厳密値です。</figcaption></figure>
+<ul>
+<li><b>アンティ＋プレイの控除率は3.37%（アンティ1単位あたり）です。</b>プレイ（レイズ）の分も賭け金に入れると、賭けた金額に対しては2.01%です。</li>
+<li><b>レイズする境目は、Q-6-4です。</b>それ以上の手でレイズするのは67.4%（149/221）の手で、Q-6-4の手ではレイズしたほうが、フォールドより平均で損が小さくなります（Q-6-3は逆です）。</li>
+<li><b>ペアプラスは、配当表で控除率が2.32%から7.28%まで変わります。</b>フラッシュの配当が3倍か4倍かの違いだけで、7.3%と2.3%に分かれます。</li>
+<li>100ハンド続けて合計がプラスなのは40.4%です。平均は−3.4単位です。</li>
+</ul>
+<p>※賭け金は仮想の単位です。「アンティ1単位」は、アンティに賭けた1単位のことです。「控除率」は、1回の賭けで平均して減る割合です。「Q-6-4」は、3枚を強い順に並べて、Q・6・4になる手（最高札がQで、2枚目が6、3枚目が4）です。これと同じか強い手でレイズします。「ペアプラス」は、ディーラーに関係なく、自分の3枚がペア以上かどうかだけで決まる別の賭けです。</p>
+
+<h2 id="h-rule">ルールと、数えた条件</h2>
+<p><b>アンティ＋プレイは、プレイヤーとディーラーが3枚ずつ受け取り、ディーラーがQ（クイーン）ハイ以上のときに勝負が成立するゲームです。</b>数えた条件は次のとおりです。</p>
+<ol>
+<li>最初に、アンティ（1単位）を賭けます。プレイヤーとディーラーに、3枚ずつ配ります。</li>
+<li>プレイヤーは自分の手を見て、アンティと同じ額の「プレイ」を足す（レイズ）か、フォールドします（アンティを失います）。</li>
+<li>ディーラーの手がQハイ以上でなければ、成立しません。アンティは1:1で勝ち、プレイは引き分けで返ります。</li>
+<li>成立したら、強い手が勝ちます。勝てばアンティとプレイの両方が1:1、負ければ両方を失い、同じ強さなら引き分けです。</li>
+<li>アンティボーナスは、ディーラーの手に関係なくプレイヤーの手で決まります。ストレートフラッシュ5倍・スリーカード4倍・ストレート1倍です（もっとも多い配当表）。</li>
+<li>手の強さは、ストレートフラッシュ＞スリーカード＞ストレート＞フラッシュ＞ペア＞ハイカードの順です。3枚ではストレートがフラッシュより強くなります。A-2-3も、A-K-Qもストレートです。</li>
+</ol>
+
+<h2 id="h-hand">3枚の手の確率</h2>
+<p><b>3枚の手は22,100通りあり、7割以上（74.39%）は役なしのハイカードです。</b>ペアは16.94%、フラッシュは4.96%、ストレートは3.26%、スリーカードとストレートフラッシュは、合わせて0.45%です。</p>
+<div class="tablebox fit"><table><caption>3枚の手の種類と確率（22,100通り）</caption><thead><tr><th scope="col">手</th><th scope="col">通り数</th><th scope="col">確率</th><th scope="col">配当</th></tr></thead><tbody><tr><th scope="row">ストレートフラッシュ</th><td>48</td><td>0.22%</td><td>40倍</td></tr><tr><th scope="row">スリーカード</th><td>52</td><td>0.24%</td><td>30倍</td></tr><tr><th scope="row">ストレート</th><td>720</td><td>3.26%</td><td>6倍</td></tr><tr><th scope="row">フラッシュ</th><td>1,096</td><td>4.96%</td><td>3倍</td></tr><tr><th scope="row">ペア</th><td>3,744</td><td>16.94%</td><td>1倍</td></tr><tr><th scope="row">ハイカード（役なし）</th><td>16,440</td><td>74.39%</td><td>負け</td></tr></tbody></table></div>
+<p>※配当は、ペアプラスの最も多い配当表です。5枚のポーカーとは順番が違います。3枚ではフラッシュ（4.96%）よりストレート（3.26%）のほうが少なくて、強い手にあたります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ハイカード</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:92.99%"></i></span><span class="bv2">74.39%</span></div></div><div class="bg2"><p class="bn2">ペア</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:21.18%"></i></span><span class="bv2">16.94%</span></div></div><div class="bg2"><p class="bn2">フラッシュ</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:6.20%"></i></span><span class="bv2">4.96%</span></div></div><div class="bg2"><p class="bn2">ストレート</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:4.07%"></i></span><span class="bv2">3.26%</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:0.29%"></i></span><span class="bv2">0.24%</span></div></div><div class="bg2"><p class="bn2">ストレートフラッシュ</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:0.27%"></i></span><span class="bv2">0.22%</span></div></div><figcaption>※3枚の手の確率。バーは80%を満点とした長さです。ハイカードが74.4%を占め、ペアは16.9%です。</figcaption></figure>
+<ul>
+<li>ディーラーがQハイ以上になって勝負が成立するのは69.6%です。残りの30.4%は不成立で、アンティが1:1で勝ち、プレイは返ります。</li>
+<li>アンティボーナスの対象（ストレート以上）は、合わせて3.71%です。</li>
+</ul>
+
+<h2 id="h-q64">なぜQ-6-4でレイズするのか</h2>
+<p><b>レイズした場合の平均は、役なしのハンドでは、Q-6-4が−0.994単位、Q-6-3が−1.003単位です。フォールドは必ず−1単位なので、境目はちょうどQ-6-4になります。</b>22,100通りの手札のどれでも、レイズとフォールドを比べたとき、Q-6-4以上ならレイズが、それ未満ならフォールドが、平均で損が小さくなりました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">−0.994</p><p class="tt">Q-6-4でレイズしたときの平均（アンティ1単位）</p></div><div class="tl"><p class="tn">−1.003</p><p class="tt">Q-6-3でレイズしたときの平均</p></div><div class="tl"><p class="tn">−1.000</p><p class="tt">フォールドしたときの平均（アンティを失う）</p></div><figcaption>全部の手札と、ディーラーの全部の手を数えた平均です。Q-6-4は−1より大きく、Q-6-3は小さくなります。</figcaption></figure>
+<div class="tablebox fit"><table><caption>役なし（ハイカード）の手を、いちばん高いカード別に見たとき（レイズ数＝Q-6-4以上でレイズする手の数）</caption><thead><tr><th scope="col">最高札</th><th scope="col">手の数</th><th scope="col">レイズ数</th><th scope="col">レイズ時の平均</th></tr></thead><tbody><tr><th scope="row">Aハイ</th><td>3,840</td><td>3,840</td><td>+0.369</td></tr><tr><th scope="row">Kハイ</th><td>3,240</td><td>3,240</td><td>−0.314</td></tr><tr><th scope="row">Qハイ</th><td>2,640</td><td>2,160</td><td>−0.871</td></tr><tr><th scope="row">Jハイ</th><td>2,100</td><td>0</td><td>−1.141</td></tr><tr><th scope="row">10ハイ</th><td>1,620</td><td>0</td><td>−1.138</td></tr></tbody></table></div>
+<p>※「レイズしたときの平均」は、役なしの手を全部レイズした場合の、アンティ1単位あたりの平均です（−1より大きければレイズのほうが損が小さい）。ペア以上の手はいつもレイズです。</p>
+<ul>
+<li>Aハイ・Kハイは、全部レイズです。Kハイの平均は−0.31単位でも、フォールドの−1単位より損が小さくなります。Aハイは平均+0.37単位で、役なしでもレイズでプラスになります。</li>
+<li>Qハイは2,640通りのうち2,160通りでレイズです。2枚目が7以上の手と、2枚目が6で3枚目が4以上の手です。</li>
+<li>Jハイ以下は、全部フォールドです。レイズしたときの平均は約−1.14単位で、フォールドの−1単位より悪くなります。</li>
+</ul>
+<p>理由は、ディーラーが成立するのは69.6%で、成立したとき、Qハイのような弱い手は、ディーラーに負ける可能性のほうが高くなるためです。成立しない30.4%では、アンティが勝ちで、プレイは返るだけです。</p>
+
+<h2 id="h-alt">レイズの決め方で、控除率はどう変わるか</h2>
+<p><b>最適な境目（Q-6-4）は3.37%、ディーラーと同じくQハイ以上なら全部レイズする方法は3.45%、全部レイズは7.65%です。</b>境目の違いは小さく見えても、控除率には大きく効きます。</p>
+<div class="tablebox fit"><table><caption>レイズする手の決め方ごとの控除率（アンティ1単位あたり）</caption><thead><tr><th scope="col">方針</th><th scope="col">レイズする割合</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">Q-6-4以上（最適）</th><td>67.4%</td><td>3.37%</td></tr><tr><th scope="row">ディーラーの真似（Q以上）</th><td>69.6%</td><td>3.45%</td></tr><tr><th scope="row">J以上</th><td>79.1%</td><td>4.78%</td></tr><tr><th scope="row">K以上</th><td>57.6%</td><td>4.99%</td></tr><tr><th scope="row">全部レイズ</th><td>100.0%</td><td>7.65%</td></tr></tbody></table></div>
+<p>※レイズしない手は、フォールドとして計算しました（アンティを失う）。「J以上」「K以上」は、ペア以上の手を含めて、それぞれのハイカードの手までレイズします。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">Q-6-4以上（最適）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:42.16%"></i></span><span class="bv2">3.37%</span></div></div><div class="bg2"><p class="bn2">ディーラーの真似（Q以上）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:43.11%"></i></span><span class="bv2">3.45%</span></div></div><div class="bg2"><p class="bn2">J以上</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:59.81%"></i></span><span class="bv2">4.78%</span></div></div><div class="bg2"><p class="bn2">K以上</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:62.32%"></i></span><span class="bv2">4.99%</span></div></div><div class="bg2"><p class="bn2">全部レイズ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:95.67%"></i></span><span class="bv2">7.65%</span></div></div><figcaption>※方針ごとの控除率。バーは8%を満点とした長さです。境目を少しずらすだけで、控除率は最大で約2.3倍に動きます。</figcaption></figure>
+<ul>
+<li>ディーラーの真似（Qハイ以上は全部レイズ）は、最適より0.08ポイントだけ悪くなります。覚えやすい代わりに、差は小さいです。</li>
+<li>Kハイ以上に絞ると、控除率は4.99%まで上がります。慎重にしすぎても、損は減りません。</li>
+<li>全部レイズは7.65%で、最適の約2.3倍です。</li>
+</ul>
+
+<h2 id="h-pp">ペアプラスは配当表で別のゲームになる</h2>
+<p><b>ペアプラスは、ディーラーの手に関係なく、自分の3枚がペア以上かどうかだけで決まる別の賭けです。</b>配当表が違えば、控除率が2.32%から7.28%まで変わります。</p>
+<div class="tablebox fit"><table><caption>ペアプラスの配当表ごとの控除率</caption><thead><tr><th scope="col">配当（ストレートフラッシュ／スリーカード／ストレート／フラッシュ／ペア）</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">表A（40/30/6/3/1）</th><td>7.28%</td></tr><tr><th scope="row">表B（40/30/6/4/1）</th><td>2.32%</td></tr><tr><th scope="row">表C（40/25/6/4/1）</th><td>3.49%</td></tr><tr><th scope="row">表D（40/30/5/4/1）</th><td>5.57%</td></tr></tbody></table></div>
+<p>※配当は、ストレートフラッシュ／スリーカード／ストレート／フラッシュ／ペアの順です（ペアは1倍）。ペア以上になる確率は25.61%で、配当表には関係しません。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">表A（40/30/6/3/1）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:90.95%"></i></span><span class="bv2">7.28%</span></div></div><div class="bg2"><p class="bn2">表B（40/30/6/4/1）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:28.96%"></i></span><span class="bv2">2.32%</span></div></div><div class="bg2"><p class="bn2">表C（40/25/6/4/1）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:43.67%"></i></span><span class="bv2">3.49%</span></div></div><div class="bg2"><p class="bn2">表D（40/30/5/4/1）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:69.68%"></i></span><span class="bv2">5.57%</span></div></div><figcaption>※ペアプラスの控除率。バーは8%を満点とした長さです。同じゲームでも、フラッシュの配当が3倍か4倍かで2.3%と7.3%に分かれます。</figcaption></figure>
+<ul>
+<li>表A（フラッシュ3倍）と表B（フラッシュ4倍）の違いは、フラッシュ1,096通り（4.96%）ぶんの配当1倍の差だけで、控除率は約5.0ポイント変わります。</li>
+<li>ストレートの配当が6倍から5倍になると、控除率は5.57%になります（フラッシュ4倍の表との比較で、約3.3ポイントの差）。</li>
+<li>ペアプラスの控除率は、アンティ＋プレイの3.37%と別に決まります。同じテーブルでも、2つの賭けは別々に決まります。</li>
+</ul>
+
+<h2 id="h-100">100ハンド続けたら、合計はどうなるか</h2>
+<p><b>アンティ＋プレイをQ-6-4の方針で100ハンド続けたとき、合計がプラスなのは40.4%、マイナスなのは57.2%です。</b>平均は−3.4単位ですが、1ハンドの結果が−2から+7まで動くので、ばらつきは16.4単位あります。</p>
+<div class="tablebox"><table><caption>アンティ＋プレイを100ハンド続けたあとの合計（アンティ1単位）</caption><thead><tr><th scope="col">ハンド数</th><th scope="col">合計がプラス</th><th scope="col">ちょうど0</th><th scope="col">合計がマイナス</th><th scope="col">平均の収支（単位）</th><th scope="col">ばらつき（標準偏差）</th><th scope="col">+20単位以上</th><th scope="col">−20単位以下</th></tr></thead><tbody><tr><th scope="row">100ハンド</th><td>40.4%</td><td>2.4%</td><td>57.2%</td><td>−3.4</td><td>16.4</td><td>8.2%</td><td>16.3%</td></tr><tr><th scope="row">500ハンド</th><td>31.7%</td><td>1.0%</td><td>67.3%</td><td>−16.9</td><td>36.7</td><td>16.1%</td><td>47.3%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">−2（レイズして負け）</p><div class="br2"><span class="bl2">1ハンド</span><span class="bt2x"><i style="width:55.95%"></i></span><span class="bv2">22.4%</span></div></div><div class="bg2"><p class="bn2">−1（フォールド）</p><div class="br2"><span class="bl2">1ハンド</span><span class="bt2x"><i style="width:81.61%"></i></span><span class="bv2">32.6%</span></div></div><div class="bg2"><p class="bn2">0（引き分け）</p><div class="br2"><span class="bl2">1ハンド</span><span class="bt2x"><i style="width:0.15%"></i></span><span class="bv2">0.1%</span></div></div><div class="bg2"><p class="bn2">+1（ディーラー不成立）</p><div class="br2"><span class="bl2">1ハンド</span><span class="bt2x"><i style="width:49.71%"></i></span><span class="bv2">19.9%</span></div></div><div class="bg2"><p class="bn2">+2（勝ち）</p><div class="br2"><span class="bl2">1ハンド</span><span class="bt2x"><i style="width:55.94%"></i></span><span class="bv2">22.4%</span></div></div><figcaption>※1ハンドの結果（ボーナス込み）の分布。バーは40%を満点とした長さです。−1と−2が計55%、+1と+2が計42%、+3以上が約3%です。</figcaption></figure>
+<p>※アンティ1単位。1ハンドの結果は、フォールド−1、レイズして負け−2、引き分け0、勝ち+2（ディーラー不成立は+1）です。アンティボーナスは、勝ち負けにかかわらず足されます。各ハンドは独立という前提で、全部の場合を足し合わせました（畳み込み）。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">+20単位以上</p><div class="br2"><span class="bl2">100ハンド</span><span class="bt2x"><i style="width:41.24%"></i></span><span class="bv2">8.2%</span></div></div><div class="bg2"><p class="bn2">合計がプラス</p><div class="br2"><span class="bl2">100ハンド</span><span class="bt2x"><i style="width:40.42%"></i></span><span class="bv2">40.4%</span></div></div><div class="bg2"><p class="bn2">合計がマイナス</p><div class="br2"><span class="bl2">100ハンド</span><span class="bt2x"><i style="width:57.21%"></i></span><span class="bv2">57.2%</span></div></div><div class="bg2"><p class="bn2">−20単位以下</p><div class="br2"><span class="bl2">100ハンド</span><span class="bt2x"><i style="width:81.41%"></i></span><span class="bv2">16.3%</span></div></div><figcaption>※100ハンド続けた終わりの合計。上と下の2本（±20単位）は20%を満点とした長さ、真ん中の2本は0〜100%です。</figcaption></figure>
+<ul>
+<li>1ハンドの結果は、−2（レイズして負け）が22.4%、−1（フォールド）が32.6%です。+5以上になるボーナス付きの勝ちは0.45%しかありません。</li>
+<li>+20単位以上は8.2%、−20単位以下は16.3%と、平均（−3.4単位）の両側に大きく動きます。</li>
+<li>500ハンドまで続けると、プラスで終わる確率は31.7%まで下がります。回数が増えるほど、期待損失の影響が大きくなります。</li>
+</ul>
+<p>勝ち越しの確率を、勝つ確率と回数を変えて数えるには、<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>が使えます。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>ストレートフラッシュ5倍・スリーカード4倍・ストレート1倍のアンティボーナスと、「Qハイ以上でディーラー成立」のルールで数えました。カジノやアプリによって、ボーナスの配当（例：アンティのボーナスなし）や、成立の条件が違います。</li>
+<li>6枚目以降の「6カードボーナス」や、プログレッシブなど、ほかのサイドベットは含みません。</li>
+<li>1デッキ（52枚）を毎回シャッフルする前提です。連続シャッフル機でない場合のカウンティングは含みません。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>Q-6-4で打っても、平均はマイナスです。賭け金の増やし方を変えても、期待損失は変わりません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、確かめたこと</h2>
+<p>プレイヤーの3枚（22,100通り）ごとに、ディーラーの3枚（残り49枚から18,424通り）を全部数えました。勝ち・負け・引き分け・不成立の数から、レイズしたときの平均を出しました。そこから、レイズとフォールドのどちらが損が小さいかを手ごとに決めて、全体の控除率と、1ハンドの結果の分布を作りました。100ハンドと500ハンドは、その分布を繰り返し足し合わせました。</p>
+<ol>
+<li>手の種類の通り数（48・52・720・1,096・3,744・16,440）が、公開されている値と一致しました。</li>
+<li>アンティ＋プレイの控除率3.37%、賭け金あたり2.01%、アンティの勝ち44.91%・負け55.03%が、公開されている値と同じになりました（引き分けは0.066%で、公開値の0.06%とは丸めの違いです）。ディーラーの真似（3.45%）と全部レイズ（7.65%）も同じです。</li>
+<li>ペアプラスの4つの配当表（2.32%・3.49%・5.57%・7.28%）が、公開されている表の値と同じになりました。</li>
+<li>22,100通りの全部の手で、レイズとフォールドの損の小さいほうが、Q-6-4の境目と一致しました（1手も例外なし）。</li>
+<li>別の方法で数え直しました。C言語で、実際にカードをシャッフルして配る試行を、100ハンド×300万セッション（3億ハンド）繰り返しました。厳密な値との差は、最大でも標準誤差の1.2倍でした。</li>
+</ol>
+<p>※公開値との違いが1つあります。Wizard of Oddsは、Q-6-4でレイズすると約−0.9934単位、Q-6-3は約−1.00255単位と書いています。このページの全数え上げでは、フラッシュを除くスートの組み合わせで平均して、−0.9939と−1.0031でした。差は0.001以下で、境目がQ-6-4になる結論は同じです。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Three Card Poker」<a href="https://wizardofodds.com/games/three-card-poker/">https://wizardofodds.com/games/three-card-poker/</a> （手の確率、アンティボーナスの配当、控除率3.37%・2.01%、ペアプラスの配当表ごとの控除率、Q-6-4のルール。2026年11月29日に確認）</li>
+</ul>
+<p>2026年11月29日に検索した範囲では、日本語でQ-6-4のルールと「控除率は約2%」を述べるページはありました。ただ、レイズの決め方別の控除率、ペアプラスの配当表ごとの差、100ハンド・500ハンドの結果の分布を、1ページに並べたものは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>アンティ＋プレイは、Q-6-4以上でレイズすると控除率3.37%（賭け金あたり2.01%）です。レイズする手は67.4%です。</li>
+<li>境目を「Qハイ以上」にすると3.45%、全部レイズだと7.65%です。</li>
+<li>ペアプラスは配当表で2.32〜7.28%まで変わり、別の賭けとして見る必要があります。</li>
+<li>100ハンド続けて合計がプラスなのは40.4%です。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/craps">クラップスの確率と控除率</a>を開いて、同じ「100回の結果」を、サイコロのゲームと見比べることです。</p>
+<p>同じカードのゲームでは<a href="/betting/baccarat">バカラの確率と控除率</a>、連続で負ける確率は<a href="/betting/renpai">連敗確率の計算機</a>、サイコロのゲームでは<a href="/betting/sic-bo">シックボーの確率</a>があります。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">スリーカードポーカーのレイズは、どの手からですか？</span><br>Q-6-4以上です。Q-6-4の手でレイズしたときの平均は−0.994単位で、フォールド（−1単位）より損が小さく、Q-6-3は−1.003単位でフォールドのほうが損が小さくなります。ペア以上はいつもレイズです。</li>
+<li><span class="fq">スリーカードポーカーの控除率は？</span><br>アンティ＋プレイは、Q-6-4の方針で3.37%（アンティ1単位あたり）、賭けた金額に対して2.01%です。ペアプラスは配当表で2.32〜7.28%です。</li>
+<li><span class="fq">ペアプラスの控除率は、配当表のどこで決まりますか？</span><br>フラッシュの配当（3倍か4倍）と、スリーカード（25か30）とストレート（5か6）です。フラッシュが3倍の表は7.28%、4倍の表は2.32%です。</li>
+<li><span class="fq">100ハンド続けると、プラスで終わりますか？</span><br>アンティ＋プレイを100ハンドで、プラスなのは40.4%で、半分以上はマイナスで終わります。平均は−3.4単位です。</li>
+<li><span class="fq">この数字で、勝つ方法はわかりますか？</span><br>勝つ方法は、わかりません。最適に打っても控除率は3.37%で、平均はマイナスです。賭け金の増やし方（金額の変え方）を変えても、期待損失は変わりません。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
