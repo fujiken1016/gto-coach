@@ -33,7 +33,6 @@
   body{
     background:
       radial-gradient(1200px 500px at 50% -10%, #1b2454 0%, transparent 60%),
-      radial-gradient(900px 500px at 100% 110%, #2a1140 0%, transparent 55%),
       linear-gradient(160deg, var(--bg0) 0%, var(--bg1) 100%);
     color:var(--text);
     font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
@@ -47,9 +46,7 @@
   header{text-align:center;padding:14px 0 4px;}
   header h1{
     font-size:30px;font-style:italic;font-weight:700;letter-spacing:2px;
-    background:linear-gradient(95deg,var(--cyan) 10%,#7ab8ff 40%,var(--magenta) 90%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 14px rgba(41,224,255,.45));
+    color:var(--cyan);
     animation:logoGlow 3s ease-in-out infinite alternate;
   }
   @keyframes logoGlow{from{filter:drop-shadow(0 0 8px rgba(41,224,255,.3));}to{filter:drop-shadow(0 0 18px rgba(255,45,149,.5));}}
@@ -67,7 +64,7 @@
     box-shadow:0 0 18px rgba(41,224,255,.55), 0 4px 0 rgba(0,0,0,.35);
   }
   .tabs{display:flex;gap:8px;margin:14px 0;justify-content:center;flex-wrap:wrap;}
-  .tab{padding:8px 14px;border-radius:24px;border:1px solid var(--border);background:var(--panel);color:var(--sub);cursor:pointer;font-size:12.5px;font-weight:700;transition:.15s;}
+  .tab{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--sub);cursor:pointer;font-size:12.5px;font-weight:700;transition:.15s;}
   .tab:hover{border-color:var(--mint);color:var(--mint);}
   .tab.active{background:linear-gradient(95deg,var(--mint),#2fd39a);border-color:transparent;color:#03160c;box-shadow:0 0 14px rgba(89,245,192,.4);}
   .tab .lv{font-size:10px;display:block;opacity:.8;}
@@ -111,7 +108,7 @@
   .btn.fold,.gbtn.fold{background:linear-gradient(180deg,#5b6787,#3c4560);box-shadow:0 5px 0 #232a3f;}
   .btn.call,.gbtn.callb{background:linear-gradient(180deg,#4da3ff,#2668e8);box-shadow:0 5px 0 #143b8f,0 0 18px rgba(77,163,255,.45);}
   .gbtn.check{background:linear-gradient(180deg,#38c6f0,#1d8fd6);box-shadow:0 5px 0 #0f527e,0 0 16px rgba(56,198,240,.4);}
-  .btn.allinB,.gbtn.allin{background:linear-gradient(180deg,#a988ff,#7a4fe8);box-shadow:0 5px 0 #45278f,0 0 20px rgba(138,108,255,.55);}
+  .btn.allinB,.gbtn.allin{background:#7a4fe8;box-shadow:0 5px 0 #45278f;}
   .gbtn.betS{background:linear-gradient(180deg,#4fe08a,#1fae57);box-shadow:0 5px 0 #10633a,0 0 16px rgba(63,227,127,.4);}
   .gbtn.betB{background:linear-gradient(180deg,#2fcf74,#178a45);box-shadow:0 5px 0 #0d5230,0 0 16px rgba(63,227,127,.45);}
   .gbtn.next{background:linear-gradient(95deg,var(--gold),#ffb52e);color:#2a1a00;box-shadow:0 5px 0 #8f6200,0 0 20px rgba(255,210,62,.5);padding:12px 38px;}
@@ -228,7 +225,7 @@
   }
   .ribbon.raise{background:linear-gradient(95deg,#ff2d5e 0%,#ff5477 45%,#c11039 100%);box-shadow:0 0 40px rgba(255,45,94,.8);}
   .ribbon.bet{background:linear-gradient(95deg,#12b25b 0%,#3fe37f 45%,#0a8a44 100%);box-shadow:0 0 40px rgba(63,227,127,.7);}
-  .ribbon.allin{background:linear-gradient(95deg,#7a3cff 0%,#b06bff 40%,#ff2d95 100%);box-shadow:0 0 46px rgba(176,107,255,.9);}
+  .ribbon.allin{background:#7a3cff;box-shadow:0 0 46px rgba(176,107,255,.9);}
   .ribbon.win{background:linear-gradient(95deg,#ffb52e 0%,#ffd23e 45%,#ff8a00 100%);color:#3a2000;text-shadow:0 0 16px rgba(255,255,255,.9);box-shadow:0 0 46px rgba(255,210,62,.9);}
   .ribbon.lose{background:linear-gradient(95deg,#3c4560 0%,#5b6787 50%,#2a3148 100%);color:#c9d2ea;text-shadow:0 0 10px rgba(120,140,200,.6);box-shadow:0 0 30px rgba(60,70,110,.8);}
   .ribbon.lvl{background:linear-gradient(95deg,#29e0ff 0%,#4da3ff 55%,#2668e8 100%);box-shadow:0 0 40px rgba(41,224,255,.8);}
@@ -277,7 +274,7 @@
   .centry .cgrid{display:none;margin-top:8px;}
   .centry .cgrid.show{display:block;animation:pop .25s ease;}
   /* ===== 弱点分析パネル ===== */
-  .stt{position:fixed;inset:0;background:rgba(4,7,20,.82);backdrop-filter:blur(6px);z-index:50;display:none;overflow-y:auto;padding:18px 10px calc(18px + env(safe-area-inset-bottom));}
+  .stt{position:fixed;inset:0;background:rgba(4,7,20,.9);z-index:50;display:none;overflow-y:auto;padding:18px 10px calc(18px + env(safe-area-inset-bottom));}
   .stt.show{display:block;}
   .stt-box{max-width:560px;margin:0 auto;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:16px;padding:16px;}
   .stt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;color:var(--cyan);}
@@ -323,7 +320,6 @@
       position:sticky;bottom:0;z-index:20;gap:6px;margin:10px -8px 0;
       padding:10px 8px calc(10px + env(safe-area-inset-bottom));
       background:linear-gradient(180deg, transparent 0%, rgba(7,10,24,.92) 22%, rgba(7,10,24,.98) 100%);
-      backdrop-filter:blur(6px);
     }
     .gbtn{padding:11px 12px;font-size:12.5px;min-height:48px;}
     .gbtn.szchip{padding:7px 9px;font-size:11px;min-height:48px;}
@@ -338,7 +334,7 @@
   .books{margin:22px 0 6px;padding:18px 16px;background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--border);border-radius:16px;}
   .books-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
   .books-head h2{font-size:17px;color:var(--gold);letter-spacing:.5px;text-shadow:0 0 12px #ffd23e55;}
-  .pr-badge{font-size:10px;letter-spacing:.1em;color:var(--sub);border:1px solid var(--border);border-radius:24px;padding:2px 9px;}
+  .pr-badge{font-size:10px;letter-spacing:.1em;color:var(--sub);border:1px solid var(--border);border-radius:999px;padding:2px 9px;}
   .books-lead{font-size:12.5px;color:var(--sub);line-height:1.9;margin-bottom:14px;}
   .books-lead b{color:var(--text);}
   .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;}
@@ -430,7 +426,7 @@ header.hero p{font-size:1rem;line-height:1.7;color:var(--y-muted);letter-spacing
 /* J517: 音・分析は「モード」ではなく道具。選択中の緑＋✓を付けず、モード3つだけが選択状態に見えるようにする（GTO Wizard はモード切替と設定アイコンを分けている） */
 .mode.util,.mode.util.active{background:transparent;color:var(--y-muted,#a9a9be);border:1px solid var(--y-line,#2b2b3a);font-weight:600}
 .mode.util.active>span::before{content:none}
-.tab{border-radius:24px;text-align:center;line-height:1.4}
+.tab{border-radius:999px;text-align:center;line-height:1.4}
 .tab .lv{font-size:.875rem;opacity:1}
 .sp{font-size:.875rem;min-height:48px}
 .modebar{gap:8px}
@@ -475,7 +471,7 @@ header.hero p{font-size:1rem;line-height:1.7;color:var(--y-muted);letter-spacing
 .btn2:hover{color:var(--y-text)}
 .btn2.primary{background:var(--y-primary);color:#08241a;box-shadow:0 4px 0 var(--y-primary-edge)}
 /* フィードバック・コーチ */
-.feedback,.coach,.stt-box,.gover,.books,.sisters2{background:var(--y-surface);border:0;border-radius:24px;box-shadow:none}
+.feedback,.coach,.stt-box,.gover,.books,.sisters2{background:var(--y-surface);border:0;border-radius:16px;box-shadow:none}
 .gover{border:2px solid var(--y-gold)}
 .verdict{font-style:normal;font-weight:700;font-size:1.375rem;letter-spacing:0}
 .verdict.ok{color:var(--y-primary);text-shadow:none}
@@ -495,7 +491,7 @@ header.hero p{font-size:1rem;line-height:1.7;color:var(--y-muted);letter-spacing
 .centry .freqbar{height:24px;font-size:.875rem}
 .centry .cgrid-btn{min-height:48px;font-size:.875rem;border:0;background:var(--y-surface);color:var(--y-primary);font-weight:700;border-radius:9999px;padding:8px 18px}
 .coach h3{font-size:1.125rem;letter-spacing:0}
-.stt{backdrop-filter:none;background:rgba(10,10,16,.94)}
+.stt{background:rgba(10,10,16,.94)}
 .stt-head{color:var(--y-primary)}
 .stt-box h4{font-size:.875rem;letter-spacing:0}
 .stt-row,.stt-sum,.stt-leak-h{font-size:.9375rem}
@@ -509,7 +505,7 @@ header.hero p{font-size:1rem;line-height:1.7;color:var(--y-muted);letter-spacing
 .seat .nm{font-size:.875rem}
 .seat .posb{font-size:.875rem;padding:0 4px}
 .seat .bet{font-size:.875rem;min-height:20px}
-.seat .ava{width:26px;height:26px;font-size:15px}
+.seat .ava{width:26px;height:26px;font-size:14px;font-weight:700;line-height:1;color:var(--y-text)}
 .dealerbtn{font-size:.875rem;width:24px;height:24px}
 .ginfo{font-size:.875rem}
 .ginfo .chip{background:var(--y-surface-2);border:0;border-radius:9999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
@@ -556,7 +552,7 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
   .tab{padding:8px 12px;font-size:.875rem}
   .btn,.gbtn{padding:12px 16px;font-size:.9375rem;min-height:56px}
   .gbtn.szchip{padding:8px 10px;font-size:.875rem;min-height:48px}
-  .gactions{background:linear-gradient(180deg,transparent 0%,rgba(16,16,24,.95) 22%,var(--y-bg) 100%);backdrop-filter:none}
+  .gactions{background:linear-gradient(180deg,transparent 0%,rgba(16,16,24,.95) 22%,var(--y-bg) 100%)}
   .seat{width:88px}.seat .toprow{flex-wrap:wrap;gap:0 4px}.seat .ava{width:22px;height:22px;font-size:13px}.seat .plate{font-size:.875rem;padding:3px 2px}.seat .nm{font-size:.875rem}.seat .posb{font-size:.875rem}
   table.range td{font-size:.5625rem}
   .centry{font-size:.9375rem}
@@ -1029,10 +1025,10 @@ function answerQuiz(key){
   saveSt();
   const raiseJa = QUIZ_BTN[curLevel][0][1];
   const v = document.getElementById("verdict");
-  if (jd.cls === "ok" && jd.pct < 65){ v.textContent = "✅ 正解（ミックス）"; v.className = "verdict ok"; }
-  else if (jd.cls === "ok"){ v.textContent = "✅ 正解！"; v.className = "verdict ok"; }
-  else if (jd.cls === "mx"){ v.textContent = "🟡 低頻度ミックス"; v.className = "verdict mix"; }
-  else { v.textContent = "❌ 不正解"; v.className = "verdict ng"; }
+  if (jd.cls === "ok" && jd.pct < 65){ v.textContent = "正解（ミックス）"; v.className = "verdict ok"; }
+  else if (jd.cls === "ok"){ v.textContent = "正解！"; v.className = "verdict ok"; }
+  else if (jd.cls === "mx"){ v.textContent = "低頻度ミックス"; v.className = "verdict mix"; }
+  else { v.textContent = "不正解"; v.className = "verdict ng"; }
   void v.offsetWidth;
   v.classList.add("stamp");
   (jd.cls === "ok" ? SFX.good : jd.cls === "mx" ? SFX.click : SFX.bad)();
@@ -1289,11 +1285,11 @@ function boardTexture(board){
 
 /* ---- ゲーム状態 ---- */
 const BOT_DEFS = [
-  { name:"ボブ",  emoji:"🦈", color:"#29e0ff" },
-  { name:"ケン",  emoji:"🐯", color:"#ffd23e" },
-  { name:"リサ",  emoji:"🦊", color:"#ff2d95" },
-  { name:"ムサシ", emoji:"🐺", color:"#8a6cff" },
-  { name:"ユキ",  emoji:"🐰", color:"#59f5c0" }
+  { name:"ボブ",  emoji:"ボ", color:"#29e0ff" },
+  { name:"ケン",  emoji:"ケ", color:"#ffd23e" },
+  { name:"リサ",  emoji:"リ", color:"#ff2d95" },
+  { name:"ムサシ", emoji:"ム", color:"#8a6cff" },
+  { name:"ユキ",  emoji:"ユ", color:"#59f5c0" }
 ];
 const TOUR_LEVELS = [[10,20],[15,30],[20,40],[30,60],[50,100],[75,150],[100,200],[150,300],[200,400],[300,600]];
 const HANDS_PER_LEVEL = 8;
@@ -1811,10 +1807,10 @@ function coachPreflop(hero, ctx, action){
         coachScore(cls);
         recordJudge(cls, { street: "pre", spot: "押し引き", pos: dpos(pos),
           tags: (action.type === "fold" && inSet) ? ["pfTight"] : (action.type === "allin" && !inSet) ? ["pfLoose"] : [] });
-        const mark = cls === "ok" ? "✅" : cls === "mx" ? "🟡" : "❌";
+        const mark = cls === "ok" ? "正解" : cls === "mx" ? "ミックス" : "不正解";
         const cells = {};
         pset.forEach(h => cells[h] = [100, 0]);
-        coachAdd(cls, `${mark} プッシュ/フォールド: ${actJa(action)}（${code}・${dpos(pos)}・約${Math.round(bbStack)}bb）`,
+        coachAdd(cls, `${mark}｜プッシュ/フォールド: ${actJa(action)}（${code}・${dpos(pos)}・約${Math.round(bbStack)}bb）`,
           `${msg} 押す側は「フォールドエクイティ＋2枚のカードの勝率」で広く押せ、受ける側は実力勝負なので狭くしか受けられません（押し引きの大原則）。チャートはアンティあり基準のため、本ゲーム（アンティなし）では1段階タイトに。${icm}`,
           { cells, hand: code, raiseJa: "オールイン" });
         return;
@@ -1832,10 +1828,10 @@ function coachPreflop(hero, ctx, action){
           coachScore(cls);
           recordJudge(cls, { street: "pre", spot: "vsオールイン", pos: dpos(pos),
             tags: (action.type === "call" && !inC) ? ["pfLoose"] : (action.type === "fold" && inC) ? ["pfTight"] : [] });
-          const mark = cls === "ok" ? "✅" : cls === "mx" ? "🟡" : "❌";
+          const mark = cls === "ok" ? "正解" : cls === "mx" ? "ミックス" : "不正解";
           const cells = {};
           cset.forEach(h => cells[h] = [0, 100]);
-          coachAdd(cls, `${mark} vs オールイン: ${actJa(action)}（${code}・約${Math.round(eff)}bb実効）`,
+          coachAdd(cls, `${mark}｜vs オールイン: ${actJa(action)}（${code}・約${Math.round(eff)}bb実効）`,
             `${inC ? "コール目安レンジに入っています。" : "コール目安レンジ外です。シャブレンジ相手に実力で勝つ必要があるため、受ける側は大幅にタイトが正解。"}（目安レンジは複数ソースからの構成値・参考値）${alivePlayers().length <= 3 ? " ICM的にはさらに1〜2段階タイトに。" : ""}`,
             { cells, hand: code, raiseJa: "コール" });
           return;
@@ -1852,7 +1848,7 @@ function coachPreflop(hero, ctx, action){
       const isoR = iso ? freqOf(iso.cells, code).r : 0;
       const cls = isoR >= 65 ? "mx" : "ok";
       coachScore(cls);
-      coachAdd(cls, `${cls === "ok" ? "✅" : "🟡"} プリフロップ BBオプション: チェック（${code}・BB）`,
+      coachAdd(cls, `${cls === "ok" ? "正解" : "ミックス"}｜プリフロップ BBオプション: チェック（${code}・BB）`,
         cls === "ok"
           ? "リンプに対するBBのチェックは無料でフロップが見られる正当な選択です。"
           : `チェック自体は損しませんが、このハンドはアイソレートレイズ頻度${isoR}%の強いハンド。リンパーからバリューを取りに行くレイズが推奨です。`);
@@ -1867,7 +1863,7 @@ function coachPreflop(hero, ctx, action){
       const norm = action.type === "check" ? "c" : action.type === "fold" ? "f" : "r";
       const cls = norm === "c" ? "ok" : norm === "f" ? "ng" : "mx";
       coachScore(cls);
-      coachAdd(cls, `${cls === "ok" ? "✅" : cls === "mx" ? "🟡" : "❌"} プリフロップ: ${actJa(action)}（${code}・BB）`,
+      coachAdd(cls, `${cls === "ok" ? "正解" : cls === "mx" ? "ミックス" : "不正解"}｜プリフロップ: ${actJa(action)}（${code}・BB）`,
         "誰もレイズしていないのでBBはチェックで無料のフロップが見られます。フォールドは論外、レイズは相手次第のオプションです。");
       return;
     } else {
@@ -1903,7 +1899,7 @@ function coachPreflop(hero, ctx, action){
     // チャートなしフォールバック
     const cls = "mx";
     coachScore(cls);
-    coachAdd(cls, `🟡 プリフロップ: ${actJa(action)}（${code}・${pos}）`,
+    coachAdd(cls, `ミックス｜プリフロップ: ${actJa(action)}（${code}・${pos}）`,
       `このスポット（${kindJa}）の直接チャートがないため参考判定です。基準: 4ベット以降はQQ+/AKが軸、A5sがブラフ筆頭。`);
     return;
   }
@@ -1915,12 +1911,12 @@ function coachPreflop(hero, ctx, action){
     spot: ctx.raises === 0 ? (ctx.limped ? "vsリンプ" : "RFI") : ctx.raises === 1 ? "vsオープン" : ctx.raises === 2 ? "vs3ベット" : "vs4ベット",
     pos: dpos(pos), tags: preLeakTags(norm, fr, ctx, pos, action.type) });
   if (alivePlayers().length === 2){
-    // ヘッズアップは6maxチャートの近似のため、❌はミックス扱いに緩和
+    // ヘッズアップは6maxチャートの近似のため、不正解はミックス扱いに緩和
     if (jd.cls === "ng") jd.cls = "mx";
     note += "（ヘッズアップは6maxチャートによる近似判定。実際のHU GTOはこれよりずっと広いレンジが正解です）";
   }
   coachScore(jd.cls);
-  const mark = jd.cls === "ok" ? "✅" : jd.cls === "mx" ? "🟡" : "❌";
+  const mark = jd.cls === "ok" ? "正解" : jd.cls === "mx" ? "ミックス" : "不正解";
   const cat = CAT_TEXT[handCat(code)];
   const approxNote = chart.approx ? `（近似: ${chart.key.split("-").map(t => dpos(t)).join(" ")} チャートを使用）`
     : chart.synth ? "（このスポットは隣接ポジションのチャートから補間した値です）" : "";
@@ -1935,7 +1931,7 @@ function coachPreflop(hero, ctx, action){
   const shortNote = (G.mode === "tour" && G.players[0].stack / G.bb < 25) ? " 【ショートスタック】25bb未満ではチャートよりタイトに。オープンは小さく、3ベットはオールイン混じりが基準です。" : "";
   const bestJa = jd.bestAct === "r" ? raiseJa : jd.bestAct === "c" ? "コール" : "フォールド";
   coachAdd(jd.cls,
-    `${mark} ${STREET_JA.pre} ${kindJa}: ${actJa(action)}（${code}・${pos}）— GTO頻度 ${jd.pct}%`,
+    `${mark}｜${STREET_JA.pre} ${kindJa}: ${actJa(action)}（${code}・${pos}）— GTO頻度 ${jd.pct}%`,
     `${jd.tag}。${gtoLine}最頻アクションは<b>${bestJa}</b>。${cat} ${note}${approxNote}${depthNote}${effNote}${shortNote}`,
     { cells: chart.cells, hand: code, raiseJa },
     freqBarHTML(fr, raiseJa));
@@ -2374,7 +2370,7 @@ function coachPostflop(hero, ctx, action){
       : ctx.toCall > 0 ? "ベット対応" : "ベット/チェック選択";
     recordJudge(cls, { street: G.street, spot, pos: posName(hero), tags });
   }
-  const mark = cls === "ok" ? "✅" : cls === "mx" ? "🟡" : "❌";
+  const mark = cls === "ok" ? "正解" : cls === "mx" ? "ミックス" : "不正解";
   const story = buildStory(hero, ctx);
   // 相手の推定レンジ表（プリフロップアクション由来・レンジ内の濃さ=頻度）
   let oppGrid = null;
@@ -2391,7 +2387,7 @@ function coachPostflop(hero, ctx, action){
       oppGrid = { cells, hand: null, raiseJa: "レンジ内", label: `📊 ${oppP.name}の推定レンジ表を見る` };
     }
   }
-  coachAdd(cls, `${mark} ${STREET_JA[G.street]}: ${actJa(action)}`, (story ? story + "<br>" : "") + "【判定】" + advice, oppGrid);
+  coachAdd(cls, `${mark}｜${STREET_JA[G.street]}: ${actJa(action)}`, (story ? story + "<br>" : "") + "【判定】" + advice, oppGrid);
 }
 
 /* ---- ボットAI（プリフロップ＝GTOチャート準拠） ---- */
@@ -2875,7 +2871,7 @@ function endGame(won){
     title = "💸 スタックがなくなりました";
   }
   el.innerHTML = `<div class="big">${title}</div>
-    <div style="color:var(--sub);font-size:14px;margin-bottom:12px">${G.handNo}ハンドプレイ ／ コーチ評価 ${score}点（✅=100 🟡=50 ❌=0の平均）</div>
+    <div style="color:var(--sub);font-size:14px;margin-bottom:12px">${G.handNo}ハンドプレイ ／ コーチ評価 ${score}点（正解=100・ミックス=50・不正解=0の平均）</div>
     <button class="gbtn next" onclick="startGame('${G.mode}')"><i>もう一度挑戦</i></button>`;
   el.classList.add("show");
   document.getElementById("gactions").innerHTML = "";
@@ -2906,7 +2902,7 @@ function startGame(mode){
   const startStack = mode === "tour" ? 1500 : G.bb * G.cashDepth;
   G.players = [];
   for (let i = 0; i < 6; i++){
-    const bd = i === 0 ? { name:"あなた", emoji:"😎", color:"#ffd23e" } : BOT_DEFS[i - 1];
+    const bd = i === 0 ? { name:"あなた", emoji:"あ", color:"#ffd23e" } : BOT_DEFS[i - 1];
     G.players.push({
       seat: i, isHero: i === 0, name: bd.name, emoji: bd.emoji, color: bd.color,
       stack: startStack, bet: 0, contrib: 0, hole: null,
