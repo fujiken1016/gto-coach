@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>カジノウォーの確率と控除率｜戦争2.88%・降参3.70%・タイ賭け18.65%</title>
+<meta name="description" content="カジノウォー（6デッキ）の控除率を分数で厳密に計算。同点で戦争は2.88%、降参は3.70%、タイ賭け（10倍）は18.65%。デッキ数別の表と100ハンドの結果の分布つき。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/casino-war">
+<meta property="og:title" content="カジノウォーの確率と控除率｜戦争2.88%・降参3.70%・タイ賭け18.65%">
+<meta property="og:image" content="https://shoubu-lab.com/og_casino_war.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_casino_war.jpg">
+<meta property="og:description" content="カジノウォー（6デッキ）の控除率を分数で厳密に計算。同点で戦争は2.88%、降参は3.70%、タイ賭け（10倍）は18.65%。デッキ数別の表と100ハンドの結果の分布つき。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/casino-war">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カジノウォーの確率と控除率｜戦争2.88%・降参3.70%・タイ賭け18.65%","description":"カジノウォー（6デッキ）の控除率を分数で厳密に計算。同点で戦争は2.88%、降参は3.70%、タイ賭け（10倍）は18.65%。デッキ数別の表と100ハンドの結果の分布つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/casino-war","inLanguage":"ja","datePublished":"2026-11-30T16:00:00+09:00","dateModified":"2026-11-30T16:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"カジノウォーの確率","item":"https://shoubu-lab.com/betting/casino-war"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/casino-war 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ カジノウォーの確率</div>
+<h1>カジノウォーの確率は？同点のときの戦争と降参の控除率、デッキ数による違い、100ハンドの結果</h1>
+<figure class="eye"><img src="/betting/img/cards-1024.webp" srcset="/betting/img/cards-640.webp 640w, /betting/img/cards-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="緑のテーブルに重なるトランプのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+カジノウォーは、ディーラーと1枚ずつ引いて、大きいほうが勝つだけのゲームです。同点（6デッキで7.40%）のとき、戦争に進むと控除率は2.88%、降参すると3.70%です（厳密値）。<b>どのルールでも平均はマイナスで、賭け方で変えられるのは損の大きさの違いだけです。</b>この記事は、確率の計算を確かめるための解説です。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">カジノウォーの確率の結論</a></li>
+<li><a href="#h-rule">ルールと、数えた条件</a></li>
+<li><a href="#h-first">最初の1枚ずつの確率</a></li>
+<li><a href="#h-war">戦争の2.88%は、どこから来るか</a></li>
+<li><a href="#h-surr">戦争と降参はどちらが有利か</a></li>
+<li><a href="#h-deck">デッキ数で何が変わるか</a></li>
+<li><a href="#h-tie">タイ賭けは、なぜ高いか</a></li>
+<li><a href="#h-100">100ハンド続けたら、合計はどうなるか</a></li>
+<li><a href="#h-cmp">他のゲームとの比較</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">カジノウォーの確率の結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.88%</p><p class="tt">同点で戦争（6デッキ）の控除率</p></div><div class="tl"><p class="tn">3.70%</p><p class="tt">同点で降参（賭け金の半分を失う）の控除率</p></div><div class="tl"><p class="tn">18.65%</p><p class="tt">タイ賭け（10倍）の控除率</p></div><figcaption>6デッキのときの厳密値です。賭け金（アンティ）1単位あたりの、平均の損失です。</figcaption></figure>
+<ul>
+<li><b>同点で戦争に進むと、控除率は2.88%です。</b>同点は7.40%しか起きませんが、戦争に負けると賭け金の2倍を失うためです。</li>
+<li><b>降参は3.70%で、戦争より高くなります。</b>降参すると、同点のたびに必ず半分を失います。</li>
+<li>2枚目も同点のときにボーナスがあるテーブルでは、戦争は2.33%（ボーナス1倍）まで下がります。</li>
+<li>タイ賭け（10倍）は18.65%と、メインの賭け（戦争）の約6.5倍です。釣り合う配当は12.52倍です。</li>
+<li>100ハンド続けて合計がプラスなのは、戦争で37.5%、降参で34.2%、タイ賭けだけで20.5%です。</li>
+</ul>
+<p>※賭け金は仮想の単位です。控除率は、賭けが決着する1回あたりの、期待収支のマイナス分です。</p>
+
+<h2 id="h-rule">ルールと、数えた条件</h2>
+<p><b>カジノウォーは、1枚ずつ引いて、数字の大きいほうが勝つゲームです。</b>エースがいちばん強く、スートは関係ありません。</p>
+<ol>
+<li>プレイヤーとディーラーに、1枚ずつ配ります。プレイヤーが大きければ、賭け金と同額（1:1）が払われます。小さければ、賭け金を失います。</li>
+<li>同じ数字（同点）になったら、プレイヤーは「降参」か「戦争」を選びます。降参は、賭け金の半分を払って終わりです。</li>
+<li>戦争は、賭け金と同額のレイズを足して進みます。ディーラーが3枚を捨て札にして、もう1枚ずつ配ります。</li>
+<li>2枚目でプレイヤーが勝つか同点なら、アンティが1:1で払われ、レイズは戻ります。負ければ、アンティとレイズの両方を失います（−2）。</li>
+<li>2枚目も同点のとき、ボーナスを払うテーブルがあります。ボーナスの大きさで、控除率が変わります。</li>
+<li>デッキは、6デッキが標準です（1〜8デッキも数えました）。毎ハンド、新しく混ぜ直す前提です。</li>
+</ol>
+<div class="tablebox fit"><table><caption>戦争の2枚目の結果ごとの損得（アンティ1単位あたり）</caption><thead><tr><th scope="col">ルール</th><th scope="col">勝ち</th><th scope="col">同点</th><th scope="col">負け</th></tr></thead><tbody><tr><th scope="row">戦争（ボーナスなし）</th><td>＋1</td><td>＋1</td><td>−2</td></tr><tr><th scope="row">戦争（ボーナス1倍）</th><td>＋1</td><td>＋2</td><td>−2</td></tr><tr><th scope="row">戦争（ボーナス3倍）</th><td>＋1</td><td>＋4</td><td>−2</td></tr><tr><th scope="row">降参（2枚目なし）</th><td>−0.5</td><td>−0.5</td><td>−0.5</td></tr></tbody></table></div>
+<p>※数字は、アンティ1単位あたりの損得です。降参は、アンティの半分（−0.5）を払うだけで、レイズは足しません。</p>
+
+<h2 id="h-first">最初の1枚ずつの確率</h2>
+<p><b>同点は6デッキで23/311＝7.40%です。</b>勝ちと負けは、同じ46.30%ずつで、最初の1枚だけを見れば、平均の損得は0です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">46.30%</p><p class="tt">プレイヤー勝ち（＋1）</p></div><div class="tl"><p class="tn">7.40%</p><p class="tt">同点（23/311）</p></div><div class="tl"><p class="tn">46.30%</p><p class="tt">ディーラー勝ち（−1）</p></div><figcaption>6デッキの靴から最初の1枚ずつを引くときの、厳密な確率です。</figcaption></figure>
+<p>13分の1（7.69%）より少ないのは、1枚目を引くと、同じ数字の札が靴から1枚減るためです。同点の確率は、（4×デッキ数−1）÷（52×デッキ数−1）で計算できます。</p>
+<div class="tablebox fit"><table><caption>最初の1枚ずつの確率（ハンドのはじめ）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">同点</th><th scope="col">勝ち</th><th scope="col">負け</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>5.88%</td><td>47.06%</td><td>47.06%</td></tr><tr><th scope="row">2デッキ</th><td>6.80%</td><td>46.60%</td><td>46.60%</td></tr><tr><th scope="row">4デッキ</th><td>7.25%</td><td>46.38%</td><td>46.38%</td></tr><tr><th scope="row">6デッキ</th><td>7.40%</td><td>46.30%</td><td>46.30%</td></tr><tr><th scope="row">8デッキ</th><td>7.47%</td><td>46.27%</td><td>46.27%</td></tr><tr><th scope="row">無限（参考）</th><td>7.69%</td><td>46.15%</td><td>46.15%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">1デッキ</p><div class="br2"><span class="bl2">同点</span><span class="bt2x"><i style="width:73.53%"></i></span><span class="bv2">5.88%</span></div></div><div class="bg2"><p class="bn2">2デッキ</p><div class="br2"><span class="bl2">同点</span><span class="bt2x"><i style="width:84.95%"></i></span><span class="bv2">6.80%</span></div></div><div class="bg2"><p class="bn2">4デッキ</p><div class="br2"><span class="bl2">同点</span><span class="bt2x"><i style="width:90.58%"></i></span><span class="bv2">7.25%</span></div></div><div class="bg2"><p class="bn2">6デッキ</p><div class="br2"><span class="bl2">同点</span><span class="bt2x"><i style="width:92.44%"></i></span><span class="bv2">7.40%</span></div></div><div class="bg2"><p class="bn2">8デッキ</p><div class="br2"><span class="bl2">同点</span><span class="bt2x"><i style="width:93.37%"></i></span><span class="bv2">7.47%</span></div></div><figcaption>※最初の1枚ずつが同じ数字になる確率。バーは8%を満点とした長さです。デッキ数が多いほど、同点は増えます。</figcaption></figure>
+<ul>
+<li>1デッキは3/51＝5.88%、8デッキは31/415＝7.47%で、デッキが少ないほど同点は減ります。</li>
+<li>参考ページの1つ（deucescracked）は「デッキが少ないと同点が増える」と書いていました。厳密に数えると逆で、同点が減るぶん、控除率も下がります（1デッキ2.42%）。</li>
+</ul>
+
+<h2 id="h-war">戦争の2.88%は、どこから来るか</h2>
+<p><b>控除率＝同点の確率×同点のあとの平均の損失、です。</b>7.40%×0.389＝2.88%になります。最初の1枚の勝ち負けは対称で、損得に出ません。</p>
+<div class="tablebox fit"><table><caption>同点のあとの「2枚目の勝負」（6デッキ・同点が出た後の確率）</caption><thead><tr><th scope="col">結果</th><th scope="col">確率</th><th scope="col">損得</th></tr></thead><tbody><tr><th scope="row">2枚目で勝ち</th><td>46.30%</td><td>＋1</td></tr><tr><th scope="row">2枚目も同点</th><td>7.40%</td><td>＋1（1倍で＋2）</td></tr><tr><th scope="row">2枚目で負け</th><td>46.30%</td><td>−2</td></tr><tr><th scope="row">平均</th><td>―</td><td>−0.389（1倍で−0.315）</td></tr></tbody></table></div>
+<p>※2枚目の確率は、同点になった数字の札が2枚減った靴から数えました。捨て札の3枚は、誰も見ない札なので、確率を変えません。</p>
+<ul>
+<li>同点のあと、勝つか同点の確率は53.70%です。勝ちは＋1、負けは−2なので、損得なしにするには、勝つ確率が2/3（66.67%）必要です。</li>
+<li>2枚目で勝つ確率も負ける確率も46.30%で、同点が7.40%です。同点を勝ち扱いにしても、勝ちは＋1・負けは−2という差が残ります。</li>
+<li>それでも、勝って増えるのは1単位で、負けて失うのは2単位です。この非対称が、損の大きな原因です。</li>
+</ul>
+<div class="tablebox fit"><table><caption>1ハンドの結果の分布（6デッキ・同点で戦争・ボーナスなし）</caption><thead><tr><th scope="col">結果</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">勝ち（＋1）</th><td>50.27%</td></tr><tr><th scope="row">1枚目で負け（−1）</th><td>46.30%</td></tr><tr><th scope="row">戦争で負け（−2）</th><td>3.42%</td></tr></tbody></table></div>
+<p>※勝ちは、最初の1枚で勝つ場合と、同点から戦争で勝つか同点になる場合の合計です。全ハンドの平均は、0.4630×(＋1)＋0.4630×(−1)＋同点の部分、で計算できます。最初の1枚は打ち消し合い、同点の部分だけが残って−2.88%です。</p>
+
+<h2 id="h-surr">戦争と降参はどちらが有利か（ボーナスの違いも）</h2>
+<p><b>降参は、同点のたびに必ず0.5単位を失うので、控除率は7.40%×0.5＝3.70%です。</b>戦争の同点後の平均（−0.389）は、降参の−0.5より小さい損です。そのため、ボーナスがなくても、戦争のほうが有利です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">戦争（ボーナス3倍）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:30.90%"></i></span><span class="bv2">1.24%</span></div></div><div class="bg2"><p class="bn2">戦争（ボーナス1倍）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:58.25%"></i></span><span class="bv2">2.33%</span></div></div><div class="bg2"><p class="bn2">戦争（ボーナスなし）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:71.93%"></i></span><span class="bv2">2.88%</span></div></div><div class="bg2"><p class="bn2">降参</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:92.44%"></i></span><span class="bv2">3.70%</span></div></div><figcaption>※6デッキでの控除率の比較。バーは4%を満点とした長さです。降参は、ボーナスなしの戦争より高くなります。</figcaption></figure>
+<ul>
+<li>ボーナス1倍（2枚目も同点で＋2）だと、同点後の平均は−0.315で、控除率は2.33%です。</li>
+<li>ボーナス3倍（2枚目も同点で＋4）だと、控除率は1.24%まで下がります。</li>
+<li>2枚目も同点になる確率は、1ハンドあたり0.55%（約183ハンドに1回）です。この確率の低さが、ボーナスの効果を小さくしています。</li>
+</ul>
+<p>※ボーナス3倍は、「ボーナスがアンティの3倍」の表で数えました（2枚目も同点で、レイズの＋1とボーナスの3で、計＋4）。Wizard of Oddsの表と一致しています。</p>
+
+<h2 id="h-deck">デッキ数で何が変わるか</h2>
+<p><b>デッキ数が多いほど、同点が増え、控除率も上がります。</b>戦争（ボーナスなし）は、1デッキの2.42%から、8デッキの2.90%まで変わります。</p>
+<div class="tablebox"><table><caption>デッキ数別の控除率（賭け金1単位あたり）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">同点</th><th scope="col">戦争（ボーナスなし）</th><th scope="col">戦争（ボーナス1倍）</th><th scope="col">降参</th><th scope="col">タイ賭け（10倍）</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>5.88%</td><td>2.42%</td><td>2.06%</td><td>2.94%</td><td>35.29%</td></tr><tr><th scope="row">2デッキ</th><td>6.80%</td><td>2.70%</td><td>2.24%</td><td>3.40%</td><td>25.24%</td></tr><tr><th scope="row">3デッキ</th><td>7.10%</td><td>2.79%</td><td>2.29%</td><td>3.55%</td><td>21.94%</td></tr><tr><th scope="row">4デッキ</th><td>7.25%</td><td>2.84%</td><td>2.31%</td><td>3.62%</td><td>20.29%</td></tr><tr><th scope="row">5デッキ</th><td>7.34%</td><td>2.86%</td><td>2.32%</td><td>3.67%</td><td>19.31%</td></tr><tr><th scope="row">6デッキ</th><td>7.40%</td><td>2.88%</td><td>2.33%</td><td>3.70%</td><td>18.65%</td></tr><tr><th scope="row">7デッキ</th><td>7.44%</td><td>2.89%</td><td>2.34%</td><td>3.72%</td><td>18.18%</td></tr><tr><th scope="row">8デッキ</th><td>7.47%</td><td>2.90%</td><td>2.34%</td><td>3.73%</td><td>17.83%</td></tr><tr><th scope="row">無限（参考）</th><td>7.69%</td><td>2.96%</td><td>2.37%</td><td>3.85%</td><td>15.38%</td></tr></tbody></table></div>
+<p>※表の32個の値（8つのデッキ数×4つのルール）は、Wizard of Oddsの表（2026年11月30日に確認）と、小数第2位まで全部一致しました。無限デッキは、札が減らない場合の参考値です。</p>
+<ul>
+<li>差は1デッキから8デッキで、戦争が約0.48ポイントです。デッキ数より、戦争か降参かの違い（約0.82ポイント）のほうが大きくなります。</li>
+<li>タイ賭けは、デッキ数の影響が最も大きく、1デッキの35.29%から8デッキの17.83%まで変わります。</li>
+</ul>
+
+<h2 id="h-tie">タイ賭けは、なぜ高いか</h2>
+<p><b>タイ賭けは、同点になるかだけに賭ける、メインとは別の賭けです。</b>10倍が払われますが、同点の確率は7.40%しかないので、釣り合う配当は12.52倍です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">7.40%</p><p class="tt">1ハンドで同点になる確率</p></div><div class="tl"><p class="tn">12.52倍</p><p class="tt">釣り合う配当（実際は10倍）</p></div><div class="tl"><p class="tn">13.5</p><p class="tt">同点まで平均のハンド数</p></div><figcaption>6デッキの厳密値です。タイ賭けは、最初の1枚ずつが同じ数字になる賭けです。</figcaption></figure>
+<div class="tablebox fit"><table><caption>タイ賭けの配当ごとの控除率（6デッキ）</caption><thead><tr><th scope="col">配当</th><th scope="col">控除率</th><th scope="col">1ハンドの平均の損益</th></tr></thead><tbody><tr><th scope="row">10倍</th><td>18.65%</td><td>−0.1865</td></tr><tr><th scope="row">11倍</th><td>11.25%</td><td>−0.1125</td></tr><tr><th scope="row">12.52倍（損得なし）</th><td>0%</td><td>0</td></tr></tbody></table></div>
+<p>※控除率は、同点で＋10、それ以外で−1として、23/311から数えました。11倍を払うオンラインの表（Wizard of Oddsに記載）でも、11.25%です。</p>
+<ul>
+<li>10倍は、釣り合う12.52倍より2.52低い配当です。この差が、18.65%のもとです。</li>
+<li>タイ賭けだけを100ハンド続けると、合計がプラスなのは同点が10回以上出たときだけで、その確率は20.5%です。</li>
+<li>ばらつきは大きく（標準偏差28.8単位）、平均は−18.6単位です。</li>
+</ul>
+
+<h2 id="h-100">100ハンド続けたら、合計はどうなるか</h2>
+<p><b>戦争（ボーナスなし）を100ハンド続けた終わりに、合計がプラスなのは37.5%、マイナスなのは58.9%です。</b>降参は、プラスが34.2%まで減ります。</p>
+<div class="tablebox"><table><caption>100ハンド続けたあとの合計（6デッキ・賭け金1単位ずつ）</caption><thead><tr><th scope="col">打ち方</th><th scope="col">合計がプラス</th><th scope="col">ちょうど0</th><th scope="col">合計がマイナス</th><th scope="col">平均の収支（単位）</th><th scope="col">ばらつき（標準偏差）</th><th scope="col">＋10単位以上</th><th scope="col">−10単位以下</th></tr></thead><tbody><tr><th scope="row">同点で戦争（ボーナスなし）</th><td>37.5%</td><td>3.7%</td><td>58.9%</td><td>−2.9</td><td>10.5</td><td>11.9%</td><td>26.4%</td></tr><tr><th scope="row">同点で戦争（ボーナス1倍）</th><td>39.5%</td><td>3.7%</td><td>56.8%</td><td>−2.3</td><td>10.6</td><td>13.2%</td><td>24.9%</td></tr><tr><th scope="row">同点で降参</th><td>34.2%</td><td>1.9%</td><td>63.9%</td><td>−3.7</td><td>9.7</td><td>8.3%</td><td>26.7%</td></tr><tr><th scope="row">タイ賭けだけ</th><td>20.5%</td><td>0.0%</td><td>79.5%</td><td>−18.6</td><td>28.8</td><td>20.5%</td><td>68.0%</td></tr></tbody></table></div>
+<p>※賭け金1単位を毎ハンド賭けた場合。各ハンドが独立という前提で、全部の場合を足し合わせました（畳み込み）。降参の損得は半単位なので、「ちょうど0」の確率が低くなります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">戦争（ボーナスなし）</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:37.47%"></i></span><span class="bv2">37.5%</span></div></div><div class="bg2"><p class="bn2">戦争（ボーナス1倍）</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:39.53%"></i></span><span class="bv2">39.5%</span></div></div><div class="bg2"><p class="bn2">降参</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:34.20%"></i></span><span class="bv2">34.2%</span></div></div><div class="bg2"><p class="bn2">タイ賭けだけ</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:20.47%"></i></span><span class="bv2">20.5%</span></div></div><figcaption>※100ハンド続けた終わりに、合計がプラスになっている確率。バーは0〜100%。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">37.5%</p><p class="tt">戦争で100ハンド後にプラス</p></div><div class="tl"><p class="tn">0.05%</p><p class="tt">100ハンドで同点が1回も出ない確率</p></div><div class="tl"><p class="tn">7.4回</p><p class="tt">100ハンドで同点になる回数の平均</p></div><figcaption>6デッキ・毎ハンド混ぜ直す前提で、全部の場合を足し合わせた値です（2026年11月30日に計算）。</figcaption></figure>
+<ul>
+<li>平均の収支は、戦争で−2.9単位、降参で−3.7単位、タイ賭けだけで−18.6単位です。</li>
+<li>ばらつきは、戦争で10.5単位あります。平均より大きいので、100ハンドでも勝ち負けは大きく動きます。</li>
+<li>100ハンドで、同点は平均7.4回です。同点が1回も出ない確率は0.05%しかありません。</li>
+</ul>
+<p>連敗が続く確率を知りたいときは、<a href="/betting/renpai">連敗確率の計算機</a>が使えます。</p>
+
+<h2 id="h-cmp">他のゲームとの比較</h2>
+<p><b>カジノウォーの戦争は2.88%で、ルーレットやシックボーの大・小と、ほぼ同じ水準です。</b>賭けの1回あたりの値を、このサイトの他のページと並べました。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">カジノウォー（降参）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:92.44%"></i></span><span class="bv2">3.70%</span></div></div><div class="bg2"><p class="bn2">スリーカードポーカー（アンティ＋プレイ）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:84.25%"></i></span><span class="bv2">3.37%</span></div></div><div class="bg2"><p class="bn2">カジノウォー（戦争）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:71.93%"></i></span><span class="bv2">2.88%</span></div></div><div class="bg2"><p class="bn2">シックボー（大・小）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:69.50%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">ルーレット（ヨーロピアン）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:67.50%"></i></span><span class="bv2">2.70%</span></div></div><div class="bg2"><p class="bn2">クラップス（パスライン）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:35.25%"></i></span><span class="bv2">1.41%</span></div></div><div class="bg2"><p class="bn2">バカラ（バンカー）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:26.50%"></i></span><span class="bv2">1.06%</span></div></div><figcaption>※各ページの値との比較（賭けの1回あたり）。バーは4%を満点とした長さです。ゲームによって「1回の賭け」の意味が違うので、並べて眺める目安です。</figcaption></figure>
+<ul>
+<li><a href="/betting/roulette-edge">ルーレット</a>のヨーロピアンは2.70%、<a href="/betting/sic-bo">シックボーの大・小</a>は2.78%です。</li>
+<li><a href="/betting/baccarat">バカラ</a>のバンカーは1.06%、<a href="/betting/craps">クラップスのパスライン</a>は1.41%で、カジノウォーより低くなります。</li>
+<li><a href="/betting/three-card-poker">スリーカードポーカー</a>のアンティ＋プレイは3.37%で、降参と近い値です。</li>
+</ul>
+<p>※賭けの単位が違うので、控除率が低いほど有利、とは言い切れません。1ハンドの速さや、賭ける回数も、損の総額を左右します。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>ルールは、同点で戦争（レイズ＝アンティ）か降参、2枚目の同点はボーナスなし・1倍・3倍の、3通りだけです。2枚目も同点のときに、さらに戦争を繰り返すルール（最大4回までとする解説もあります）は含みません。</li>
+<li>毎ハンド、靴を混ぜ直す前提です。残りの札を数えて賭け方を変える場合は、別の計算になります。</li>
+<li>タイ賭けは、10倍と11倍を数えました。ほかの配当の表は、控除率が違います。</li>
+<li>メインの賭けとタイ賭けを同時にしたときの組み合わせは含みません。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>どのルールでも、平均はマイナスです。賭け金の増やし方を変えても、期待損失は変わりません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、確かめたこと</h2>
+<p>最初の同点の確率と、同点のあとの2枚目の勝負を、札の枚数から分数で数えました。そこから、ルールごとの平均の損得を出し、100ハンドは、1ハンドの結果の分布を100回足し合わせました。</p>
+<ol>
+<li>1〜8デッキ×4つのルールの32個の控除率が、Wizard of Oddsの表と小数第2位まで一致しました。ボーナス3倍（1.24%）と、タイ賭け11倍（11.25%）も一致しました。</li>
+<li>別の方法で数え直しました。C言語で、6デッキの靴から実際に札を引き、同点なら3枚を捨てて2枚目を配る試行を、100ハンド×300万セッション（3億ハンド）繰り返しました。厳密な値との差は、最大でも標準誤差の2.0倍でした。</li>
+<li>捨て札を実際に引く試行でも結果が合ったので、「捨て札の3枚は確率を変えない」という前提は正しいと確かめられました。</li>
+<li>タイ賭けで100ハンド後にプラスの確率は、同点が10回以上の確率（二項分布）と一致しました。</li>
+</ol>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Casino War」<a href="https://wizardofodds.com/games/casino-war/">https://wizardofodds.com/games/casino-war/</a> （ルール、デッキ数別の控除率の表、タイ賭けの配当。2026年11月30日に確認）</li>
+<li>Wikipedia「Casino war」<a href="https://en.wikipedia.org/wiki/Casino_war">https://en.wikipedia.org/wiki/Casino_war</a> （ルール、降参の位置づけ。2026年11月30日に確認）</li>
+<li>Deuces Cracked「Casino War rules, odds」<a href="https://www.deucescracked.com/blog/casino-war-rules-odds-go-to-war-vs-surrender-house-edge">https://www.deucescracked.com/blog/casino-war-rules-odds-go-to-war-vs-surrender-house-edge</a> （戦争・降参・タイ賭けの控除率。デッキ数と同点の関係の記述は、本文のとおり厳密値と食い違います。2026年11月30日に確認）</li>
+</ul>
+<p>2026年11月30日に日本語で検索した範囲では、カジノウォーの控除率を、デッキ数別の厳密値と、100ハンドの結果の分布まで並べたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>同点は6デッキで7.40%です。戦争は2.88%、降参は3.70%、タイ賭けは18.65%で、戦争と降参なら戦争のほうが損は小さくなります。</li>
+<li>戦争は、勝って＋1、負けて−2なので、同点のあとに勝つ確率が53.7%あっても、平均は−0.389の損です。</li>
+<li>デッキ数が多いほど、同点が増えて控除率が上がります（1デッキ2.42%、8デッキ2.90%）。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/baccarat">バカラの確率と控除率</a>を開いて、同じ「カードを1枚ずつ比べる」ゲームの控除率と見比べることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/three-card-poker">スリーカードポーカーの確率</a>、<a href="/betting/craps">クラップスの確率</a>、<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>にあります。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">カジノウォーで、同点になったら戦争と降参のどちらが有利ですか？</span><br>平均の損失は、戦争が2.88%、降参が3.70%（6デッキ）で、戦争のほうが小さくなります。ただし、どちらも平均はマイナスです。</li>
+<li><span class="fq">同点になる確率は？</span><br>6デッキで23/311＝7.40%です。1デッキなら5.88%、8デッキなら7.47%で、デッキが多いほど増えます。</li>
+<li><span class="fq">タイ賭けは得ですか？</span><br>得ではありません。10倍の配当に対して、釣り合う配当は12.52倍で、控除率は18.65%です。100ハンド続けて合計がプラスなのは、同点が10回以上出た20.5%だけです。</li>
+<li><span class="fq">2枚目も同点になったら、どうなりますか？</span><br>ボーナスなしのテーブルでは、レイズが1:1で払われ、アンティは戻ります（アンティ1単位あたり＋1）。ボーナス1倍なら＋2、3倍なら＋4です。ボーナスが大きいほど控除率は下がり、2.88%から2.33%、1.24%になります。</li>
+<li><span class="fq">この数字で、勝つ方法はわかりますか？</span><br>勝つ方法は、わかりません。ルールの選び方で、控除率は1.24%から3.70%（タイ賭けを除く）まで違いますが、どれも平均はマイナスです。賭け金の増やし方を変えても、期待損失は変わりません。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
