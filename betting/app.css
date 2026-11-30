@@ -60,7 +60,7 @@ sub,sup{font-size:14px;line-height:0;}
     var(--panel);}
 table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px;}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #202a52;white-space:nowrap;}
-th{background:var(--panel2);color:var(--cyan);font-weight:700;font-size:14px;position:sticky;top:0;}
+th{background:var(--panel2);color:var(--cyan);font-weight:700;font-size:14px;}
 td:first-child,th:first-child{text-align:left;}
 tr:last-child td{border-bottom:none;}
 td.bad{color:var(--red);font-weight:700;}

@@ -22,7 +22,7 @@ a{color:var(--accent);}
 h1{font-size:32px;line-height:1.35;font-weight:700;margin:8px 0 14px;}
 h2{font-size:24px;line-height:1.35;font-weight:700;margin:40px 0 12px;padding-left:12px;border-left:4px solid var(--accent);}
 h3{font-size:18px;font-weight:700;margin:26px 0 8px;color:var(--ok);}
-p{margin:12px 0;font-size:16px;color:var(--d-text);}
+p{margin:16px 0;font-size:16px;color:var(--d-text);}
 ul,ol{margin:12px 0 12px 22px;}
 li{font-size:16px;margin:7px 0;}
 b,strong{color:var(--d-text);font-weight:700;}
@@ -30,7 +30,7 @@ small,.small{font-size:14px;color:var(--d-text-muted);}
 code{background:#0b0b14;border:1px solid var(--d-line);border-radius:4px;padding:1px 6px;font-size:14px;color:var(--warn);}
 
 .crumb{font-size:14px;color:var(--d-text-muted);margin-bottom:6px;}
-.crumb a{color:var(--d-text-muted);}
+.crumb a{color:var(--d-text-muted);display:inline-block;min-height:48px;line-height:48px;margin:-14px 0;vertical-align:middle;}
 .notice{background:var(--d-surface);border:1px solid var(--d-line-strong);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:15px;color:var(--d-text-muted);}
 .notice b{color:var(--warn);}
 .lead{background:var(--d-surface);border:1px solid var(--d-line);border-left:4px solid var(--ok);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:16px;}
@@ -74,9 +74,9 @@ button{
 }
 button.ghost{background:transparent;color:var(--accent);}
 .out{margin-top:16px;background:#0b0b14;border:1px solid var(--d-line);border-radius:12px;padding:14px;}
-.out .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--d-line);font-size:16px;}
+.out .kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--d-line);font-size:16px;}
 .out .kv:last-child{border-bottom:none;}
-.out .kv span:first-child{color:var(--d-text-muted);}
+.out .kv span:first-child{color:var(--d-text-muted);flex:1 1 9em;min-width:0;}
 .out .kv b{white-space:nowrap;}
 .bar{height:14px;border-radius:8px;background:var(--d-surface-2);overflow:hidden;margin:8px 0 4px;}
 .bar > i{display:block;height:100%;background:var(--accent);}
@@ -87,7 +87,7 @@ button.ghost{background:transparent;color:var(--accent);}
   background:var(--d-surface);border:1px solid var(--d-line-strong);border-radius:12px;
   padding:12px 14px;margin:10px 0;font-size:16px;text-decoration:none;color:var(--accent);}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--d-line);font-size:14px;color:var(--d-text-muted);}
-footer a{color:var(--d-text-muted);display:inline-block;padding:11px 6px;}
+footer a{color:var(--d-text-muted);display:inline-block;min-height:48px;padding:11px 6px;}
 
 /* J540 (2026-11-16): 375px で「根拠」列が横スクロールの先に隠れていた。
    本文が「右端の根拠を必ず見て」と言っているので、スマホでは冗長な控除率列（=100−還元率）を畳み、根拠を画面内に出す */
@@ -114,3 +114,5 @@ footer a{color:var(--d-text-muted);display:inline-block;padding:11px 6px;}
 .stat .l{font-size:14px;color:var(--d-text-muted);line-height:1.5;}
 
 .stat .l,.stat .v{text-wrap:balance;}
+
+sup,sub{font-size:14px;line-height:0}

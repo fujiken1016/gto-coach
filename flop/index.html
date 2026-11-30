@@ -94,7 +94,7 @@ b.s,b.h,b.d,b.c{font-weight:700}
 .tbl th[scope=row],.tbl thead th:first-child{text-align:left;font-size:16px}
 .tbl tbody tr:last-child>*{border-bottom:0}
 .tbl em{font-style:normal;color:var(--gold);font-weight:700}
-@media(max-width:479px){.tbl-wrap{margin:0 -16px;border-radius:0;border-left:0;border-right:0}.tbl th,.tbl td{padding:10px 4px}.tbl th[scope=row]{padding-left:10px;font-size:15px}.tbl td:last-child,.tbl thead th:last-child{padding-right:10px}.tbl td{letter-spacing:-.02em}}
+@media(max-width:479px){.tbl-wrap{margin:0 -16px;border-radius:0;border-left:0;border-right:0}.tbl th,.tbl td{padding:10px 4px}.tbl th[scope=row]{padding-left:10px;font-size:15px}.tbl td:last-child,.tbl thead th:last-child{padding-right:10px}.tbl td{letter-spacing:0}}
 
 /* 日本語の改行：見出しは文節で割ってバランス、本文は孤立文字を避ける（単語途中では割らない） */
 h1,h2,h3,.cap,.note,.lead,.cond li,.sl-tools__d,.band p,.card p{word-break:auto-phrase;line-break:strict}
@@ -148,6 +148,11 @@ footer .links{margin:0 -8px}
   section{padding:56px 0}
   .band{padding:40px 32px}
 }
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
 </style>
 </head>
 <body>
