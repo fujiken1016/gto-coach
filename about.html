@@ -14,14 +14,15 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:linear-gradient(160deg,var(--bg0),var(--bg1));color:var(--text);font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh;line-height:1.9;}
   .wrap{max-width:720px;margin:0 auto;padding:24px 16px 40px;}
-  h1{font-size:22px;font-style:italic;letter-spacing:1px;margin:10px 0 18px;color:var(--cyan);}
-  h2{font-size:15px;color:var(--cyan);margin:22px 0 8px;border-left:3px solid var(--cyan);padding-left:8px;}
+  h1{font-size:clamp(28px,8.5vw,32px);line-height:1.4;font-weight:700;margin:10px 0 20px;color:var(--cyan);;text-wrap:balance;word-break:auto-phrase;}
+  h2{font-size:20px;line-height:1.5;text-wrap:balance;word-break:auto-phrase;color:var(--cyan);margin:28px 0 10px;border-left:3px solid var(--cyan);padding-left:8px;}
   p,li{font-size:16px;line-height:1.8;color:#c9d3f5;}
+  p{margin:0 0 14px;}
   ul{padding-left:20px;margin:6px 0;}
   a{color:var(--cyan);}
-  .home{display:inline-flex;align-items:center;min-height:48px;margin-bottom:8px;font-size:15px;}
-  .date{color:var(--sub);font-size:13px;margin-top:24px;}
-  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--sub);}
+  .home{display:inline-flex;align-items:center;min-height:48px;margin-bottom:8px;font-size:16px;}
+  .date{color:var(--sub);font-size:14px;margin-top:24px;}
+  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--sub);}
   footer a{margin-right:12px;}
 </style><!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>

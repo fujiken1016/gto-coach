@@ -62,6 +62,11 @@ h1{font-size:2rem;line-height:1.4;font-weight:700;margin:12px 0}
 .ph{display:inline-block}
 .lead{font-size:16px;color:var(--muted);max-width:34em}
 .cta-row{display:grid;gap:12px;margin-top:20px}
+/* J934: 数字の要点ボックス（K78・/edge/ の .stats と同じ形・既存トークンのみ） */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.stat .v{text-align:center;font-size:20px;font-weight:700;color:var(--gold);line-height:1.35;word-break:auto-phrase;text-wrap:balance}
+.stat .l{font-size:14px;color:var(--muted);line-height:1.5;text-wrap:balance}
 .note{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.7}
 
 /* ヒーロー右の図：板ごとの13×13のイメージ（実データではない・装飾） */
@@ -238,6 +243,7 @@ footer .links{margin:0 -8px}
 <section>
   <div class="wrap">
     <h2>7枚を横に並べると</h2>
+<div class="stats"><div class="stat"><div class="v">28.4pt</div><div class="l">Cベット頻度の差。K♠7♦2♣ 79.5%、J♠7♠3♠ 51.1%</div></div><div class="stat"><div class="v">40.9%</div><div class="l">BBの降りが最多（Q♠J♥4♠）。最少は8♥6♦2♣の30.5%</div></div><div class="stat"><div class="v">21.5%</div><div class="l">チェックレイズ最多（5♠5♥3♦）。K72は19.4%、J73は10.2%</div></div><div class="stat"><div class="v">79.2%</div><div class="l">K72で33%サイズが占める割合（ほぼ全部）</div></div></div>
     <p>上の表の数値だけから読み取れることを、先に4つ書いておきます（差は表の数字を引き算しただけです）。</p>
     <p><b>Cベットの頻度は、板で28ポイント動きます。</b>いちばん多いK♠7♦2♣が79.5%、いちばん少ないJ♠7♠3♠（スペード3枚のモノトーン）が51.1%で、差は28.4ポイントです。</p>
     <p><b>サイズは33%と75%で、板ごとに使い分けています。</b>K72は33%がほぼ全部（79.2%）、T97は75%が中心（42.8%）、862は33%（36.1%）と75%（38.2%）がほぼ半々、スペード3枚のJ73は75%（33.4%）が中心でした。</p>
@@ -251,7 +257,7 @@ footer .links{margin:0 -8px}
   <div class="wrap">
     <div class="band">
       <h2>見たあとは、手を動かす</h2>
-      <p>早見盤で見た頻度を、GTO Coachのクイズで確かめます。無料で、登録は要りません。</p>
+      <p>早見盤で見た頻度を、GTO Coachのクイズで確かめます。無料で、登録は要りません。</p><div class="stats"><div class="stat"><div class="v">無料</div><div class="l">登録は要りません</div></div></div>
       <a class="btn btn-primary btn-lg" href="/?from=flop-mid">GTO Coachで練習する</a>
     </div>
   </div>
@@ -304,7 +310,7 @@ footer .links{margin:0 -8px}
   <div class="wrap">
     <div class="band">
       <h2>まず1問、解いてみる</h2>
-      <p>どれも無料・登録不要。現金・賭け金は一切扱いません。</p>
+      <p>どれも無料・登録不要。現金・賭け金は一切扱いません。</p><div class="stats"><div class="stat"><div class="v">無料・登録不要</div><div class="l">どのツールも</div></div><div class="stat"><div class="v">現金・賭け金は一切扱わない</div><div class="l">画面の数字はすべて学習用</div></div></div>
       <a class="btn btn-primary btn-lg" href="/?from=flop-end">GTO Coachで練習する</a>
     </div>
   </div>

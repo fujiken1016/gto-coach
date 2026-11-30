@@ -93,6 +93,20 @@ button.ghost{background:transparent;color:var(--accent);}
 .bar > i{display:block;height:100%;background:var(--accent);}
 .bar.b2 > i{background:var(--warn);}
 
+/* J934: 数字の要点ボックス（K78・/edge/ と同形）と、表の数字を並べ直した棒（図）。数字は本文の表のものだけ */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0;}
+.stat{background:var(--d-surface);border:1px solid var(--d-line);border-radius:12px;padding:10px 8px;text-align:center;}
+.stat .v{font-size:20px;font-weight:700;color:var(--warn);line-height:1.35;}
+.stat .l{font-size:14px;color:var(--d-text-muted);line-height:1.5;}
+.hfig{margin:16px 0;background:var(--d-surface);border:1px solid var(--d-line);border-radius:12px;padding:12px;}
+.hfig figcaption{font-size:14px;color:var(--d-text-muted);margin-bottom:8px;line-height:1.5;}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 0;}
+.hl{font-size:14px;color:var(--d-text);line-height:1.5;}
+.hb{display:flex;align-items:center;gap:10px;}
+.hb .bar{flex:1;margin:0;}
+.hb b{font-size:16px;font-weight:700;min-width:4.5em;text-align:right;}
+@media(min-width:560px){.hrow{grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center;gap:12px;}}
+
 .related{margin:34px 0 0;}
 .related a{display:block;min-height:48px;display:flex;align-items:center;gap:10px;
   background:var(--d-surface);border:1px solid var(--d-line-strong);border-radius:12px;

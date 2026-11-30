@@ -74,6 +74,7 @@
 </div>
 
 <h2>仕組みと数式</h2>
+<div class="stats"><div class="stat"><div class="v">b×2ⁿ</div><div class="l">n連敗した直後に賭ける額</div></div><div class="stat"><div class="v">b×(2ⁿ−1)</div><div class="l">そのときまでの累計損失</div></div><div class="stat"><div class="v">+b</div><div class="l">何連敗しても、勝った瞬間の純益は基準額1つ分</div></div></div>
 <p>基準額を <code>b</code> とすると、<b>n連敗した直後</b>の状態はこうなります。</p>
 <div class="eq">
 次に賭ける額 ＝ b × 2<sup>n</sup>　／　それまでの累計損失 ＝ b ×（2<sup>n</sup> − 1）
@@ -183,6 +184,7 @@ n連敗後に勝ったときの純益を計算すると、こうなります。<
 下のシミュレーターでゲームを「バカラ バンカー」に変えると、この挙動をそのまま観察できます。</p>
 
 <h2 id="sim-heading">マーチンゲール法 シミュレーター</h2>
+<div class="stats"><div class="stat"><div class="v">1ゲーム</div><div class="l">ずつ手で進む（結果が勝手に流れることはない）</div></div><div class="stat"><div class="v">最大5,000</div><div class="l">セッションを一括試行で回せる</div></div><div class="stat"><div class="v">再現できる</div><div class="l">乱数シードを入れれば同じ結果を何度でも</div></div></div>
 <p><b>1回プレイ</b>は1ゲームずつ手で進みます（自動再生は任意で、結果が勝手に流れることはありません）。
 <b>一括試行</b>は同じ設定を最大5,000セッション回して、破産確率・収支の分布・期待値との一致を表示します。
 乱数シードを入れれば同じ結果を何度でも再現できます。</p>

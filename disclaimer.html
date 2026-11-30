@@ -14,14 +14,19 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:linear-gradient(160deg,var(--bg0),var(--bg1));color:var(--text);font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh;line-height:1.9;}
   .wrap{max-width:720px;margin:0 auto;padding:24px 16px 40px;}
-  h1{font-size:22px;font-style:italic;letter-spacing:1px;margin:10px 0 18px;color:var(--cyan);}
-  h2{font-size:15px;color:var(--cyan);margin:22px 0 8px;border-left:3px solid var(--cyan);padding-left:8px;}
+  h1{font-size:clamp(28px,8.5vw,32px);line-height:1.4;font-weight:700;margin:10px 0 20px;color:var(--cyan);;text-wrap:balance;word-break:auto-phrase;}
+  h2{font-size:20px;line-height:1.5;text-wrap:balance;word-break:auto-phrase;color:var(--cyan);margin:28px 0 10px;border-left:3px solid var(--cyan);padding-left:8px;}
   p,li{font-size:16px;line-height:1.8;color:#c9d3f5;}
+  p{margin:0 0 14px;}
   ul{padding-left:20px;margin:6px 0;}
   a{color:var(--cyan);}
-  .home{display:inline-flex;align-items:center;min-height:48px;margin-bottom:8px;font-size:15px;}
-  .date{color:var(--sub);font-size:13px;margin-top:24px;}
-  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:13px;color:var(--sub);}
+  .sum,.note{background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 16px;}
+  .sum b{display:block;font-size:16px;color:var(--cyan);margin-bottom:4px;}
+  .note{border-left:3px solid var(--cyan);}
+  .note p{margin:0;}
+  .home{display:inline-flex;align-items:center;min-height:48px;margin-bottom:8px;font-size:16px;}
+  .date{color:var(--sub);font-size:14px;margin-top:24px;}
+  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--sub);}
   footer a{margin-right:12px;}
 </style><!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
@@ -55,15 +60,16 @@
 </head><body><div class="wrap">
 <a class="home" href="./">← GTO Coach に戻る</a>
 <h1>免責事項</h1>
+<div class="sum"><b>要点（詳しくは下の各項目）</b><ul><li>現金・賭け金・賞金・ポイントは一切扱わず、チップ・金額は学習用の数値です。</li><li>解説の数値は近似・簡略化した参考情報で、最適解や実際の結果を保証しません。</li><li>馬券・舟券は20歳未満の方は購入できません。依存が心配な方は公的な相談窓口へ。</li></ul></div>
 <h2>1. 学習目的のサービスです</h2>
 <p>当サイトはポーカー（テキサスホールデム）の<b>戦略学習</b>を目的としたトレーニングツールです。金銭を賭ける行為を推奨・斡旋するものではありません。オンラインカジノ等への誘導・紹介は一切行いません。</p>
-<p><b>当サイトは現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>画面に表示されるチップ・金額はすべて学習用の数値であり、実際の金銭的価値はありません。これは当サイト内のシミュレーター類（ベッティングシステム検証室を含む）にも同様に当てはまります。</p>
+<div class="note"><p><b>当サイトは現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>画面に表示されるチップ・金額はすべて学習用の数値であり、実際の金銭的価値はありません。これは当サイト内のシミュレーター類（ベッティングシステム検証室を含む）にも同様に当てはまります。</p></div>
 <h2>2. 戦略情報の正確性について</h2>
 <p>当サイトのGTO判定は、自作ソルバーの出力・公開されている集計データ・理論式に基づく<b>近似・簡略化された参考情報</b>です。完全な最適解を保証するものではなく、実際のプレイ結果についても一切の責任を負いません。</p>
 <p>還元率ラボ・公営競技の資金管理法・ケリー基準・宝くじ・ホールデータラボなどの解説ページに載せた数値は、法令・公式サイトの公表値と、当サイトの計算（Pythonなどでの再計算を含む）にもとづく<b>学習用の参考情報</b>です。法改正・制度変更・年度の更新で変わることがあるため、実際に判断する前に、各ページに書いた出典（e-Gov法令検索、JRA・BOAT RACE・宝くじ公式サイトなど）で最新の情報を確認してください。ホールデータラボは公開されたデータの過去の集計であり、掲載店舗とは一切関係がなく、店舗の運営方針や今後の結果を示すものではありません。</p>
 <h2>3. 損害について</h2>
 <p>当サイトの利用によって生じたいかなる損害についても、運営者は責任を負いかねます。ポーカーなど金銭を賭ける行為を実際に行う場合は、居住地域の法令を遵守し、自己の責任と判断で行ってください。馬券・舟券は20歳未満の方は購入できません（競馬法第28条・モーターボート競走法第12条）。パチンコ・パチスロ店は18歳未満の方の立入りが禁止されています。</p>
-<p>ギャンブル等への依存が心配な方は、各都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</p>
+<div class="note"><p>ギャンブル等への依存が心配な方は、各都道府県・政令指定都市の精神保健福祉センターなど、公的な相談窓口をご利用ください。</p></div>
 <h2>4. 出典・ライセンス</h2>
 <p>プリフロップチャートは、自作ソルバー（実現率モデル）の出力を外部の公開値で校正したものです。ただしオープン後の参加（ISO）5種とBTN・SBのオープン2種の計7種は <a href="https://github.com/AHTOOOXA/poker-charts" target="_blank" rel="noopener">poker-charts (MIT License)</a> 収録データを使用しています。押し引きチャートはナッシュ均衡の公開チャート、ポストフロップの頻度・理論はGTO関連の公開文献を参照しています。</p>
 <h2>5. リンク先について</h2>
