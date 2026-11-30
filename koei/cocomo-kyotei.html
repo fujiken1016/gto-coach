@@ -15,7 +15,7 @@
 <meta property="og:description" content="ココモ法を競艇（ボートレース）で回せる無料シミュレーター。オッズ別の早見表つき。ココモ法は配当3倍を前提にした数列なので、オッズが3倍を割ると的中しても損失が残ります。どの連敗数から成立しなくなるかを表と実測で確認できます。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/koei/cocomo-kyotei">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ココモ法 競艇 シミュレーション｜早見表と「勝てない」と言われる理由を数字で確かめる","description":"ココモ法を競艇（ボートレース）で回せる無料シミュレーター。オッズ別の早見表つき。ココモ法は配当3倍を前提にした数列なので、オッズが3倍を割ると的中しても損失が残ります。どの連敗数から成立しなくなるかを表と実測で確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/koei/cocomo-kyotei","inLanguage":"ja","datePublished":"2026-09-02T15:45:53+09:00","dateModified":"2026-11-16T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -77,6 +77,7 @@
 </div>
 
 <h2>まず前提：競艇の払戻率は75%</h2>
+<div class="stats"><div class="stat"><div class="v">75%</div><div class="l">競艇の払戻率（BOAT RACE公式の用語辞典）</div></div><div class="stat"><div class="v neg">25%</div><div class="l">競艇の控除率（どんな買い方でも変わらない）</div></div><div class="stat"><div class="v neg">9〜24倍</div><div class="l">ルーレット2.70%・バカラのバンカー1.06% と比べた不利さ</div></div></div>
 <p>BOAT RACE公式の用語辞典（払戻金）にはこう書かれています。
 <b>「勝舟投票券の的中者に対して売上金（返還金を除く）の額の100分の75（正式には100分の75以上で施行者の定める率）に相当する金額を的中者に按分して払戻金とする」</b>。
 根拠法のモーターボート競走法（昭和26年法律第242号）も、払戻金を売上金の「百分の七十五以上国土交通大臣が定める率以下の範囲内で施行者が定める率」と規定しています。</p>
@@ -91,7 +92,7 @@
 <p>賭け金の並びと、そこまでの累計損失です。数列そのものはオッズに関係なく同じになります。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>何回目</th><th>その回の賭け金</th><th>直前までの累計損失</th><th>そこまで全外れの確率※</th></tr></thead>
+<thead><tr><th scope="col">何回目</th><th scope="col">その回の賭け金</th><th scope="col">直前までの累計損失</th><th scope="col">そこまで全外れの確率※</th></tr></thead>
 <tbody>
 <tr><td>1回目</td><td>1,000</td><td>0</td><td>100%</td></tr>
 <tr><td>2回目</td><td>1,000</td><td>1,000</td><td>87.5%</td></tr>
@@ -110,6 +111,7 @@
 </div>
 <div class="scrollhint">※ 表は横にスクロールできます。<br>
 ※確率は「オッズ6.0倍の舟券を平均的に買った場合」（的中率 ＝ 払戻率75% ÷ 6.0 ＝ 12.5%）で計算しています。</div>
+<div class="stats"><div class="stat"><div class="v neg">30.1%</div><div class="l">9回続けて外れ、10回目の賭けに進む確率</div></div><div class="stat"><div class="v">55,000円</div><div class="l">そのときの10回目の賭け金</div></div><div class="stat"><div class="v neg">88,000円</div><div class="l">累計で消えた額</div></div><div class="stat"><div class="v">12.5%</div><div class="l">的中率（オッズ6.0倍の舟券を平均的に買った場合）</div></div></div>
 
 <p>右端の列を見てください。<b>9回続けて外れ、10回目の賭けに進む確率は30.1%</b>です。3回に1回近く起きます（10回連続で外れる確率は26.3%）。
 そのとき10回目の賭け金は55,000円、それまでに88,000円が消えています。
@@ -121,7 +123,7 @@
 n連敗後に的中したときの純益を、オッズ別に計算するとこうなります。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>オッズ</th><th>連敗なし</th><th>2連敗後</th><th>4連敗後</th><th>5連敗後</th><th>6連敗後</th><th>8連敗後</th></tr></thead>
+<thead><tr><th scope="col">オッズ</th><th scope="col">連敗なし</th><th scope="col">2連敗後</th><th scope="col">4連敗後</th><th scope="col">5連敗後</th><th scope="col">6連敗後</th><th scope="col">8連敗後</th></tr></thead>
 <tbody>
 <tr><td>2.0倍</td><td class="good">+1,000</td><td>±0</td><td class="bad">−2,000</td><td class="bad">−4,000</td><td class="bad">−7,000</td><td class="bad">−20,000</td></tr>
 <tr><td>2.5倍</td><td class="good">+1,500</td><td class="good">+1,000</td><td class="good">+500</td><td>±0</td><td class="bad">−500</td><td class="bad">−3,000</td></tr>
@@ -162,7 +164,7 @@ E[トータルの収支] ＝ −（控除率25%）×（賭けた総額）
 同じ数字を入れれば再現できます。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>設定</th><th>平均の総ベット額</th><th>平均収支（実測）</th><th>理論値<br>−25%×総ベット額</th><th>プラス率</th><th>続行不能</th><th>回収率</th></tr></thead>
+<thead><tr><th scope="col">設定</th><th scope="col">平均の総ベット額</th><th scope="col">平均収支（実測）</th><th scope="col">理論値<br>−25%×総ベット額</th><th scope="col">プラス率</th><th scope="col">続行不能</th><th scope="col">回収率</th></tr></thead>
 <tbody>
 <tr><td>定額・オッズ6.0倍</td><td>100,000</td><td class="bad">−25,323</td><td>−25,000</td><td>11.3%</td><td class="good">0.0%</td><td>74.68%</td></tr>
 <tr><td>ココモ法・オッズ6.0倍</td><td>127,027</td><td class="bad">−31,796</td><td>−31,757</td><td>23.8%</td><td class="bad">99.9%</td><td>74.97%</td></tr>
@@ -192,6 +194,7 @@ E[トータルの収支] ＝ −（控除率25%）×（賭けた総額）
 </div>
 
 <h2>よくある質問</h2>
+<div class="stats"><div class="stat"><div class="v">3.75%</div><div class="l">3連単・オッズ20倍の的中率</div></div><div class="stat"><div class="v neg">68%</div><div class="l">その条件で10連敗が起きる確率</div></div><div class="stat"><div class="v">55,000円</div><div class="l">ココモ法の10回目の賭け金（累計88,000円）</div></div></div>
 
 <h3>「ココモ法は理論上100%プラスで終わる」と書いてあるサイトがありますが</h3>
 <p>その説明は<b>「配当が常に3倍以上」かつ「資金が無限」かつ「当たるまで続けられる」</b>の3つが同時に成り立つ場合の話です。

@@ -15,7 +15,7 @@
 <meta property="og:description" content="JRA公式の券種別払戻率（単勝80%〜WIN5 70%）と競艇75%を一次情報から整理。控除率が20〜30%であることと、同じ資金を回し続けると期待値が指数関数で削られる「控除率の壁」を計算機で確認できます。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/koei/koujoritsu">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"競馬・競艇の控除率一覧｜券種別の払戻率と「控除率の壁」計算機","description":"JRA公式の券種別払戻率（単勝80%〜WIN5 70%）と競艇75%を一次情報から整理。控除率が20〜30%であることと、同じ資金を回し続けると期待値が指数関数で削られる「控除率の壁」を計算機で確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/koei/koujoritsu","inLanguage":"ja","datePublished":"2026-09-02T15:45:53+09:00","dateModified":"2026-11-16T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -78,7 +78,7 @@
 <p>JRA公式「馬券のルール」に掲載されている<b>勝馬投票法ごとの設定払戻率【平成26年6月7日以降】</b>です。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>投票法</th><th>設定払戻率</th><th>控除率</th><th>1万円賭けたときの期待収支</th></tr></thead>
+<thead><tr><th scope="col">投票法</th><th scope="col">設定払戻率</th><th scope="col">控除率</th><th scope="col">1万円賭けたときの期待収支</th></tr></thead>
 <tbody>
 <tr><td>単勝</td><td>80.00%</td><td class="bad">20.00%</td><td class="bad">−2,000 円</td></tr>
 <tr><td>複勝</td><td>80.00%</td><td class="bad">20.00%</td><td class="bad">−2,000 円</td></tr>
@@ -110,7 +110,7 @@
 <p>控除率は、同じ「1円賭けたときにいくら失うか」という物差しで比較できます。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>ゲーム／券種</th><th>控除率</th><th>公営競技の何分の1か</th></tr></thead>
+<thead><tr><th scope="col">ゲーム／券種</th><th scope="col">控除率</th><th scope="col">公営競技の何分の1か</th></tr></thead>
 <tbody>
 <tr><td>バカラ バンカー</td><td class="good">1.06%</td><td>3連単の約26分の1</td></tr>
 <tr><td>ヨーロピアンルーレット 赤/黒</td><td class="good">2.70%</td><td>3連単の約10分の1</td></tr>
@@ -139,7 +139,7 @@
 </div>
 <div class="tablebox">
 <table>
-<thead><tr><th>払戻率</th><th>1回転</th><th>5回転</th><th>10回転</th><th>20回転</th></tr></thead>
+<thead><tr><th scope="col">払戻率</th><th scope="col">1回転</th><th scope="col">5回転</th><th scope="col">10回転</th><th scope="col">20回転</th></tr></thead>
 <tbody>
 <tr><td>80.0%（単勝・複勝）</td><td>80,000</td><td>32,768</td><td class="bad">10,737</td><td class="bad">1,153</td></tr>
 <tr><td>77.5%（馬連・ワイド）</td><td>77,500</td><td>27,958</td><td class="bad">7,817</td><td class="bad">611</td></tr>
@@ -166,7 +166,7 @@
 一方で平均的な購入者の的中率は <code>払戻率 ÷ オッズ</code>。この差が控除率のぶんです。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>オッズ</th><th>平均的な購入者の的中率（払戻率80%）</th><th>回収率100%に必要な的中率</th><th>必要な上振れ</th></tr></thead>
+<thead><tr><th scope="col">オッズ</th><th scope="col">平均的な購入者の的中率（払戻率80%）</th><th scope="col">回収率100%に必要な的中率</th><th scope="col">必要な上振れ</th></tr></thead>
 <tbody>
 <tr><td>1.5倍</td><td>53.33%</td><td>66.67%</td><td class="bad">+13.33ポイント</td></tr>
 <tr><td>2.0倍</td><td>40.00%</td><td>50.00%</td><td class="bad">+10.00ポイント</td></tr>

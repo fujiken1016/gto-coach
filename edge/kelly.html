@@ -15,7 +15,7 @@
 <meta property="og:description" content="ケリー基準の最適賭け金比率 f*＝(bp−q)/b を対数成長率の式から導出して計算。控除率のあるゲームでは f* が負になり「最適な賭け金はゼロ」になることも確認できます。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/edge/kelly">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ケリー基準の計算機｜期待値がプラスでも「賭けすぎ」で資金が減る理由","description":"ケリー基準の最適賭け金比率 f*＝(bp−q)/b を対数成長率の式から導出して計算。控除率のあるゲームでは f* が負になり「最適な賭け金はゼロ」になることも確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/edge/kelly","inLanguage":"ja","datePublished":"2026-09-06T01:57:26+09:00","dateModified":"2026-11-16T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -91,6 +91,7 @@
 </div>
 
 <h2 id="s1">1. なぜ「平均」ではなく「対数」で考えるのか</h2>
+<div class="stats"><div class="stat"><div class="v"><span style="white-space:nowrap">f* ＝</span><br><span style="white-space:nowrap">(b·p − q) / b</span></div><div class="l">ケリー基準の答え（g(f) を最大にする賭け金比率）</div></div><div class="stat"><div class="v neg">0以下</div><div class="l">b·p − q が0以下なら f* も0以下＝「賭けるな」と数式が答えている</div></div><div class="stat"><div class="v">≒ 2f*</div><div class="l">g(f) が再び0に戻る比率。その先はマイナス＝張りすぎ</div></div></div>
 
 <p>1回の賭けで、確率 <code>p</code> で賭け金の <code>b</code> 倍を得て、確率 <code>q = 1 − p</code> で賭け金を失うとします。
 手持ち資金のうち比率 <code>f</code>（0以上1以下）を毎回張ると、資金は勝てば <code>1 + bf</code> 倍、負ければ <code>1 − f</code> 倍になります。</p>
@@ -185,6 +186,7 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
 「自分に起きやすい結果」を見たいときは中央値側で見るほうが実態に近くなります。</p>
 
 <h2 id="s3">3. この式が言っている、3つのこと</h2>
+<div class="stats"><div class="stat"><div class="v neg">−2.70%</div><div class="l">ヨーロピアンルーレットの赤のエッジ（18/37 − 19/37 ＝ −1/37）</div></div><div class="stat"><div class="v">約75%</div><div class="l">ケリーの半分（5%）を張ったときに残る成長率（最大値に対して）</div></div><div class="stat"><div class="v neg">約0.99倍</div><div class="l">ケリーの2倍（20%）を張った100回後の資金。有利な賭けでも増えない</div></div></div>
 
 <h3>① 期待値がマイナスなら、最適な賭け金はゼロ</h3>
 <p>控除率のあるゲームでは <code>b·p − q</code> が必ずマイナスになります。
@@ -213,7 +215,7 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
 このとき1回あたりの成長率は約 0.00501 で、100回続ければ資金はおよそ 1.65 倍です（※上の計算機で実測）。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th>張る比率 f</th><th>1回あたりの成長率 g(f)</th><th>最大値に対する割合</th><th>100回後の資金</th></tr></thead>
+<thead><tr><th scope="col">張る比率 f</th><th scope="col">1回あたりの成長率 g(f)</th><th scope="col">最大値に対する割合</th><th scope="col">100回後の資金</th></tr></thead>
 <tbody>
 <tr><td>5%（ハーフケリー）</td><td class="hi">+0.00375</td><td>約75%</td><td>約1.45倍</td></tr>
 <tr><td>10%（ケリー f*）</td><td class="hi">+0.00501</td><td>100%（最大）</td><td>約1.65倍</td></tr>
@@ -251,7 +253,7 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
 <p>上の表は、勝率55%が本当に正しい場合の話です。実際には勝率は自分で見積もるしかなく、ここがいちばん外れます。
 <b>真の勝率が見積もりより低かったとき</b>、同じ比率を張り続けるとどうなるかを、g(f) をそのまま計算して並べました（b＝1・100回後の資金は中央値の目安）。</p>
 <div class="tablebox"><table>
-<thead><tr><th>本当の勝率</th><th>10%張る（55%と信じたケリー）</th><th>5%張る（その半分）</th></tr></thead>
+<thead><tr><th scope="col">本当の勝率</th><th scope="col">10%張る（55%と信じたケリー）</th><th scope="col">5%張る（その半分）</th></tr></thead>
 <tbody>
 <tr><td>55%（見積もり通り）</td><td>約1.65倍</td><td>約1.46倍</td></tr>
 <tr><td>53%</td><td>約1.11倍</td><td>約1.19倍</td></tr>

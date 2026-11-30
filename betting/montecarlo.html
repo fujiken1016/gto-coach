@@ -15,7 +15,7 @@
 <meta property="og:description" content="カジノのモンテカルロ法を、1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。[1,2,3]の数列の伸び方、破綻する条件、期待値がマイナスのままの理由を実測で確認。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/betting/montecarlo">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"モンテカルロ法（カジノ）シミュレーション｜数列の仕組みと期待値を実測する","description":"カジノのモンテカルロ法を、1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。[1,2,3]の数列の伸び方、破綻する条件、期待値がマイナスのままの理由を実測で確認。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/montecarlo","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-09-03T17:14:49+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -109,6 +109,7 @@
 数列が終わるかどうかは変わります。</p>
 
 <h2>1サイクル完了で、いくら儲かるのか</h2>
+<div class="stats"><div class="stat"><div class="v pos">+6,000円</div><div class="l">1:1のゲームで数列（1 2 3・基準額1,000円）が消えたときの利益。必ず一定</div></div><div class="stat"><div class="v">8,000円</div><div class="l">2:1のゲームの最頻値（3,000サイクルの実測）</div></div><div class="stat"><div class="v">24,000円以上</div><div class="l">2:1のゲームの上位10%（同じ実測）</div></div></div>
 <p>1:1のゲームでは答えが一定です。<b>数列が消えたときの利益は、必ず最初に書いた数列の合計になります。</b>
 <code>1 2 3</code>（基準額1,000円）なら <b>+6,000円</b>。何ゲームかかっても、途中で何連敗しても、消えれば +6,000円です。
 このシミュレーターで実際に3,000サイクル回して確認したところ、完了したサイクルの利益は<b>すべて 6,000円ちょうど</b>でした。</p>
@@ -188,6 +189,7 @@ k回目の賭け金は <code>(k+3) × 基準額</code> です。</p>
 <b>負ける原因は数列の組み方ではなく控除率です。</b></p>
 
 <h2>よくある誤解</h2>
+<div class="stats"><div class="stat"><div class="v">144,355円</div><div class="l">マーチンゲール法の平均総ベット額（上の実測）</div></div><div class="stat"><div class="v neg">341,092円</div><div class="l">モンテカルロ法の平均総ベット額（同じ実測）</div></div></div>
 <h3>「負けた分を数列で管理しているから安全」</h3>
 <p>数列は「いくら負けているか」を記録しているだけで、勝ちやすくする効果はありません。
 次にボールが赤に落ちる確率は、数列の中身と無関係に 18/37 のままです。</p>

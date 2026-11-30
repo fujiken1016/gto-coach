@@ -733,7 +733,7 @@
         rows += tr(k + ' 回転', fmt(fund * Math.pow(R, k)) + ' 円（' + pct(Math.pow(R, k)) + '）', k >= 10 ? 'bad' : '');
       });
       var tb = el('div', 'tablebox');
-      tb.innerHTML = '<table><thead><tr><th>回転数</th><th>期待して手元に残る額</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      tb.innerHTML = '<table><thead><tr><th scope="col">回転数</th><th scope="col">期待して手元に残る額</th></tr></thead><tbody>' + rows + '</tbody></table>';
       out.appendChild(tb);
 
       var msg = el('div', 'msg');

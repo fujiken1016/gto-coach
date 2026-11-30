@@ -15,7 +15,7 @@
 <meta property="og:description" content="公営競技・宝くじ・カジノの還元率（控除率）を1枚で比較。競馬・競輪・オートは法律で下限70%、競艇は75%、宝くじは上限50%。カジノ側は全列挙で導出。現金は一切扱いません。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shoubu-lab.com/edge/">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ギャンブル還元率ランキング｜控除率を法律の条文と数式から横断比較","description":"公営競技・宝くじ・カジノの還元率（控除率）を1枚で比較。競馬・競輪・オートは法律で下限70%、競艇は75%、宝くじは上限50%。カジノ側は全列挙で導出。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/edge/","inLanguage":"ja","datePublished":"2026-09-06T01:57:26+09:00","dateModified":"2026-11-16T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -78,7 +78,7 @@
 
 <div class="tablebox">
 <table>
-<thead><tr><th>種目・賭け方</th><th>還元率</th><th>控除率</th><th>根拠</th></tr></thead>
+<thead><tr><th scope="col">種目・賭け方</th><th scope="col">還元率</th><th scope="col">控除率</th><th scope="col">根拠</th></tr></thead>
 <tbody>
 <tr><td>ブラックジャック（ベーシック戦略）</td><td class="hi">約 99.5%</td><td class="hi">約 0.5%</td><td>参考値・ルール依存</td></tr>
 <tr><td>バカラ　バンカー（5%コミッション）</td><td class="hi">98.94%</td><td class="hi">1.06%</td><td>8デッキ全列挙で確認</td></tr>
@@ -117,6 +117,8 @@ E[収支] ＝ −（控除率）×（賭けた総額）
 <p>この式が意味するのは、<b>還元率の表は「1回あたりの損失率」ではなく「回転させた総額に対する目減り率」の表</b>だということです。
 だから同じ1万円でも、<b>1回だけ賭けるのか、1,000円ずつ100回に分けるのかで、期待損失は10倍変わります</b>。
 下の計算機はそこを確かめるためのものです。</p>
+
+<div class="stats"><div class="stat"><div class="v neg">10倍</div><div class="l">同じ1万円でも、1回だけ賭けるか1,000円ずつ100回に分けるかで変わる期待損失</div></div><div class="stat"><div class="v">賭けた総額</div><div class="l">賭け方を変えても、この式で動かせるのはこの項だけ</div></div></div>
 
 <h2 id="tool-top">計算機：同じ資金が、何回で半分になるか</h2>
 
@@ -166,6 +168,7 @@ JRAが公表している設定値（単勝・複勝80%〜WIN5 70%）は
 <div class="quote">「…舟券の売上金…の額の<b>百分の七十五以上</b>国土交通大臣が定める率以下の範囲内で施行者が定める率に相当する金額を…払戻金として交付しなければならない」</div>
 <p>公営競技の中で<b>法定下限がいちばん高いのは競艇</b>です。この1条文が、還元率の比較記事で競艇が上位に来る理由です。</p>
 
+<div class="stats"><div class="stat"><div class="v">下限70%</div><div class="l">競馬（競馬法 第8条）。実際の設定値は券種ごとにJRAが決める</div></div><div class="stat"><div class="v">下限75%</div><div class="l">競艇（モーターボート競走法 第15条）。公営競技で法定下限がいちばん高い</div></div><div class="stat"><div class="v">下限70%</div><div class="l">競輪（自転車競技法 第12条）・オートレース（小型自動車競走法 第16条）</div></div><div class="stat"><div class="v neg">上限50%</div><div class="l">宝くじ（当せん金付証票法 第5条）。ここだけ「これ以上返してはならない」</div></div></div>
 <h3>競輪・オートレース — 下限 70%</h3>
 <div class="quote">競輪（自転車競技法 第12条）「…車券の売上金…の額に<b>百分の七十以上</b>経済産業大臣が定める率以下の範囲内で競輪施行者が定める率を乗じて得た額…」</div>
 <div class="quote">オートレース（小型自動車競走法 第16条）「…勝車投票券の売上金…の額に<b>百分の七十以上</b>経済産業大臣が定める率以下の範囲内で…」</div>
@@ -178,6 +181,7 @@ JRAが公表している設定値（単勝・複勝80%〜WIN5 70%）は
 還元率ランキングで宝くじが常に最下位付近にいるのは、運用の結果ではなく<b>制度設計そのもの</b>です（→ <a href="/edge/takarakuji">条文と当せん確率をまとめた宝くじ専用ページ</a>）。</p>
 
 <h2>カジノ側の控除率は、数え上げで確定する</h2>
+<div class="stats"><div class="stat"><div class="v neg">−5.263%</div><div class="l">0と00がある38マス台の期待収支（賭け金1あたり）</div></div><div class="stat"><div class="v neg">−2.703%</div><div class="l">0だけの37マス台</div></div><div class="stat"><div class="v neg">−1.351%</div><div class="l">ラ・パルタージュ付き（偶数賭けに限る）</div></div></div>
 
 <p>公営競技が「法律で決まる」のに対して、カジノゲームの控除率は<b>配当表とルールから一意に計算できます</b>。
 ここに載せた4つは、このページのために実際に数え上げて出した値です。</p>

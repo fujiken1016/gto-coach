@@ -80,7 +80,9 @@ h1{font-size:2rem;line-height:1.4;font-weight:700;margin:12px 0}
 .v{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
 b.s{color:#e6e6ef}b.h{color:#ff6b7d}b.d{color:#6aa8ff}b.c{color:#3ddc97}
 b.s,b.h,b.d,b.c{font-weight:700}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+  /* J921: 横にはみ出す端に影（local＝中身と一緒に動く覆い／scroll＝箱に固定の影） */
+  background:linear-gradient(to right,var(--bg) 30%,rgba(16,16,24,0)) left center/36px 100% no-repeat local,linear-gradient(to left,var(--bg) 30%,rgba(16,16,24,0)) right center/36px 100% no-repeat local,linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,0)) left center/14px 100% no-repeat scroll,linear-gradient(to left,rgba(0,0,0,.55),rgba(0,0,0,0)) right center/14px 100% no-repeat scroll,var(--bg)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .tbl thead th{color:var(--muted);font-weight:700;background:var(--surface);line-height:1.4;vertical-align:bottom}

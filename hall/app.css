@@ -25,7 +25,7 @@ h3{font-size:18px;font-weight:700;margin:26px 0 8px;color:var(--ok);}
 p{margin:12px 0;font-size:16px;color:var(--d-text);}
 ul,ol{margin:12px 0 12px 22px;}
 li{font-size:16px;margin:7px 0;}
-b,strong{color:#fff;font-weight:700;}
+b,strong{color:var(--d-text);font-weight:700;}
 small,.small{font-size:14px;color:var(--d-text-muted);}
 code{background:#0b0b14;border:1px solid var(--d-line);border-radius:4px;padding:1px 6px;font-size:14px;color:var(--warn);}
 
@@ -34,14 +34,21 @@ code{background:#0b0b14;border:1px solid var(--d-line);border-radius:4px;padding
 .notice{background:var(--d-surface);border:1px solid var(--d-line-strong);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:15px;color:var(--d-text-muted);}
 .notice b{color:var(--warn);}
 .lead{background:var(--d-surface);border:1px solid var(--d-line);border-left:4px solid var(--ok);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:16px;}
-.warn{background:#2a1420;border:1px solid #7a2740;border-left:4px solid var(--err);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:16px;color:#ffd9e2;}
-.warn b{color:#fff;}
+.warn{background:#2a1420;border:1px solid #7a2740;border-left:4px solid var(--err);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:16px;color:var(--d-text);}
+.warn b{color:var(--d-text);}
 .quote{background:#0b0b14;border:1px solid var(--d-line);border-left:4px solid var(--d-line-strong);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:15px;color:var(--d-text-muted);}
 
 .eq{background:#0b0b14;border:1px solid var(--d-line);border-radius:12px;padding:16px;margin:14px 0;text-align:center;font-size:17px;color:var(--warn);line-height:1.95;}
 .eq .small{display:block;margin-top:8px;color:var(--d-text-muted);}
 
-.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--d-line);border-radius:12px;background:var(--d-surface);}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--d-line);border-radius:12px;
+  /* J921: 横にはみ出す端に影を出す（local＝中身と一緒に動く覆い／scroll＝箱に固定の影）。betting/app.css と同じ方式 */
+  background:
+    linear-gradient(to right,var(--d-surface) 30%,rgba(26,26,38,0)) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--d-surface) 30%,rgba(26,26,38,0)) right center/36px 100% no-repeat local,
+    linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,0)) left center/14px 100% no-repeat scroll,
+    linear-gradient(to left,rgba(0,0,0,.55),rgba(0,0,0,0)) right center/14px 100% no-repeat scroll,
+    var(--d-surface);}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;}
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--d-line);white-space:nowrap;}
 th{background:var(--d-surface-2);color:var(--accent);font-weight:700;font-size:14px;}
@@ -60,7 +67,7 @@ td{vertical-align:top;}
 .toc ol{margin:8px 0 0 22px;}
 .toc a{display:inline-block;min-height:48px;line-height:48px;}
 .warn ul{margin:10px 0 0 22px;}
-.warn li{font-size:16px;color:#ffd9e2;}
+.warn li{font-size:16px;color:var(--d-text);}
 .notice b{color:var(--warn);}
 
 /* ---- 計算機 ---- */
@@ -74,7 +81,7 @@ select,input[type=number]{
 }
 button{
   min-height:48px;padding:12px 20px;border-radius:12px;border:1px solid var(--accent);
-  background:var(--accent);color:#0b0b14;font-size:16px;font-weight:700;cursor:pointer;width:100%;
+  background:var(--accent);color:#031024;font-size:16px;font-weight:700;cursor:pointer;width:100%;
 }
 button.ghost{background:transparent;color:var(--accent);}
 .out{margin-top:16px;background:#0b0b14;border:1px solid var(--d-line);border-radius:12px;padding:14px;}

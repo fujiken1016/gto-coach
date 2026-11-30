@@ -15,7 +15,7 @@
 <meta property="og:description" content="マーチンゲール法を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。何連敗でいくら必要か、破産確率は何%か、期待値がなぜマイナスのままなのかを数式と実測データで確認できます。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/betting/martingale">
-<meta property="og:site_name" content="GTO Coach">
+<meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"マーチンゲール法 シミュレーション｜破産確率・必要資金・期待値を実測する","description":"マーチンゲール法を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。何連敗でいくら必要か、破産確率は何%か、期待値がなぜマイナスのままなのかを数式と実測データで確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/martingale","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-10-25T22:13:02+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
@@ -191,6 +191,7 @@ n連敗後に勝ったときの純益を計算すると、こうなります。<
 </div>
 
 <h2>試してほしい3つの設定</h2>
+<div class="stats"><div class="stat"><div class="v neg">98.0%</div><div class="l">200ゲームで途中で破綻（初期値・5,000セッション）</div></div><div class="stat"><div class="v pos">31.0%</div><div class="l">プラスで終わる割合（同じ条件）</div></div><div class="stat"><div class="v neg">−13,000円</div><div class="l">収支の中央値（同じ条件）</div></div><div class="stat"><div class="v pos">83.6%</div><div class="l">利益目標5000でプラスで終わる割合。それでも平均収支は −576円</div></div></div>
 <h3>1｜「勝率が高い」ことと「勝てる」ことは違う</h3>
 <p>初期値のまま（10万円／1,000円／上限20,000円／200ゲーム）で、乱数シードに 20260902、セッション数に 5,000 を入れて一括試行を実行してください。
 200ゲームも続けると、ほぼ全員が途中で止まります（破綻98.0%、プラスで終わるのは31.0%、収支の中央値は −13,000円）。
@@ -210,6 +211,7 @@ n連敗後に勝ったときの純益を計算すると、こうなります。<
 そのうえで破綻率は0になりません。資金とテーブル上限が有限である限り、賭け金を倍にし続ける方法はいつか止まります。</p>
 
 <h2>よくある質問</h2>
+<div class="stats"><div class="stat"><div class="v">18/37</div><div class="l">10連敗した直後でも、次に赤が出る確率（ルーレットに記憶はない）</div></div><div class="stat"><div class="v">確率1</div><div class="l">資金・賭け金の上限・時間の3つがすべて無限なら +b を得る確率（現実には3つとも存在しない）</div></div></div>
 <h3>資金が無限にあれば勝てるのでは？</h3>
 <p>「資金が無限」「賭け金に上限がない」「時間も無限」の3つがすべて成り立てば、確率1で +b を得ます。
 これは数学的には正しいのですが、3つとも現実には存在しません。

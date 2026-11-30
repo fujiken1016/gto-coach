@@ -208,6 +208,8 @@
   .potv.pulse{animation:potPulse .4s cubic-bezier(.2,1.6,.4,1);}
   @keyframes potPulse{0%{transform:scale(1.35);color:#fff;}100%{transform:scale(1);}}
   .gmsg{margin-top:4px;color:#a9bcf5;font-size:12px;min-height:0px;}
+  .gmsg.loading::after{content:"";display:block;height:12px;margin-top:8px;border-radius:8px;background:linear-gradient(90deg,rgba(169,188,245,.14) 25%,rgba(169,188,245,.34) 37%,rgba(169,188,245,.14) 63%);background-size:400% 100%;animation:gmsgSkel 1.4s ease infinite;}
+  @keyframes gmsgSkel{0%{background-position:100% 50%}100%{background-position:0 50%}}
   #cutin{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex;align-items:center;opacity:0;overflow:hidden;}
   #cutin.go{animation:cutWrap .95s ease both;}
   @keyframes cutWrap{0%{opacity:1;}88%{opacity:1;}100%{opacity:0;}}
@@ -710,6 +712,41 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
   <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
   </ul>
 </nav>
+<script>
+/* J921(K83) トースト通知（0.25秒で降りて2.2秒）。分析データ削除の結果を知らせる */
+(function(){if(document.getElementById('fx-style'))return;var s=document.createElement('style');s.id='fx-style';s.textContent="/* J818(K83) \u30c8\u30fc\u30b9\u30c8\u901a\u77e5\uff0b\u30b7\u30a7\u30a4\u30af\u3002\u30c8\u30fc\u30b9\u30c8\uff1d0.25\u79d2\u3067\u4e0a\u304b\u3089\u964d\u308a\u30662.2\u79d2\uff08\u9577\u6587\u306f5\u79d2\uff0b\u00d7\u3067\u9589\u3058\u308b\uff09\uff0f\u30b7\u30a7\u30a4\u30af\uff1d0.4\u79d2\u30fb\u5de6\u53f3\u306b4\u5f80\u5fa9\u3002prefers-reduced-motion \u3067\u306f\u52d5\u304b\u3055\u305a\u9759\u6b62\u8868\u793a */\n.fx-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1f2933;color:#fff;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}\n.fx-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s}\n.fx-toast.fx-err{background:#8a1c1c}\n.fx-toast .fx-x{display:none;flex:none;width:48px;height:48px;margin:-12px -16px -12px 0;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}\n.fx-toast.long .fx-x{display:block}\n@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}\n.fx-shake{animation:fx-shake .4s ease-in-out}\n.fx-bad{outline:2px solid #b3261e;outline-offset:2px}\n@media (prefers-reduced-motion:reduce){.fx-toast,.fx-toast.on{transition:none!important}.fx-shake{animation:none!important}}\n/* J818(K83) \u30b9\u30b1\u30eb\u30c8\u30f3\u30b9\u30af\u30ea\u30fc\u30f3\uff1a\u8aad\u307f\u8fbc\u307f\u306b0.12\u79d2\u4ee5\u4e0a\u304b\u304b\u308b\u6642\u3060\u3051\u3001\u7d50\u679c\u6b04\u306b\u9aa8\u7d44\u307f\u30921.4\u79d2\u5468\u671f\u3067\u6d41\u3059\u3002reduced-motion \u3067\u306f\u52d5\u304b\u3055\u305a\u8584\u3044\u5e2f\u306e\u307e\u307e */\n.fx-skel{display:block;height:1em;margin:.7em 0;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,.18) 25%,rgba(127,127,127,.34) 37%,rgba(127,127,127,.18) 63%);background-size:400% 100%;animation:fx-shimmer 1.4s ease infinite}\n@keyframes fx-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}\n@media (prefers-reduced-motion:reduce){.fx-skel{animation:none!important}}\n";(document.head||document.documentElement).appendChild(s)})();
+/* J818(K83) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
+(function () {
+  if (window.gtoFx) return;  /* #fx 要素と名前が衝突するため gtoFx */
+  var box = null, msgEl = null, timer = null;
+  function mount() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'fx-toast'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    msgEl = document.createElement('span');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'fx-x'; x.textContent = '×'; x.setAttribute('aria-label', '閉じる');
+    x.addEventListener('click', hide);
+    box.appendChild(msgEl); box.appendChild(x); document.body.appendChild(box);
+  }
+  function hide() { clearTimeout(timer); if (box) box.classList.remove('on'); }
+  function toast(msg, o) {
+    o = o || {}; mount();
+    var long = !!o.long || String(msg).length > 22;
+    msgEl.textContent = msg;
+    box.className = 'fx-toast' + (o.err ? ' fx-err' : '') + (long ? ' long' : '');
+    if (o.silent) box.setAttribute('aria-hidden', 'true'); else box.removeAttribute('aria-hidden');
+    void box.offsetWidth; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(hide, o.ms || (long ? 5000 : 2200));
+  }
+  function shake(t) {
+    if (!t) return;
+    t.classList.remove('fx-shake'); void t.offsetWidth; t.classList.add('fx-shake', 'fx-bad'); t.setAttribute('aria-invalid', 'true');
+    setTimeout(function () { t.classList.remove('fx-shake'); }, 450);
+    setTimeout(function () { t.classList.remove('fx-bad'); t.removeAttribute('aria-invalid'); }, 2500);
+  }
+  window.gtoFx = { toast: toast, shake: shake };
+})();
+
+</script>
 <script>
 /* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
 document.addEventListener('click',function(e){
@@ -1735,6 +1772,7 @@ function renderStatsPanel(){
     LSTATS = { v:1, n:0, s:0, streets:{}, pos:{}, spots:{}, leaks:{}, recent:[] };
     localStorage.removeItem("pfc_lstats_v1");
     renderStatsPanel();
+    if (window.gtoFx) window.gtoFx.toast("累積の分析データを削除しました");
   };
 }
 document.getElementById("statsBtn").onclick = () => {
@@ -2844,9 +2882,16 @@ function endGame(won){
 }
 function startGame(mode){
   if (!PCT){
+    /* J921(K83) スケルトン: 初回の約0.3〜1秒の計算中に画面が固まって見えないよう、メッセージと骨組みを先に描いてから計算する */
+    if (window.__pctBusy) return;
+    window.__pctBusy = true;
     const gm = document.getElementById("gmsg");
-    if (gm) gm.textContent = "初回準備中…";
-    buildPercentiles();
+    if (gm){ gm.textContent = "初回準備中…（数秒以内）"; gm.classList.add("loading"); }
+    requestAnimationFrame(() => setTimeout(() => {
+      try{ buildPercentiles(); }finally{ window.__pctBusy = false; if (gm){ gm.classList.remove("loading"); gm.textContent = ""; } }
+      startGame(mode);
+    }, 30));
+    return;
   }
   document.getElementById("gover").classList.remove("show");
   document.getElementById("coachLog").innerHTML = '<div style="color:var(--sub);font-size:14px">ハンドが始まるとここに判定が並びます。</div>';
