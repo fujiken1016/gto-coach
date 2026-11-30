@@ -358,6 +358,7 @@
   .sisters2 a:hover,.sisters2 a:focus-visible{background:var(--panel2);}
   .sisters2 a:focus-visible{outline:3px solid var(--mint);outline-offset:2px;}
   @media (max-width:560px){ .books{padding:14px 12px;} .book-grid{grid-template-columns:1fr;} }
+  .ic{display:inline-block;vertical-align:-4px;flex:none}
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
@@ -574,8 +575,8 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
     <button class="mode active" data-mode="quiz"><span>1問1答クイズ</span></button>
     <button class="mode" data-mode="cash"><span>キャッシュ</span></button>
     <button class="mode" data-mode="tour"><span>トーナメント</span></button>
-    <button class="mode util" id="sndBtn" title="効果音のON/OFF" aria-label="効果音のON/OFF"><span>🔊</span></button>
-    <button class="mode util" id="bgmBtn" title="BGMのON/OFF" aria-label="BGMのON/OFF"><span>🎵</span></button>
+    <button class="mode util" id="sndBtn" title="効果音のON/OFF" aria-label="効果音のON/OFF"><span><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span></button>
+    <button class="mode util" id="bgmBtn" title="BGMのON/OFF" aria-label="BGMのON/OFF"><span><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span></button>
     <button class="mode util" id="statsBtn" title="弱点分析"><span>弱点分析</span></button>
   </div>
 
@@ -606,7 +607,7 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
       <div class="verdict" id="verdict"></div>
       <div class="correct-line" id="correctLine"></div>
       <div class="freqbar" id="freqBar"></div>
-      <div class="reason"><span class="rtitle">💡 なぜ？</span><span id="reasonText"></span></div>
+      <div class="reason"><span class="rtitle">なぜ？</span><span id="reasonText"></span></div>
       <div class="fb-btns">
         <button class="btn2" id="toggleGrid">レンジ表を見る</button>
         <button class="btn2 primary" id="nextBtn">次のハンド →</button>
@@ -640,7 +641,7 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
     </div>
     <div class="gactions" id="gactions"></div>
     <div class="coach">
-      <h3>🎓 コーチ（GTO頻度＋レンジ推定勝率で毎アクション判定）</h3>
+      <h3>コーチ（GTO頻度＋レンジ推定勝率で毎アクション判定）</h3>
       <div id="coachLog"><div style="color:var(--sub);font-size:14px">ハンドが始まるとここに判定が並びます。</div></div>
     </div>
     <div class="gover" id="gover"></div>
@@ -651,7 +652,7 @@ nav.sl-tools .sl-tools__d,nav.sl-tools .sl-tools__t{overflow-wrap:anywhere;word-
   <!-- ===== 学びを深める本（楽天アフィリエイト・書籍のみ／賭博サービスへのリンクは掲載しない） ===== -->
   <section class="books" id="books" aria-label="学びを深める本">
     <div class="books-head">
-      <h2>📚 学びを深める本</h2>
+      <h2>学びを深める本</h2>
       <span class="pr-badge">広告・PR</span>
     </div>
     <p class="books-lead">このツールが出す<b>頻度・レンジ・エクスプロイト</b>の考え方を、体系立てて学べる定番書です。手を動かした後に読むと、判定の意味が一段深く分かります。<br>（当サイトが紹介するのは書籍・学習コンテンツのみで、オンラインカジノ等の賭博サービスへは一切誘導しません。）</p>
@@ -1391,8 +1392,9 @@ const BGM = (() => {
     get playing(){ return playing; }
   };
 })();
+const NOTE_ON_SVG = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>', NOTE_OFF_SVG = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>', SPK_ON_SVG = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>', SPK_OFF_SVG = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function renderBgmBtn(){
-  document.querySelector("#bgmBtn span").textContent = BGM_ON ? "🎵" : "🎵̸";
+  document.querySelector("#bgmBtn span").innerHTML = BGM_ON ? NOTE_ON_SVG : NOTE_OFF_SVG;
   document.getElementById("bgmBtn").classList.toggle("active", BGM_ON);
 }
 document.getElementById("bgmBtn").onclick = () => {
@@ -1403,7 +1405,7 @@ document.getElementById("bgmBtn").onclick = () => {
 };
 document.addEventListener("click", () => { SFX.init(); BGM.start(); }, { once: true });
 function renderSndBtn(){
-  document.querySelector("#sndBtn span").textContent = SND ? "🔊" : "🔇";
+  document.querySelector("#sndBtn span").innerHTML = SND ? SPK_ON_SVG : SPK_OFF_SVG;
   document.getElementById("sndBtn").classList.toggle("active", SND);
 }
 document.getElementById("sndBtn").onclick = () => {
