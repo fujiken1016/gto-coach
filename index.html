@@ -567,14 +567,15 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 </style>
 <style id="j1133">
 /*J1133 CTA型A：書影つき（この書籍欄のなかだけ・共有CSS不変）*/
-.book.j18g .j18g-row{display:flex;gap:14px;align-items:flex-start}
-.book.j18g .j18g-cover{flex:0 0 88px;width:88px;height:124px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#fff;overflow:hidden}
+/*J1139 K95：J1118/雀トレ/宅建と同じ型＝表紙104×146（1:1.4）を左に浮かせて文字を回り込ませる*/
+.book.j18g .j18g-row{display:flow-root}
+.book.j18g .j18g-cover{float:left;width:104px;height:146px;margin:0 12px 6px 0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#fff;overflow:hidden}
 .book.j18g .j18g-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.book.j18g .j18g-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.book.j18g .j18g-main{min-width:0}.book.j18g .j18g-main>*+*{margin-top:4px}
 .book.j18g .bt{word-break:auto-phrase;text-wrap:balance}
 .book.j18g .j18g-rate{font-size:14px;line-height:1.6;color:var(--sub)}
 .book.j18g .bl{align-self:stretch;justify-content:center;text-align:center;word-break:auto-phrase}
-@media(max-width:360px){.book.j18g .j18g-row{flex-direction:column}}
+@media(min-width:700px){.book.j18g .j18g-cover{width:120px;height:168px;margin-right:16px}}
 </style>
 </head>
 <body>
@@ -673,7 +674,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
     <div class="book-grid">
       <article class="book j18g">
         <div class="j18g-row">
-          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18091638%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK1_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーの直感的ゲーム理論の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9337/9784775949337_1_2.jpg?_ex=200x200" width="88" height="124" alt="ポーカーの直感的ゲーム理論の表紙" loading="lazy" decoding="async"></a>
+          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18091638%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK1_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーの直感的ゲーム理論の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9337/9784775949337_1_2.jpg?_ex=200x200" width="104" height="146" alt="ポーカーの直感的ゲーム理論の表紙" loading="lazy" decoding="async"></a>
           <div class="j18g-main"><div class="bt">ポーカーの直感的ゲーム理論</div><div class="ba">ダラ・オカニー／バリー・カーター ・ パンローリング</div><div class="j18g-rate">2024年12月刊</div></div>
         </div>
         
@@ -682,7 +683,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
       </article>
       <article class="book j18g">
         <div class="j18g-row">
-          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16618322%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK2_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーとゲーム理論の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9269/9784775949269.jpg?_ex=200x200" width="88" height="124" alt="ポーカーとゲーム理論の表紙" loading="lazy" decoding="async"></a>
+          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F16618322%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK2_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーとゲーム理論の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9269/9784775949269.jpg?_ex=200x200" width="104" height="146" alt="ポーカーとゲーム理論の表紙" loading="lazy" decoding="async"></a>
           <div class="j18g-main"><div class="bt">ポーカーとゲーム理論</div><div class="ba">アンドリュー・ブロコス ・ パンローリング</div><div class="j18g-rate">2021年1月刊</div></div>
         </div>
         
@@ -691,7 +692,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
       </article>
       <article class="book j18g">
         <div class="j18g-row">
-          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15712137%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK3_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーエリートの「公然の秘密」頻度ベース戦略の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9207/9784775949207.jpg?_ex=200x200" width="88" height="124" alt="ポーカーエリートの「公然の秘密」頻度ベース戦略の表紙" loading="lazy" decoding="async"></a>
+          <a class="j18g-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15712137%2F&link_type=text" data-aff="RAKUTEN_GTO_BOOK3_IMG" target="_blank" rel="nofollow sponsored noopener" aria-label="ポーカーエリートの「公然の秘密」頻度ベース戦略の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9207/9784775949207.jpg?_ex=200x200" width="104" height="146" alt="ポーカーエリートの「公然の秘密」頻度ベース戦略の表紙" loading="lazy" decoding="async"></a>
           <div class="j18g-main"><div class="bt">ポーカーエリートの「公然の秘密」頻度ベース戦略</div><div class="ba">エド・ミラー ・ パンローリング</div><div class="j18g-rate">2018年12月刊</div></div>
         </div>
         
