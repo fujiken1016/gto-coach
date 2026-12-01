@@ -166,6 +166,37 @@ footer .links{margin:0 -8px}
 .band .bt{font-size:1.5rem;line-height:1.4;font-weight:700;margin:0 0 8px;color:var(--text)}
 .related{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:720px){.related{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--j49-s:var(--surface);--j49-l:var(--line);--j49-ink:var(--text);--j49-b:var(--primary);--j49-bt:#0b1a12}
+
+/* ---- J1149 検証のポイント番号枠・マーカー・良い/気になる箱・画面下固定バー（このページ内だけ・共有CSS不変）
+   手本＝マイベスト U5(番号丸バッジ+白カード+灰枠)・U11(マーカー linear-gradient(transparent 60%,橙薄 60%))・U12(良い=暖色枠/気になる=灰枠 角丸4〜6)・U3(画面下固定 64px・主ボタン1本) ---- */
+:root{--j49-warm-bg:#fff9f3;--j49-warm-bd:#f0c391;--j49-mk:rgba(255,218,176,.6)}
+@media(prefers-color-scheme:dark){:root{--j49-warm-bg:rgba(255,170,90,.12);--j49-warm-bd:rgba(255,170,90,.5);--j49-mk:rgba(255,196,120,.24)}}
+body ol.j49-pts{list-style:none;margin:16px 0;padding:0;counter-reset:j49;background:var(--j49-s);border:1px solid var(--j49-l);border-radius:8px}
+body ol.j49-pts>li{counter-increment:j49;position:relative;margin:0;padding:12px 14px 12px 56px;border-top:1px solid var(--j49-l);min-height:52px;line-height:1.9;word-break:auto-phrase;text-wrap:pretty}
+body ol.j49-pts>li:first-child{border-top:0}
+body ol.j49-pts>li::before{content:counter(j49);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--j49-b);color:var(--j49-bt);font-size:14px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center}
+body ol.j49-pts .t{display:block;font-size:1.0625em;font-weight:700;line-height:1.5;margin-bottom:2px;word-break:auto-phrase;text-wrap:balance}
+mark.j49-mk{background:linear-gradient(transparent 60%,var(--j49-mk) 60%);color:inherit;font-weight:700;padding:0}
+.j49-gc{display:grid;gap:10px;margin:16px 0}
+.j49-gc>div{border:1px solid var(--j49-l);border-radius:6px;padding:12px 14px;background:var(--j49-s)}
+.j49-gc>div.g{background:var(--j49-warm-bg);border-color:var(--j49-warm-bd)}
+.j49-gc .t{display:block;font-weight:700;line-height:1.5;margin:0 0 4px;font-size:1.0625em}
+.j49-gc ul{margin:0;padding-left:1.25em}
+.j49-gc li{margin:3px 0;line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
+@media(min-width:640px){.j49-gc{grid-template-columns:1fr 1fr}}
+.j49-bar{display:none}
+@media(max-width:767px){
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ .j49-bar:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--j49-s);border-top:1px solid var(--j49-l);box-shadow:0 -1px 2px rgba(0,0,0,.08)}
+ body.j49-on{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ .j49-bar-t{flex:1 1 auto;min-width:0;font-size:14px;font-weight:700;line-height:1.5;color:var(--j49-ink);word-break:auto-phrase;text-wrap:pretty}
+ .j49-bar-b{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:8px;background:var(--j49-b);color:var(--j49-bt);font-size:16px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+ .j49-bar-b:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+ .j49-bar-b:focus-visible{outline:3px solid var(--j49-ink);outline-offset:2px}
+}
+@media print{.j49-bar{display:none!important}body.j49-on{padding-bottom:0}}
+:root{--j49-warm-bg:rgba(255,170,90,.12);--j49-warm-bd:rgba(255,170,90,.5);--j49-mk:rgba(255,210,62,.28)}
 </style>
 <style id="j936-typo">
 /* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
@@ -198,7 +229,7 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
 <section id="s1">
   <div class="wrap">
     <h2>先に結論：無料の入口は3つ、役割が違う</h2>
-    <div class="key"><p><b>要点</b>　無料で触れる入口は3つあります。自分で解く「WASM Postflop」、解いた結果を引く「フロップ早見盤」、頻度で練習する「GTO Coach」です。</p><p>ただし、当サイトの数字はヘッズアップが中心で、<b>条件を決めるのは自分</b>です。</p></div>
+    <div class="key"><p><b>要点</b>　無料で触れる入口は3つあります。自分で解く「WASM Postflop」、解いた結果を引く「フロップ早見盤」、頻度で練習する「GTO Coach」です。</p><p>ただし、当サイトの数字はヘッズアップが中心で、<b><mark class="j49-mk">条件を決めるのは自分</mark></b>です。</p></div>
     <figure><div class="tbl-wrap" role="region" aria-label="無料の入口3つの比較" tabindex="0"><table class="tbl"><thead><tr><th scope="col">入口</th><th scope="col" class=l>できること</th><th scope="col" class=l>手間</th></tr></thead><tbody><tr><th scope="row">WASM Postflop（外部）</th><td class=l>自分でレンジと木を入れて解く</td><td class=l>レンジ用意と時間が要る</td></tr>
 <tr><th scope="row"><a href="/flop/">早見盤</a>（当サイト）</th><td class=l>解いた結果を板ごとに引く</td><td class=l>解く手間は要らない</td></tr>
 <tr><th scope="row"><a href="/">GTO Coach</a>（当サイト）</th><td class=l>頻度を答えるクイズで練習する</td><td class=l>無料</td></tr>
@@ -226,6 +257,17 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
 </tbody></table></div><figcaption>出典：<a href="https://github.com/b-inary/wasm-postflop" rel="noopener">wasm-postflop（GitHub）</a>の記載（2026年11月28日に確認）。</figcaption></figure>
     <p>メモリは数字のとおり大きいので、端末の空きに注意してください。</p>
     <p>ソフトは中断されていますが、無料で動くことは確かめました。</p>
+    <div class="j49-gc">
+      <div class="g"><b class="t">使ってみて良かった点</b><ul>
+        <li>無料で、ブラウザ上で動く（動くことは当方でも確かめた）</li>
+        <li>レンジ・ポット・ベットの木を、自分で決めて解ける</li>
+      </ul></div>
+      <div><b class="t">気になる点</b><ul>
+        <li>開発者は2023年10月に開発を中断したと公式ページに書いている</li>
+        <li>メモリは表の数字のとおり大きい。端末の空きに注意</li>
+        <li>レンジの用意は自分の作業。ポットとスタックは整数しか入らない</li>
+      </ul></div>
+    </div>
   </div>
 </section>
 <section id="s4">
@@ -234,7 +276,7 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
     <p>当方がBTN対BBの7枚を解いたときの手順を、順番に書きます。</p>
     <ol class="pts"><li>レンジを用意する：BTNのオープンとBBのコールを、自サイトのプリフロップ表から作って入力しました。</li><li>ポットとスタックを入れる：<b>整数しか入らない</b>ため、ポット5.5bbを「55」、残り97.5bbを「975」と10倍で入れました。</li><li>ベットの木を作る：BTN 33%と75%、レイズ3倍、ターン66%、リバー75%（レイズ無し）にしました。</li><li>精度を決めて回す：誤差0.3%ポットで止めました（2026年10月18日の設定）。</li><li>結果の表を読む：行動の頻度を、ボードごとに写し取りました。</li></ol>
     <p>レーキ付きの木は収束が遅く、約1,000秒回しても誤差0.59%までしか下がりませんでした（2026年の実測）。</p>
-    <p>レンジの用意は自分の作業になります。<b>ここが、いちばん手間のかかる部分</b>です。</p>
+    <p>レンジの用意は自分の作業になります。<b><mark class="j49-mk">ここが、いちばん手間のかかる部分</mark></b>です。</p>
   </div>
 </section>
 <section id="s5">
@@ -252,7 +294,7 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
 <section id="s6">
   <div class="wrap">
     <h2>結果を引くなら：早見盤</h2>
-    <p>同じ種類のソルバーで解いた結果を、板ごとに引ける表にしたのが、当サイトの早見盤です。<b>解く手間は要りません</b>。</p>
+    <p>同じ種類のソルバーで解いた結果を、板ごとに引ける表にしたのが、当サイトの早見盤です。<b><mark class="j49-mk">解く手間は要りません</mark></b>。</p>
     <p>表の数字を読むためにレンジを組む必要もありません。代表7枚は、そのまま<a href="/flop/">早見盤のページ</a>で見られます。</p>
     <figure><div class="tbl-wrap" role="region" aria-label="目的別の読み先" tabindex="0"><table class="tbl"><thead><tr><th scope="col">知りたいこと</th><th scope="col" class=l>読む場所</th></tr></thead><tbody><tr><th scope="row">板ごとのcベット頻度とサイズ</th><td class=l><a href="/flop/cbet/">cベットの解説</a>と早見盤の表</td></tr>
 <tr><th scope="row">降り・コール・チェックレイズ</th><td class=l><a href="/flop/check-raise/">チェックレイズとMDFの解説</a></td></tr>
@@ -296,7 +338,11 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
     <div class="key"><p><b>結論</b>　自分で解くならWASM Postflop、結果を引くなら早見盤、練習するならGTO Coach。</p><p>どれを使うかは、手間をかけて確かめたいのか、数字だけ見たいのかで決まります。</p></div>
     <p>最初の1歩は、<a href="/flop/">フロップ早見盤</a>で代表7枚を見ることです。</p>
     <p>そのあと、下のボタンから無料のクイズで確かめられます。</p>
-    <ul class="pts"><li>解く：WASM Postflop（レンジの用意と時間が要る）。</li><li>引く：フロップ早見盤（代表7枚・解く手間なし）。</li><li>練習する：GTO Coach（無料・登録不要）。</li></ul>
+    <ol class="j49-pts" aria-label="3つの入口の使い分け">
+      <li><b class="t">解く：WASM Postflop</b>レンジの用意と時間が要る。</li>
+      <li><b class="t">引く：フロップ早見盤</b>代表7枚・解く手間なし。</li>
+      <li><b class="t">練習する：GTO Coach</b>無料・登録不要。</li>
+    </ol>
   </div>
 </section>
 <section>
@@ -318,5 +364,12 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
   </div>
 </footer>
 
+<div class="j49-bar" id="j49-bar" role="region" aria-label="次の一歩" hidden><div class="j49-bar-t" id="j49-bar-t">まず早見盤の代表7枚を見る</div><a class="j49-bar-b" id="j49-bar-b" href="/flop/">早見盤を開く</a></div>
+<script>(function(){var bar=document.getElementById('j49-bar');if(!bar)return;var tick=false;
+function upd(){tick=false;var vh=window.innerHeight,band=document.querySelector('.band');
+var end=band&&band.getBoundingClientRect().top<vh*.9;var show=(window.scrollY||0)>vh*.6&&!end;
+bar.hidden=!show;document.body.classList.toggle('j49-on',show);}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd);}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();})();</script>
 </body>
 </html>
