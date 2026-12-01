@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>デューシズワイルドの還元率と役の確率｜フルペイ100.76%・配当表25種を全数で数えた</title>
+<meta name="description" content="デューシズワイルド（デュースワイルド）の還元率と役の確率を、初手2,598,960通り×32通りの残し方で厳密に計算。フルペイ100.76%、配当表25種の比較、1,000ハンド後の分布つき。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/deuces-wild">
+<meta property="og:title" content="デューシズワイルドの還元率と役の確率｜フルペイ100.76%・配当表25種を全数で数えた">
+<meta property="og:image" content="https://shoubu-lab.com/og_deuces_wild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_deuces_wild.jpg">
+<meta property="og:description" content="デューシズワイルド（デュースワイルド）の還元率と役の確率を、初手2,598,960通り×32通りの残し方で厳密に計算。フルペイ100.76%、配当表25種の比較、1,000ハンド後の分布つき。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/deuces-wild">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"デューシズワイルドの還元率と役の確率｜フルペイ100.76%・配当表25種を全数で数えた","description":"デューシズワイルド（デュースワイルド）の還元率と役の確率を、初手2,598,960通り×32通りの残し方で厳密に計算。フルペイ100.76%、配当表25種の比較、1,000ハンド後の分布つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/deuces-wild","inLanguage":"ja","datePublished":"2026-12-01T23:40:00+09:00","dateModified":"2026-12-01T23:40:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"デューシズワイルドの還元率と役の確率","item":"https://shoubu-lab.com/betting/deuces-wild"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/deuces-wild 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:8.5em;text-wrap:balance}.bt2 .tablebox.fit th,.bt2 .tablebox.fit td{text-wrap:balance}.bt2 .tablebox.fit td.nw,.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ デューシズワイルドの還元率と役の確率</div>
+<h1>デューシズワイルドの還元率は？フルペイは100.76%、配当表25種を全数で数えた</h1>
+<figure class="eye"><img src="/betting/img/dw-1024.webp" srcset="/betting/img/dw-640.webp 640w, /betting/img/dw-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="緑のフェルトの卓に並ぶ、背面を向けた5枚のトランプのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+デューシズワイルドは、2の4枚がワイルドカードになるビデオポーカーです。<b>フルペイの配当表で、最適に打ったときの還元率は100.76%です。</b>ただし、1,000ハンド続けて払戻が賭け金以上になるのは36.2%で、平均と中央値は食い違います。配られた2,598,960通りの全部を数えて、配当表25種の還元率と、続けた結果まで出しました。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">デューシズワイルドの結論</a></li>
+<li><a href="#h-rule">ルールと、フルペイの配当表</a></li>
+<li><a href="#h-deal">配られた5枚の2と、最適な残し方</a></li>
+<li><a href="#h-hand">最後に残る役の確率</a></li>
+<li><a href="#h-tab">配当表25種の還元率</a></li>
+<li><a href="#h-fix">打ち方を変えないと、どれだけ損をするか</a></li>
+<li><a href="#h-sens">配当と賭け枚数を動かすと、還元率はどう動くか</a></li>
+<li><a href="#h-long">100・1,000ハンド続けた結果</a></li>
+<li><a href="#h-cmp">ジャックス・オア・ベターとの比較</a></li>
+<li><a href="#h-limit">この計算の前提と限界</a></li>
+<li><a href="#h-how">計算方法と突合</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">デューシズワイルドの結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">100.76%</p><p class="tt">最適に打ったときの還元率（フルペイ・5枚賭け）</p></div><div class="tl"><p class="tn">45,282分の1</p><p class="tt">ナチュラルロイヤルが出る確率（1ハンド）</p></div><div class="tl"><p class="tn">36.2%</p><p class="tt">1,000ハンド後に、払戻が賭け金以上の確率</p></div><figcaption>厳密値です。配られた2,598,960通りの全部で、32通りの残し方のうち平均の払戻が最大のものを選んで数えました。</figcaption></figure>
+<ul>
+<li><b>フルペイの還元率は100.7620%です。</b>分数にすると、32,187,682,693÷31,944,279,675です。賭け1枚あたり、平均で0.0076枚多く戻ります（完璧に打ったとき）。</li>
+<li>Wizard of Oddsの配当表25種を同じ方法で数えると、還元率は91.42%から100.76%まで広がります。100%を超えるのは、フルペイの1種だけです。</li>
+<li>2が1枚以上入った手は、配られる5枚の34.1%ですが、還元率の64.4%を生みます。最適な残し方では、2を捨てる手は1つもありません。</li>
+<li>1,000ハンド続けて、払戻が賭け金以上になる確率は36.2%です。平均は1,008枚でも、中央値は967枚です。</li>
+<li>5枚賭けでなく1枚賭けなら、フルペイでも還元率は99.57%に下がります。</li>
+</ul>
+<p>※賭け金は仮想の単位で、現金は扱いません。還元率は、完璧に打ったときの計算上の値です。この配当表の機械が、実際に営業している店があることを示すものではありません。</p>
+
+<h2 id="h-rule">ルールと、フルペイの配当表</h2>
+<p><b>デューシズワイルドは、2が4枚ともワイルドカードのビデオポーカーです。</b>配られた5枚から残す札を選び、捨てた札を1回だけ引き直します。</p>
+<figure class="fg"><svg viewBox="0 0 320 286" role="img" aria-label="2をワイルドとみなす例。2とKとKと9と4ならスリーカード、2とKとKと9と9ならフルハウス、2が2枚とKと9と4ならフォーカード、2とJとQとKとAが同じスートならワイルドロイヤル" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="16" font-weight="700">2 K K 9 4</text><text x="16" y="54" fill="#aab3e6" font-size="14">2をKとみなして</text><text x="304" y="54" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">スリーカード</text><rect x="4" y="76" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#eef2ff" font-size="16" font-weight="700">2 K K 9 9</text><text x="16" y="124" fill="#aab3e6" font-size="14">2を9かKとみなして</text><text x="304" y="124" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">フルハウス</text><rect x="4" y="146" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="170" fill="#eef2ff" font-size="16" font-weight="700">2 2 K 9 4</text><text x="16" y="194" fill="#aab3e6" font-size="14">2枚の2をKとみなして</text><text x="304" y="194" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">フォーカード</text><rect x="4" y="216" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="240" fill="#eef2ff" font-size="16" font-weight="700">2 J Q K A（同じスート）</text><text x="16" y="264" fill="#aab3e6" font-size="14">2を10とみなして</text><text x="304" y="264" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">ワイルドロイヤル</text></svg><figcaption>※2は、持っているほかの札に合わせて、いちばん払戻が大きくなる札として数えます（例の2は、すべてワイルド）。</figcaption></figure>
+<div class="tablebox fit"><table><caption>※フルペイの配当表（賭け1枚あたり。5枚賭けでは、払戻も賭け金も5倍）</caption><thead><tr><th scope="col">役</th><th scope="col">1枚賭け</th><th scope="col">5枚賭け</th></tr></thead><tbody><tr><th scope="row">ナチュラルロイヤルフラッシュ</th><td>250</td><td>4,000</td></tr><tr><th scope="row">4枚のデューシズ</th><td>200</td><td>1,000</td></tr><tr><th scope="row">ワイルドロイヤルフラッシュ</th><td>25</td><td>125</td></tr><tr><th scope="row">ファイブカード</th><td>15</td><td>75</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>9</td><td>45</td></tr><tr><th scope="row">フォーカード</th><td>5</td><td>25</td></tr><tr><th scope="row">フルハウス</th><td>3</td><td>15</td></tr><tr><th scope="row">フラッシュ</th><td>2</td><td>10</td></tr><tr><th scope="row">ストレート</th><td>2</td><td>10</td></tr><tr><th scope="row">スリーカード</th><td>1</td><td>5</td></tr><tr><th scope="row">それ以下（ペアを含む）</th><td>0</td><td>0</td></tr></tbody></table></div>
+<ul>
+<li>払い戻しは、スリーカード以上からです。ペアには払い戻しがありません。</li>
+<li>2を使わずにそろえたロイヤルが「ナチュラルロイヤル」（800）、2を使ったロイヤルが「ワイルドロイヤル」（25）です。</li>
+<li>2が4枚そろうと、残りの1枚が何でも、「4枚のデューシズ」（200）になります。</li>
+<li>配当表は、Wizard of Oddsの「Full Pay」（2026年12月1日に確認）です。5枚賭けでは、ナチュラルロイヤルが4,000枚、4枚のデューシズが1,000枚です。</li>
+</ul>
+
+<h2 id="h-deal">配られた5枚の2と、最適な残し方</h2>
+<p><b>2が1枚も入らない手が、65.9%を占めます。</b>2が入る確率は、配られた時点で決まります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">34.1%</p><p class="tt">配られた5枚に、2が1枚以上ある確率</p></div><div class="tl"><p class="tn">64.4%</p><p class="tt">その手が、還元率のうち占める割合</p></div><div class="tl"><p class="tn">0.54枚</p><p class="tt">2が1枚もないときの平均の払戻（賭け1枚あたり）</p></div><figcaption>2が入っていない手は3分の2近くあり、平均の払戻は1枚に届きません。</figcaption></figure>
+<div class="tablebox"><table style="min-width:600px"><caption>※配られた5枚に入っている2の枚数と、最適に打ったときの平均の払戻（賭け1枚あたり。フルペイ）</caption><thead><tr><th scope="col">配られた2</th><th scope="col">配られる確率</th><th scope="col">何回に1回</th><th scope="col">平均の払戻（枚）</th><th scope="col">還元率に占める割合</th></tr></thead><tbody><tr><th scope="row">0枚</th><td>65.88%</td><td>1.5</td><td>0.544</td><td>35.6%</td></tr><tr><th scope="row">1枚</th><td>29.95%</td><td>3.3</td><td>1.534</td><td>45.6%</td></tr><tr><th scope="row">2枚</th><td>3.99%</td><td>25.0</td><td>3.987</td><td>15.8%</td></tr><tr><th scope="row">3枚</th><td>0.17%</td><td>576</td><td>15.366</td><td>2.6%</td></tr><tr><th scope="row">4枚</th><td>0.0018%</td><td>54,145</td><td>200.000</td><td>0.4%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">2が0枚</p><div class="br2"><span class="bl2">平均</span><span class="bt2x"><i style="width:3.40%"></i></span><span class="bv2">0.54</span></div></div><div class="bg2"><p class="bn2">2が1枚</p><div class="br2"><span class="bl2">平均</span><span class="bt2x"><i style="width:9.59%"></i></span><span class="bv2">1.53</span></div></div><div class="bg2"><p class="bn2">2が2枚</p><div class="br2"><span class="bl2">平均</span><span class="bt2x"><i style="width:24.92%"></i></span><span class="bv2">3.99</span></div></div><div class="bg2"><p class="bn2">2が3枚</p><div class="br2"><span class="bl2">平均</span><span class="bt2x"><i style="width:96.04%"></i></span><span class="bv2">15.37</span></div></div><div class="bg2"><p class="bn2">2が4枚</p><div class="br2"><span class="bl2">平均</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">200.00</span></div></div><figcaption>※配られた2の枚数ごとの、平均の払戻（賭け1枚あたり）。棒は16枚を満点とした長さです。4枚のときは200枚で、図の長さを超えています。</figcaption></figure>
+<ul>
+<li>2が1枚以上の手は34.1%で、平均の払戻は、2が1枚で1.53枚、2枚で3.99枚、3枚で15.37枚と、枚数とともに大きく伸びます。</li>
+<li>2が4枚配られるのは54,145回に1回です。引き直したあとの「4枚のデューシズ」は4,909回に1回で、配られるよりずっと出やすくなります。</li>
+<li>2が1枚もない手の平均は0.544枚で、1枚に届きません。この手の損を、2が入った手が埋めています。</li>
+</ul>
+
+<p><b>最適な残し方で、2を捨てる手は、2,598,960通りのうち0通りです。</b>期待値が同じになる残し方にも、2を捨てるものはありませんでした。</p>
+<div class="tablebox fit"><table><caption>※最適な残し方で残す枚数（フルペイ。同値なら多く残す打ち方）</caption><thead><tr><th scope="col">残す枚数</th><th scope="col">手数</th><th scope="col">全体に占める割合</th></tr></thead><tbody><tr><th scope="row">0枚</th><td>495,528</td><td>19.1%</td></tr><tr><th scope="row">1枚</th><td>363,312</td><td>14.0%</td></tr><tr><th scope="row">2枚</th><td>961,200</td><td>37.0%</td></tr><tr><th scope="row">3枚</th><td>449,816</td><td>17.3%</td></tr><tr><th scope="row">4枚</th><td>264,724</td><td>10.2%</td></tr><tr><th scope="row">5枚</th><td>64,380</td><td>2.5%</td></tr><tr><th scope="row">合計</th><td>2,598,960</td><td>100%</td></tr></tbody></table></div>
+<ul>
+<li>残す枚数は、2枚がもっとも多く、37.0%です。5枚とも残すのは2.5%、5枚とも引き直すのは19.1%です。</li>
+<li>最適な残し方が1つに決まらない手は、120,456通り（4.6%）あります。同じ期待値で、残し方が2つ以上あります。</li>
+<li>2が4枚の手は、残りの1枚が何でも、4枚のデューシズの200枚です。引き直しても変わりません。</li>
+</ul>
+<p>※この記事は、残し方の完全な一覧は載せません。2を捨てない、という事実と、枚数の分布までです。</p>
+
+<h2 id="h-hand">最後に残る役の確率</h2>
+<p><b>最終の5枚で払い戻しがある確率は45.3%です。</b>役なしが、半分強（54.7%）を占めます。</p>
+<figure class="tiles "><div class="tl"><p class="tn">60.5%</p><p class="tt">フォーカードとスリーカードが、還元率に占める割合</p></div><div class="tl"><p class="tn">45,282分の1</p><p class="tt">ナチュラルロイヤルが出る確率（1ハンド）</p></div><div class="tl"><p class="tn">99.00%</p><p class="tt">ナチュラルロイヤルを除いた還元率</p></div><figcaption>払戻の中心は、スリーカードとフォーカードです。ロイヤルの寄与は、1.77ポイントです。</figcaption></figure>
+<div class="tablebox"><table style="min-width:640px"><caption>※最適に打ったときの、最終の5枚の役の確率と、還元率への寄与（賭け1枚あたり。確率は、同値の残し方の選び方で動く5つの行を幅で示した）</caption><thead><tr><th scope="col">役</th><th scope="col">払戻（枚）</th><th scope="col">確率</th><th scope="col">何回に1回</th><th scope="col">寄与（枚）</th></tr></thead><tbody><tr><th scope="row">ナチュラルロイヤルフラッシュ</th><td>800</td><td>0.0022%</td><td>45,282</td><td>0.0177</td></tr><tr><th scope="row">4枚のデューシズ</th><td>200</td><td>0.0204%</td><td>4,909</td><td>0.0407</td></tr><tr><th scope="row">ワイルドロイヤルフラッシュ</th><td>25</td><td>0.180%</td><td>557</td><td>0.0449</td></tr><tr><th scope="row">ファイブカード</th><td>15</td><td>0.320%</td><td>312</td><td>0.0480</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>9</td><td>0.412〜0.417%</td><td>240〜243</td><td>0.0371</td></tr><tr><th scope="row">フォーカード</th><td>5</td><td>6.494%</td><td>15.4</td><td>0.3247</td></tr><tr><th scope="row">フルハウス</th><td>3</td><td>2.123%</td><td>47.1</td><td>0.0637</td></tr><tr><th scope="row">フラッシュ</th><td>2</td><td>1.66〜1.68%</td><td>59.4〜60.3</td><td>0.0332</td></tr><tr><th scope="row">ストレート</th><td>2</td><td>5.60〜5.66%</td><td>17.7〜17.9</td><td>0.1131</td></tr><tr><th scope="row">スリーカード</th><td>1</td><td>28.45〜28.47%</td><td>3.5〜3.5</td><td>0.2845</td></tr><tr><th scope="row">役なし</th><td>0</td><td>54.68〜54.69%</td><td>1.8〜1.8</td><td>0</td></tr><tr><th scope="row">合計</th><td></td><td>100%</td><td></td><td>1.00762</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">ナチュラルロイヤルフラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:5.44%"></i></span><span class="bv2">+0.018</span></div></div><div class="bg2"><p class="bn2">4枚のデューシズ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:12.55%"></i></span><span class="bv2">+0.041</span></div></div><div class="bg2"><p class="bn2">ワイルドロイヤルフラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:13.83%"></i></span><span class="bv2">+0.045</span></div></div><div class="bg2"><p class="bn2">ファイブカード</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:14.79%"></i></span><span class="bv2">+0.048</span></div></div><div class="bg2"><p class="bn2">ストレートフラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:11.42%"></i></span><span class="bv2">+0.037</span></div></div><div class="bg2"><p class="bn2">フォーカード</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">+0.325</span></div></div><div class="bg2"><p class="bn2">フルハウス</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:19.61%"></i></span><span class="bv2">+0.064</span></div></div><div class="bg2"><p class="bn2">フラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:10.22%"></i></span><span class="bv2">+0.033</span></div></div><div class="bg2"><p class="bn2">ストレート</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:34.83%"></i></span><span class="bv2">+0.113</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:87.64%"></i></span><span class="bv2">+0.285</span></div></div><figcaption>※役ごとの、還元率への寄与（賭け1枚あたり）。棒は0.32を満点とした長さです。フォーカードが最大で、ナチュラルロイヤル（800枚）の寄与は、その5%です。</figcaption></figure>
+<ul>
+<li>フォーカードは15.4回に1回で、寄与は0.3247枚と最大です。次がスリーカード（0.2845枚）です。</li>
+<li>ナチュラルロイヤルは、800枚も払い戻しますが、45,282回に1回です。寄与は0.0177枚で、フォーカードの5%です。</li>
+<li>ナチュラルロイヤルを除いた還元率は99.00%、4枚のデューシズも除くと94.92%です。</li>
+<li>5つの行（ストレートフラッシュ、フラッシュ、ストレート、スリーカード、役なし）は、期待値が同じ残し方がある手で、選び方によって確率が動きます。還元率は、どちらを選んでも変わりません。</li>
+</ul>
+<p>※「何回に1回」は、確率の逆数です。Wizard of Oddsの確率は、ここに載せた幅の中に入りました（突合の節）。</p>
+
+<h2 id="h-tab">配当表25種の還元率</h2>
+<p><b>配当表が変わると、還元率は91.4%から100.8%まで動きます。</b>見分けるときは、フォーカード・フルハウス・フラッシュの配当を見ます。</p>
+<figure class="tiles "><div class="tl"><p class="tn">100.76%</p><p class="tt">25種のうち最も高い還元率（フルペイ）</p></div><div class="tl"><p class="tn">91.42%</p><p class="tt">25種のうち最も低い還元率</p></div><div class="tl"><p class="tn">1種</p><p class="tt">25種のうち、還元率が100%を超えるもの</p></div><figcaption>Wizard of Oddsの表に載っている25種を、すべて同じ方法で数え直しました。</figcaption></figure>
+<div class="tablebox"><table style="min-width:460px"><caption>※配当表25種の還元率（最適に打つ・5枚賭け）。配当は「ワイルドロイヤル-ファイブカード-ストレートフラッシュ-フォーカード-フルハウス-フラッシュ-ストレート」の順で、ナチュラルロイヤル800・4枚のデューシズ200・スリーカード1は共通</caption><thead><tr><th scope="col">配当</th><th scope="col">還元率</th></tr></thead><tbody><tr><th scope="row">25-15-9-5-3-2-2　フルペイ</th><td>100.76%</td></tr><tr><th scope="row">25-15-11-4-4-3-2</th><td>99.96%</td></tr><tr><th scope="row">25-16-10-4-4-3-2　NSUD</th><td>99.73%</td></tr><tr><th scope="row">20-12-10-4-4-3-2（4枚のデューシズが300）</th><td>99.51%</td></tr><tr><th scope="row">25-15-10-4-4-3-2</th><td>99.42%</td></tr><tr><th scope="row">25-16-9-4-4-3-2</th><td>99.23%</td></tr><tr><th scope="row">20-12-9-5-3-2-2</th><td>98.94%</td></tr><tr><th scope="row">25-15-9-4-4-3-2　Illinois（Wizard of Oddsの表記）</th><td>98.91%</td></tr><tr><th scope="row">25-15-8-4-4-3-2</th><td>98.45%</td></tr><tr><th scope="row">20-15-9-4-4-3-2</th><td>97.97%</td></tr><tr><th scope="row">25-15-6-4-4-3-2</th><td>97.64%</td></tr><tr><th scope="row">20-12-10-4-4-3-2</th><td>97.58%</td></tr><tr><th scope="row">20-12-9-4-4-3-2</th><td>97.06%</td></tr><tr><th scope="row">25-16-13-4-3-2-2</th><td>96.77%</td></tr><tr><th scope="row">20-11-9-4-4-3-2</th><td>96.75%</td></tr><tr><th scope="row">25-15-9-4-3-3-2</th><td>96.34%</td></tr><tr><th scope="row">25-12-9-4-4-2-2</th><td>96.01%</td></tr><tr><th scope="row">20-10-8-4-4-3-2</th><td>95.96%</td></tr><tr><th scope="row">25-12-8-4-4-2-2</th><td>95.59%</td></tr><tr><th scope="row">25-12-7-4-4-2-2</th><td>95.19%</td></tr><tr><th scope="row">25-10-8-4-4-2-2</th><td>94.97%</td></tr><tr><th scope="row">25-15-10-4-3-2-2</th><td>94.82%</td></tr><tr><th scope="row">25-10-7-4-4-2-2</th><td>94.58%</td></tr><tr><th scope="row">20-10-8-4-3-3-2</th><td>93.37%</td></tr><tr><th scope="row">20-10-8-4-3-2-2</th><td>91.42%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">25-15-9-5-3-2-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:97.84%"></i></span><span class="bv2">100.76%</span></div></div><div class="bg2"><p class="bn2">25-15-11-4-4-3-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:90.52%"></i></span><span class="bv2">99.96%</span></div></div><div class="bg2"><p class="bn2">25-16-10-4-4-3-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:88.44%"></i></span><span class="bv2">99.73%</span></div></div><div class="bg2"><p class="bn2">25-15-9-4-4-3-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:81.03%"></i></span><span class="bv2">98.91%</span></div></div><div class="bg2"><p class="bn2">25-15-8-4-4-3-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:76.78%"></i></span><span class="bv2">98.45%</span></div></div><div class="bg2"><p class="bn2">20-12-9-4-4-3-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:64.14%"></i></span><span class="bv2">97.06%</span></div></div><div class="bg2"><p class="bn2">25-12-8-4-4-2-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:50.78%"></i></span><span class="bv2">95.59%</span></div></div><div class="bg2"><p class="bn2">20-10-8-4-3-2-2</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:12.91%"></i></span><span class="bv2">91.42%</span></div></div><figcaption>※配当表8種の還元率。棒は90%を0、101%を満点とした長さです。最も低い表は91.42%で、フルペイとの差は9.3ポイントです。</figcaption></figure>
+<ul>
+<li>フルペイは「フォーカード5・フルハウス3・フラッシュ2」の表です。フォーカードを4に下げ、フルハウスを4、フラッシュを3に上げた表（4-4-3）は、98.91%です。</li>
+<li>NSUDの配当表（ファイブカード16、ストレートフラッシュ10）は99.73%です。100%には届きません。</li>
+</ul>
+<p>※「NSUD」は「Not so Ugly Ducks」の略称で、Wizard of Oddsが載せている配当表です。</p>
+
+<h2 id="h-fix">打ち方を変えないと、どれだけ損をするか</h2>
+<p><b>配当表が変わったのに、フルペイの打ち方のまま打つと、還元率は最大で1.08ポイント下がります。</b>最適な残し方は、配当表ごとに違うからです。</p>
+<div class="tablebox"><table style="min-width:560px"><caption>※配当表8種を、最適に打った場合と、フルペイの打ち方のまま打った場合（5枚賭け）</caption><thead><tr><th scope="col">配当</th><th scope="col">最適に打つ</th><th scope="col">フルペイの打ち方のまま</th><th scope="col">差（ポイント）</th></tr></thead><tbody><tr><th scope="row">25-15-11-4-4-3-2</th><td>99.96%</td><td>98.87%</td><td>−1.08</td></tr><tr><th scope="row">25-16-10-4-4-3-2</th><td>99.73%</td><td>98.78%</td><td>−0.95</td></tr><tr><th scope="row">20-12-10-4-4-3-2・4Dが300</th><td>99.51%</td><td>98.64%</td><td>−0.87</td></tr><tr><th scope="row">25-15-9-4-4-3-2</th><td>98.91%</td><td>98.05%</td><td>−0.86</td></tr><tr><th scope="row">25-15-8-4-4-3-2</th><td>98.45%</td><td>97.64%</td><td>−0.81</td></tr><tr><th scope="row">25-12-8-4-4-2-2</th><td>95.59%</td><td>95.02%</td><td>−0.57</td></tr><tr><th scope="row">25-15-10-4-3-2-2</th><td>94.82%</td><td>94.68%</td><td>−0.14</td></tr><tr><th scope="row">20-12-9-5-3-2-2</th><td>98.94%</td><td>98.90%</td><td>−0.03</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">25-15-11-4-4-3-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:90.21%"></i></span><span class="bv2">−1.08</span></div></div><div class="bg2"><p class="bn2">25-16-10-4-4-3-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:78.81%"></i></span><span class="bv2">−0.95</span></div></div><div class="bg2"><p class="bn2">20-12-10-4-4-3-2・4Dが300</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:72.60%"></i></span><span class="bv2">−0.87</span></div></div><div class="bg2"><p class="bn2">25-15-9-4-4-3-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:71.89%"></i></span><span class="bv2">−0.86</span></div></div><div class="bg2"><p class="bn2">25-15-8-4-4-3-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:67.24%"></i></span><span class="bv2">−0.81</span></div></div><div class="bg2"><p class="bn2">25-12-8-4-4-2-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:47.25%"></i></span><span class="bv2">−0.57</span></div></div><div class="bg2"><p class="bn2">25-15-10-4-3-2-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:11.51%"></i></span><span class="bv2">−0.14</span></div></div><div class="bg2"><p class="bn2">20-12-9-5-3-2-2</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:2.86%"></i></span><span class="bv2">−0.03</span></div></div><figcaption>※フルペイの打ち方のままで打ったときの、還元率の下がり幅（ポイント）。棒は1.2ポイントを満点とした長さです。</figcaption></figure>
+<ul>
+<li>「フルペイの打ち方のまま」は、同じ残し方で打ち続けた場合です。25種のうち、最適に打ち直したときより、0.03〜1.08ポイント低くなります。</li>
+<li>NSUDでは、最適に打ち直すと0.95ポイント高くなります（98.78%→99.73%）。</li>
+<li>差が小さい配当表は、フォーカード・フルハウスなどの配当が、フルペイと近い表です。配当がフルペイに近いほど、最適な残し方も近くなります。</li>
+</ul>
+
+<h2 id="h-sens">配当と賭け枚数を動かすと、還元率はどう動くか</h2>
+<p><b>フォーカードを1枚（1倍）下げると、還元率は約6.49ポイント下がります。</b>出る確率が、そのまま動く幅になります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">フォーカード</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:21.65%"></i></span><span class="bv2">+6.49</span></div></div><div class="bg2"><p class="bn2">ストレート</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:18.85%"></i></span><span class="bv2">+5.66</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:94.85%"></i></span><span class="bv2">+28.45</span></div></div><div class="bg2"><p class="bn2">フルハウス</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:7.08%"></i></span><span class="bv2">+2.12</span></div></div><div class="bg2"><p class="bn2">フラッシュ</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:5.53%"></i></span><span class="bv2">+1.66</span></div></div><div class="bg2"><p class="bn2">ストレートフラッシュ</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:1.37%"></i></span><span class="bv2">+0.41</span></div></div><div class="bg2"><p class="bn2">ファイブカード</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:1.07%"></i></span><span class="bv2">+0.32</span></div></div><div class="bg2"><p class="bn2">ワイルドロイヤル</p><div class="br2"><span class="bl2">動く幅</span><span class="bt2x"><i style="width:0.60%"></i></span><span class="bv2">+0.18</span></div></div><figcaption>※配当を1枚上げたときの、還元率の動き（ポイント）。棒は30ポイントを満点とした長さです。スリーカードは出る回数が多いので、配当を1枚動かすと、約28ポイントも動きます。</figcaption></figure>
+<div class="tablebox fit"><table><caption>※配当を1枚（1倍）上げたときの、還元率の動き（打ち方を変えない場合。動く幅は、その役が出る確率に等しい）</caption><thead><tr><th scope="col">役</th><th scope="col">配当の変更（枚）</th><th scope="col">還元率の動き</th></tr></thead><tbody><tr><th scope="row">ワイルドロイヤル</th><td>25→26</td><td>+0.18ポイント</td></tr><tr><th scope="row">ファイブカード</th><td>15→16</td><td>+0.32ポイント</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>9→10</td><td>+0.41ポイント</td></tr><tr><th scope="row">フォーカード</th><td>5→6</td><td>+6.49ポイント</td></tr><tr><th scope="row">フルハウス</th><td>3→4</td><td>+2.12ポイント</td></tr><tr><th scope="row">フラッシュ</th><td>2→3</td><td>+1.66ポイント</td></tr><tr><th scope="row">ストレート</th><td>2→3</td><td>+5.66ポイント</td></tr><tr><th scope="row">スリーカード</th><td>1→2</td><td>+28.45ポイント</td></tr></tbody></table></div>
+<ul>
+<li>フルペイから、フォーカードを1下げ、フルハウスとフラッシュを1ずつ上げた表（Illinois）は、打ち方をそのままにすると98.05%（−2.71ポイント）です。上の表の合計（−6.49＋2.12＋1.66＝−2.71）と一致します。</li>
+<li>打ち方を最適にし直すと、98.91%まで戻ります。0.86ポイントの差は、配当が変わって、残し方が変わる手が生む分です。</li>
+<li>ワイルドロイヤルの配当を5下げても、動く幅は約0.90ポイントです。フォーカードを1下げる（6.49ポイント）より小さく、出る回数が少ない役ほど、配当の影響は小さくなります。</li>
+</ul>
+<p><b>賭け枚数も、還元率を動かします。</b>フルペイの還元率は、5枚賭けで100.76%、1枚賭けで99.57%です。ナチュラルロイヤルが、1枚賭けでは250、5枚賭けでは800（1枚あたり）に変わるためです。</p>
+<div class="tablebox fit"><table style="min-width:0"><caption>※5枚賭けと1枚賭けの還元率（ナチュラルロイヤルが、1枚賭けでは250、5枚賭けでは800）</caption><thead><tr><th scope="col">配当表</th><th scope="col">5枚賭け</th><th scope="col">1枚賭け</th><th scope="col">差（ポイント）</th></tr></thead><tbody><tr><th scope="row">フルペイ</th><td>100.76%</td><td>99.57%</td><td>−1.19</td></tr><tr><th scope="row">NSUD</th><td>99.73%</td><td>98.50%</td><td>−1.23</td></tr></tbody></table></div>
+<ul>
+<li>差は、ナチュラルロイヤルの配当の差（550）に、出る確率（0.0022%）を掛けた約1.21ポイントです。1枚賭けでは、フルペイでも100%に届きません。</li>
+<li>英語版ウィキペディアは「1〜4枚で99.7%」と書いていますが、配当表の記載がなく、この記事の99.57%とは0.13ポイント食い違います。配当表の違いか概数かは、確認できませんでした。</li>
+</ul>
+
+<h2 id="h-long">100・1,000ハンド続けた結果</h2>
+<p><b>還元率が100%を超えても、1,000ハンド続けて賭け金以上になるのは36.2%です。</b>平均と中央値の差は、ほとんどがナチュラルロイヤルと4枚のデューシズです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">36.2%</p><p class="tt">1,000ハンド続けて、払戻が賭け金以上の確率</p></div><div class="tl"><p class="tn">1,008枚</p><p class="tt">1,000ハンド後の払戻の平均（賭け金1,000枚）</p></div><div class="tl"><p class="tn">967枚</p><p class="tt">同じ中央値。平均より小さい</p></div><figcaption>平均は賭け金を上回りますが、中央値は下回ります。まれに出る大きな払戻が、平均だけを引き上げています。</figcaption></figure>
+<div class="tablebox"><table style="min-width:700px"><caption>※続けたあとの、払戻の合計（賭け1枚×回数。つまり賭け金は回数と同じ枚数。厳密な分布）</caption><thead><tr><th scope="col">条件</th><th scope="col">平均</th><th scope="col">賭け金以上の確率</th><th scope="col">中央値</th><th scope="col">下位10%の境目</th><th scope="col">上位10%の境目</th></tr></thead><tbody><tr><th scope="row">フルペイ・10ハンド</th><td>10.1</td><td>40.5%</td><td>8</td><td>3</td><td>17</td></tr><tr><th scope="row">フルペイ・100ハンド</th><td>100.8</td><td>38.4%</td><td>94</td><td>72</td><td>123</td></tr><tr><th scope="row">フルペイ・1,000ハンド</th><td>1,007.6</td><td>36.2%</td><td>967</td><td>881</td><td>1,167</td></tr><tr><th scope="row">NSUD・100ハンド</th><td>99.7</td><td>36.7%</td><td>93</td><td>71</td><td>123</td></tr><tr><th scope="row">NSUD・1,000ハンド</th><td>997.3</td><td>32.6%</td><td>958</td><td>872</td><td>1,153</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">10ハンド</p><div class="br2"><span class="bl2">賭け金以上</span><span class="bt2x"><i style="width:81.09%"></i></span><span class="bv2">40.5%</span></div></div><div class="bg2"><p class="bn2">100ハンド</p><div class="br2"><span class="bl2">賭け金以上</span><span class="bt2x"><i style="width:76.81%"></i></span><span class="bv2">38.4%</span></div></div><div class="bg2"><p class="bn2">1,000ハンド</p><div class="br2"><span class="bl2">賭け金以上</span><span class="bt2x"><i style="width:72.40%"></i></span><span class="bv2">36.2%</span></div></div><figcaption>※続けたハンド数ごとの、払戻の合計が賭け金以上になる確率（フルペイ）。棒は50%を満点とした長さです。平均が100%を超えても、半分に届きません。</figcaption></figure>
+<ul>
+<li>フルペイの1,000ハンドで、払戻が賭け金の90%（900枚）以上になる確率は83.5%、120%（1,200枚）以上は7.2%、200%（2,000枚）以上は0.1%です。</li>
+<li>1ハンドの標準偏差は5.08枚で、1,000ハンドの合計の標準偏差は約161枚です。平均の+7.6枚は、標準偏差のごく一部にすぎません。</li>
+<li>100ハンドで、払戻が賭け金以上なのは38.4%、中央値は94枚です。ハンド数を増やすと、賭け金以上の確率は、40.5%（10ハンド）から36.2%へ、ゆっくり下がります。</li>
+<li>NSUDの1,000ハンドは、賭け金以上が32.6%、中央値は958枚です。</li>
+</ul>
+<p>※「中央値」は、結果を小さい順に並べた真ん中の値です。「下位10%の境目」は、その値以下になる確率が10%という意味です。</p>
+
+<h2 id="h-cmp">ジャックス・オア・ベターとの比較</h2>
+<p><b>最適に打った還元率は、デューシズワイルド（フルペイ）が100.76%、ジャックス・オア・ベター9/6が99.54%です。</b>ただし、揺れ幅は、デューシズのほうが大きくなります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ジャックス9/6</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:63.60%"></i></span><span class="bv2">99.54%</span></div></div><div class="bg2"><p class="bn2">デューシズ NSUD</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:68.21%"></i></span><span class="bv2">99.73%</span></div></div><div class="bg2"><p class="bn2">デューシズ フルペイ</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:94.05%"></i></span><span class="bv2">100.76%</span></div></div><figcaption>※最適に打ったときの還元率。棒は97%を0、101%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit"><table><caption>※ビデオポーカー（ジャックス・オア・ベター9/6）との比較（どちらも最適に打つ・5枚賭け・賭け1枚あたり）</caption><thead><tr><th scope="col">項目</th><th scope="col">ジャックス9/6</th><th scope="col">デューシズ（フルペイ）</th></tr></thead><tbody><tr><th scope="row">還元率</th><td>99.54%</td><td>100.76%</td></tr><tr><th scope="row">ナチュラルロイヤル</th><td>40,391分の1</td><td>45,282分の1</td></tr><tr><th scope="row">ロイヤルを除いた還元率</th><td>97.56%</td><td>99.00%</td></tr><tr><th scope="row">1ハンドの標準偏差</th><td>4.418</td><td>5.083</td></tr><tr><th scope="row">1,000ハンド後に賭け金以上</th><td>35.1%</td><td>36.2%</td></tr><tr><th scope="row">1,000ハンド後の中央値</th><td>975</td><td>967</td></tr></tbody></table></div>
+<ul>
+<li>ジャックス9/6の数字は、<a href="/betting/video-poker">ビデオポーカーの還元率の記事</a>の厳密値です。同じ方法（初手の全数×32通り）で数えています。</li>
+<li>デューシズは、ロイヤルを除いても99.00%と高い一方で、標準偏差も5.08と大きく、1,000ハンド後の中央値は賭け金を下回ります。</li>
+<li>3枚で判断するゲームの<a href="/betting/three-card-poker">スリーカードポーカー</a>や、決断で控除率が変わる<a href="/betting/let-it-ride">レットイットライド</a>は、別の控除率の考え方で比べます。</li>
+</ul>
+
+<h2 id="h-limit">この計算の前提と限界</h2>
+<p><b>この記事は、1回引き直し・5枚賭け・最適に打つ、という条件の計算です。</b>実在する機械の配当や、店での営業を保証するものではありません。</p>
+<div class="tablebox fit txt"><table><caption>※この計算に含めたものと、含めないもの</caption><thead><tr><th scope="col">項目</th><th scope="col">この記事での扱い</th></tr></thead><tbody><tr><th scope="row">配当表</th><td>Wizard of Oddsの25種と、フルペイ・NSUDの1枚賭け。店ごとの違いは含めない</td></tr><tr><th scope="row">打ち方</th><td>各手で、平均の払戻が最大の残し方を選ぶ（同値の選び方は2通りで確認）</td></tr><tr><th scope="row">カード</th><td>52枚を毎回シャッフル。捨てた札は、山に戻らない</td></tr><tr><th scope="row">ボーナス</th><td>ボーナスデューシズ、マルチハンド、プログレッシブは含めない</td></tr><tr><th scope="row">実在する店</th><td>営業の有無や、法的な扱いは扱わない（確率の計算だけ）</td></tr></tbody></table></div>
+<ul>
+<li>人間の打ち方は、最適な残し方と食い違うことがあります。食い違うほど、還元率は下がります。</li>
+<li>還元率が100%を超えても、「勝てる」ことを意味しません。1,000ハンドでも、半分以上は賭け金を下回ります。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>損をなくす打ち方も、勝てる配当表も、案内しません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と突合</h2>
+<p>方法Aは、包除原理の全数計算です。5枚の全2,598,960通りと、32通りの残し方すべてについて、引き直したあとの役の数を、整数で数えました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2,598,960</p><p class="tt">全数で数えた初手の数（スート同値134,459クラス）</p></div><div class="tl"><p class="tn">5,603クラス</p><p class="tt">別実装で直接数え上げて照合（不一致0）</p></div><div class="tl"><p class="tn">70億</p><p class="tt">乱数で回したハンドの数</p></div><figcaption>包除原理の全数・総当たり判定の別実装・乱数・公開されている数字の4つを突き合わせました。</figcaption></figure>
+<ol>
+<li>方法Aは、「ある札の組を含む5枚の組の、役別の数」を表にして、包除原理で32通りの残し方の結果を一度に出します。配当表27種×2,598,960通りについて、平均の払戻が最大の残し方を選びました。</li>
+<li>方法Bは、役の判定を別に作りました。「2を、どの札に置き換えてもよい」として全部を試し、普通のポーカーの判定で最良を採る総当たりです。5枚の2,598,960通りの役が、方法Aの判定と全部一致しました。</li>
+<li>その総当たりの判定で、スート違いを同じとみなした初手5,603クラス（全体の1/24）を、残し方32通り×引き方（最大1,533,939通り）で直接数えました。方法Aとの不一致は0件です。</li>
+<li>Wizard of Oddsの配当表25種の還元率は、小数第2位まで25種とも一致しました。フルペイの組合せ数（分母19,933,230,517,200）は、11行のうち6行が整数まで一致し、残りの5行は、同値の残し方の2通りの間に入りました。</li>
+<li>乱数は、実際に52枚を混ぜて残す札を決め、50億ハンドを回しました（フルペイ）。NSUDは20億ハンドです。</li>
+</ol>
+<div class="tablebox fit"><table style="min-width:0"><caption>※乱数と厳密値の比較（フルペイ。ずれ＝標準誤差の何倍か。小さいほど一致。1,000ハンドを100万セッション×4回）</caption><thead><tr><th scope="col">項目</th><th scope="col">厳密</th><th scope="col">乱数</th><th scope="col">ずれ</th></tr></thead><tbody><tr><th scope="row">払戻の平均（枚）</th><td>1.00762</td><td>1.00774</td><td>1.5</td></tr><tr><th scope="row">役11区分の最大ずれ</th><td></td><td></td><td>1.5</td></tr><tr><th scope="row">1,000ハンドの合計が1,000枚以上</th><td>36.20%</td><td>36.24%</td><td>1.7</td></tr><tr><th scope="row">1,000ハンドの合計が1,200枚以上</th><td>7.16%</td><td>7.18%</td><td>1.5</td></tr><tr><th scope="row">1,000ハンドの合計が2,000枚以上</th><td>0.13%</td><td>0.14%</td><td>1.8</td></tr></tbody></table></div>
+<p>※乱数との差は、最大でも標準誤差の2.3倍です。ナチュラルロイヤルは、88335回ほど出るはずのところ、88509回でした。</p>
+<ul>
+<li>Wizard of Oddsの戦略ページにある「ロイヤルの4枚だけ残す」の期待値19.574469は、同じスートのA・K・Q・Jと3を配られた手で、この記事の計算の19.574468と、小数第5位まで一致しました。</li>
+<li>標準偏差は、NSUDで5.0774です。Wizard of Oddsの値5.077845とは、小数第3位まで一致します（差は同値の残し方の選び方によるものと考えています）。</li>
+<li>2の枚数の確率（65.88%・29.95%・3.99%・0.17%）と、2が4枚配られる確率（54,145分の1）は、Video Poker Edgeの記載と一致しました。</li>
+<li>PureVideoPokerの「ナチュラルロイヤル40,391分の1」は、Wizard of Oddsの組合せ数からも、この記事の計算からも、45,282分の1になるはずで、食い違います（40,391分の1は、ジャックス・オア・ベターの値と同じです）。</li>
+</ul>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Deuces Wild」<a href="https://wizardofodds.com/games/video-poker/tables/deuces-wild/">https://wizardofodds.com/games/video-poker/tables/deuces-wild/</a> （配当表25種と還元率、フルペイの組合せ数と確率、NSUDの標準偏差。2026年12月1日に確認）</li>
+<li>Wizard of Odds「Deuces Wild video poker strategy」<a href="https://wizardofodds.com/games/video-poker/strategy/deuces-wild/full-pay/optimal/">https://wizardofodds.com/games/video-poker/strategy/deuces-wild/full-pay/optimal/</a> （最適戦略の期待値、フルペイ100.76%。2026年12月1日に確認）</li>
+<li>Wikipedia「Video poker」<a href="https://en.wikipedia.org/wiki/Video_poker">https://en.wikipedia.org/wiki/Video_poker</a> （デューシズワイルドの概要、1〜4枚で99.7%・5枚で100.8%、最後の機械が2023年3月。2026年12月1日に確認）</li>
+<li>Video Poker Edge「Deuces Wild Video Poker Guide」<a href="https://videopokeredge.com/deuces-wild/">https://videopokeredge.com/deuces-wild/</a> （配られる2の枚数の確率、配当表3種。2026年12月1日に確認）</li>
+<li>PureVideoPoker「Deuces Wild Strategy」<a href="https://www.purevideopoker.com/strategy/deuces-wild/">https://www.purevideopoker.com/strategy/deuces-wild/</a> （役ごとの「何回に1回」、2の枚数別の戦略。2026年12月1日に確認）</li>
+</ul>
+<p>2026年12月1日に検索した範囲では、日本語で、配当表別の還元率と、2の枚数別の内訳、続けた結果の分布まで厳密に数えたページは見つかりませんでした（網羅的な調査ではありません）。英語の5ページは、還元率と戦略の紹介が中心で、配当表を変えたとき打ち方がどれだけ効くかや、1,000ハンド後に賭け金以上になる確率は載っていませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>フルペイの還元率は100.76%（5枚賭け・最適）です。配当表25種では91.42〜100.76%で、100%を超えるのは1種だけです。</li>
+<li>2が1枚以上の手が、還元率の64.4%を生みます。最適な残し方で、2を捨てる手はありません。</li>
+<li>還元率が100%を超えても、1,000ハンド後に賭け金以上になるのは36.2%で、中央値は賭け金を下回ります。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/hasan">破産確率の計算機</a>を開いて、仮想の資金が、揺れの大きい賭けでどれだけ早く動くかを確かめることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/video-poker">ビデオポーカーの還元率</a>、<a href="/betting/let-it-ride">レットイットライド</a>、<a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>にあります。</p>
+<p>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">デューシズワイルドの還元率は？</span><br>フルペイの配当表で、最適に打つと、5枚賭けで100.76%です。Wizard of Oddsの配当表25種では91.42〜100.76%です。1枚賭けでは、フルペイでも99.57%です。</li>
+<li><span class="fq">2は、いつ捨てますか？</span><br>最適な残し方では、2を捨てる手は、配られた2,598,960通りのうち0通りです。期待値が同じになる残し方にも、2を捨てるものはありませんでした。</li>
+<li><span class="fq">還元率が100%を超えるなら、続けるとプラスになりますか？</span><br>平均はプラスでも、1,000ハンド続けて払戻が賭け金以上になるのは36.2%で、中央値は967枚（賭け金は1,000枚）です。まれに出るナチュラルロイヤルや4枚のデューシズが、平均だけを引き上げています。</li>
+<li><span class="fq">配当表は、どこを見れば区別できますか？</span><br>フォーカード・フルハウス・フラッシュの配当です。フルペイは「5・3・2」で、「4・4・3」になると約2ポイント下がります。ほかに、ファイブカードやストレートフラッシュの配当も効きます。</li>
+<li><span class="fq">ワイルドロイヤルとナチュラルロイヤルは、何が違いますか？</span><br>2を使わずにそろえたロイヤルがナチュラルロイヤル（800）、2を使ったものがワイルドロイヤル（25）です。ナチュラルのほうが、よりまれで、払戻も大きくなります。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
