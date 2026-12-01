@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>キノ（ケノ）の確率と還元率｜当たる確率の表と配当表別の控除率</title>
+<meta name="description" content="キノ（ケノ）の確率を厳密に計算。1個選びは25%、10個選んで5個以上当たるのは6.5%、全部当たるのは約891万分の1。配当表7つで控除率は5.0〜25%、100ゲーム後の結果つき。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/keno">
+<meta property="og:title" content="キノ（ケノ）の確率と還元率｜当たる確率の表と配当表別の控除率">
+<meta property="og:image" content="https://shoubu-lab.com/og_keno.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_keno.jpg">
+<meta property="og:description" content="キノ（ケノ）の確率を厳密に計算。1個選びは25%、10個選んで5個以上当たるのは6.5%、全部当たるのは約891万分の1。配当表7つで控除率は5.0〜25%、100ゲーム後の結果つき。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/keno">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"キノ（ケノ）の確率と還元率｜当たる確率の表と配当表別の控除率","description":"キノ（ケノ）の確率を厳密に計算。1個選びは25%、10個選んで5個以上当たるのは6.5%、全部当たるのは約891万分の1。配当表7つで控除率は5.0〜25%、100ゲーム後の結果つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/keno","inLanguage":"ja","datePublished":"2026-12-01T21:00:00+09:00","dateModified":"2026-12-01T21:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"キノ（ケノ）の確率と還元率","item":"https://shoubu-lab.com/betting/keno"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/keno 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ キノ（ケノ）の確率と還元率</div>
+<h1>キノ（ケノ）の当たる確率と還元率は？何個選んでも、控除率を決めるのは配当表</h1>
+<figure class="eye"><img src="/betting/img/keno-1024.webp" srcset="/betting/img/keno-640.webp 640w, /betting/img/keno-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="ガラスの容器に入った、無地の青緑色の玉のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+キノは、80個の数字から選び、20個が出る抽選と照らし合わせるゲームです。<b>当たる確率は「何個選ぶか」だけで決まり、どの数字を選んでも同じです。</b>還元率は配当表で決まり、例示の表では控除率が5.0%から25%まで開きます。厳密な確率と、配当表ごとの控除率、100ゲーム後の結果を数えました。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">キノの確率と還元率の結論</a></li>
+<li><a href="#h-rule">ルールと用語</a></li>
+<li><a href="#h-prob">選んだ個数ごとの、当たる確率</a></li>
+<li><a href="#h-all">全部当たる確率と、待つ回数</a></li>
+<li><a href="#h-ret">配当表で変わる還元率</a></li>
+<li><a href="#h-pick">何個選ぶかで控除率は変わるか、還元率の内訳</a></li>
+<li><a href="#h-num">数字の選び方で確率は変わるか</a></li>
+<li><a href="#h-long">100ゲーム・1,000ゲームのあとの結果</a></li>
+<li><a href="#h-cmp">他のゲームとの比較</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、Wizard of Oddsの表との突合</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">キノの確率と還元率の結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">25%</p><p class="tt">1個だけ選んだときに当たる確率</p></div><div class="tl"><p class="tn">6.5%</p><p class="tt">10個選んで、5個以上当たる確率</p></div><div class="tl"><p class="tn">1/891万</p><p class="tt">10個選んで、10個全部当たる確率</p></div><figcaption>80個から20個が出るキノの、厳密な確率（分数で数えた値）です。</figcaption></figure>
+<ul>
+<li><b>1個の数字が出る確率は、どの数字も20/80＝25%です。</b>n個選んだときの当たる個数は、選んだ数字によらず、組合せの数で決まります。</li>
+<li>10個選ぶと、5個以上当たるのは6.5%です。全部当たるのは8,911,711回に1回です。</li>
+<li><b>還元率は配当表で決まります。</b>例示の7つの配当表では、控除率は5.01%から16.75%（2個以上選ぶ場合。1個選びは3つの表で25%）です。</li>
+<li>同じ配当表の中では、3〜10個選びの控除率の差は0.3〜3.5ポイントです。個数を変えるより、配当表の違いのほうが大きく響きます。</li>
+<li>賭け1,000円で100ゲーム続けて、表5・10個選びでプラスで終わるのは21.4%です。平均は−7,449円（賭け金の合計の約7.4%の損）です。</li>
+</ul>
+<p>※控除率は、賭け金に対して平均で失う割合です。賭け金は仮想の単位で、現金は扱いません。</p>
+
+<h2 id="h-rule">ルールと用語</h2>
+<p><b>キノは、80個から20個が出るくじに近いゲームです。</b>選んだ個数と、当たった個数の組合せで、払戻が決まります。</p>
+<div class="tablebox fit"><table><caption>この記事のキノのルール</caption><thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">数字</th><td>1から80まで、80個</td></tr><tr><th scope="row">抽選</th><td>80個から20個を重ならずに引く</td></tr><tr><th scope="row">選ぶ数</th><td>1〜10個（この記事で扱う範囲）</td></tr><tr><th scope="row">当たり</th><td>選んだ数字のうち、抽選に出た個数</td></tr><tr><th scope="row">払戻</th><td>配当表で、選んだ個数×当たった個数ごとに決まる</td></tr><tr><th scope="row">戻り額</th><td>賭け金を含め、賭け1あたりで表す</td></tr></tbody></table></div>
+<div class="notice" style="margin:12px 0"><b>用語</b><br>
+<b>キノ（ケノ）</b>：80個の数字から好きな数を選び、抽選で出た20個と照らし合わせるゲーム。英語ではKenoと書きます。<br>
+<b>配当表（ペイテーブル）</b>：選んだ個数と当たった個数から、払戻を決める表。店やゲームごとに違います。<br>
+<b>還元率と控除率</b>：賭け金のうち平均で戻る割合が還元率。1から引いた残りが控除率（ハウスエッジ）です。
+</div>
+
+<ul>
+<li>店によって、選べる個数は1〜20個、1〜10個、1〜12個、1〜15個などです（Wikipedia・Wizard of Odds）。この記事では、1〜10個を扱います。</li>
+<li>配当表は、店やゲームごとに違います。この記事の配当表は、Wizard of Oddsが例として載せている7つで、実在する特定の店のものではありません。</li>
+<li>数字は、機械の玉でも乱数でも、20個が一様に選ばれるとして数えています。</li>
+</ul>
+
+<h2 id="h-prob">選んだ個数ごとの、当たる確率</h2>
+<p><b>n個選んでk個当たる確率は、組合せの数で厳密に決まります。</b>式は、C(20,k)×C(60,n−k)÷C(80,n)です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2.5個</p><p class="tt">10個選んだときの、当たる個数の平均（選んだ数×20/80）</p></div><div class="tl"><p class="tn">29.5%</p><p class="tt">10個選んで、最も多い「2個当たり」の確率</p></div><div class="tl"><p class="tn">4.6%</p><p class="tt">10個選んで、全部外れる確率</p></div><figcaption>1個あたりの当たる確率は、どの数字でも20/80＝25%です。</figcaption></figure>
+<div class="tablebox"><table style="min-width:760px"><caption>※当たる確率（単位は％）</caption><thead><tr><th scope="col">当たり</th><th scope="col">1個</th><th scope="col">2個</th><th scope="col">3個</th><th scope="col">4個</th><th scope="col">5個</th><th scope="col">6個</th><th scope="col">7個</th><th scope="col">8個</th><th scope="col">9個</th><th scope="col">10個</th></tr></thead><tbody><tr><th scope="row">0個</th><td>75.00</td><td>56.01</td><td>41.65</td><td>30.83</td><td>22.72</td><td>16.66</td><td>12.16</td><td>8.83</td><td>6.37</td><td>4.58</td></tr><tr><th scope="row">1個</th><td>25.00</td><td>37.97</td><td>43.09</td><td>43.27</td><td>40.57</td><td>36.35</td><td>31.52</td><td>26.65</td><td>22.07</td><td>17.96</td></tr><tr><th scope="row">2個</th><td>−</td><td>6.01</td><td>13.88</td><td>21.26</td><td>27.05</td><td>30.83</td><td>32.67</td><td>32.81</td><td>31.64</td><td>29.53</td></tr><tr><th scope="row">3個</th><td>−</td><td>−</td><td>1.39</td><td>4.32</td><td>8.39</td><td>12.98</td><td>17.50</td><td>21.48</td><td>24.61</td><td>26.74</td></tr><tr><th scope="row">4個</th><td>−</td><td>−</td><td>−</td><td>0.31</td><td>1.21</td><td>2.85</td><td>5.22</td><td>8.15</td><td>11.41</td><td>14.73</td></tr><tr><th scope="row">5個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>1/1,551</td><td>0.31</td><td>0.86</td><td>1.83</td><td>3.26</td><td>5.14</td></tr><tr><th scope="row">6個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>1/7,753</td><td>1/1,366</td><td>0.24</td><td>0.57</td><td>1.15</td></tr><tr><th scope="row">7個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>1/40,979</td><td>1/6,232</td><td>1/1,690</td><td>0.16</td></tr><tr><th scope="row">8個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>1/230,115</td><td>1/30,682</td><td>1/7,384</td></tr><tr><th scope="row">9個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>1/1,380,688</td><td>1/163,381</td></tr><tr><th scope="row">10個</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>1/8,911,711</td></tr></tbody></table></div>
+<p>※縦が当たった個数、横が選んだ個数です。0.1％未満は「1/回数」で表しています。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">0個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:15.26%"></i></span><span class="bv2">4.58%</span></div></div><div class="bg2"><p class="bn2">1個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:59.86%"></i></span><span class="bv2">17.96%</span></div></div><div class="bg2"><p class="bn2">2個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:98.42%"></i></span><span class="bv2">29.53%</span></div></div><div class="bg2"><p class="bn2">3個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:89.13%"></i></span><span class="bv2">26.74%</span></div></div><div class="bg2"><p class="bn2">4個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:49.11%"></i></span><span class="bv2">14.73%</span></div></div><div class="bg2"><p class="bn2">5個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:17.14%"></i></span><span class="bv2">5.14%</span></div></div><div class="bg2"><p class="bn2">6個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:3.83%"></i></span><span class="bv2">1.15%</span></div></div><div class="bg2"><p class="bn2">7個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:0.54%"></i></span><span class="bv2">0.16%</span></div></div><div class="bg2"><p class="bn2">8個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:0.05%"></i></span><span class="bv2">0.01%</span></div></div><div class="bg2"><p class="bn2">9個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">1/163,381</span></div></div><div class="bg2"><p class="bn2">10個当たる</p><div class="br2"><span class="bl2">10個選び</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">1/8,911,711</span></div></div><figcaption>※10個選んだときの、当たった個数ごとの確率。棒は30%を満点とした長さです。最も多いのは2個当たりで、平均は2.5個です。</figcaption></figure>
+<ul>
+<li>1個選びは25%、2個選びで2個とも当たるのは6.0%（約16回に1回）です。</li>
+<li>選ぶ個数を増やすと、当たる個数の平均（n×25%）は増えますが、「全部当たる」は急に難しくなります。</li>
+<li>表の確率は、Wizard of Oddsの10個選びの確率（小数第6位まで）と一致しました。</li>
+</ul>
+
+<h2 id="h-all">全部当たる確率と、待つ回数</h2>
+<p><b>10個選びで全部当たるのは、約891万回に1回です。</b>選ぶ個数ごとに、全部当たる確率と、半分以上当たる確率を並べました。</p>
+<div class="tablebox"><table style="min-width:520px"><caption>選んだ個数ごとの、全部当たる確率と、半分以上当たる確率</caption><thead><tr><th scope="col">個数</th><th scope="col">全部当たる（％）</th><th scope="col">平均何ゲームに1回</th><th scope="col">半分以上（％）</th></tr></thead><tbody><tr><th scope="row">1個</th><td>25.00</td><td>4</td><td>25.0</td></tr><tr><th scope="row">2個</th><td>6.01</td><td>17</td><td>44.0</td></tr><tr><th scope="row">3個</th><td>1.39</td><td>72</td><td>15.3</td></tr><tr><th scope="row">4個</th><td>0.31</td><td>326</td><td>25.9</td></tr><tr><th scope="row">5個</th><td>1/1,551</td><td>1,551</td><td>9.7</td></tr><tr><th scope="row">6個</th><td>1/7,753</td><td>7,753</td><td>16.2</td></tr><tr><th scope="row">7個</th><td>1/40,979</td><td>40,979</td><td>6.2</td></tr><tr><th scope="row">8個</th><td>1/230,115</td><td>230,115</td><td>10.2</td></tr><tr><th scope="row">9個</th><td>1/1,380,688</td><td>1,380,688</td><td>3.9</td></tr><tr><th scope="row">10個</th><td>1/8,911,711</td><td>8,911,711</td><td>6.5</td></tr></tbody></table></div>
+<ul>
+<li>6個選びで全部当たるのは7,753回に1回、8個選びで230,115回に1回です。</li>
+<li>「1回に1回」は平均の意味です。8,911,711回続けても、全部当たらない確率は、約37%あります。</li>
+<li>半分以上当たる確率は、個数が奇数か偶数かで上下します。「半分以上」の基準が、個数で切り上がるためです。</li>
+</ul>
+
+<h2 id="h-ret">配当表で変わる還元率</h2>
+<p><b>キノの還元率は、配当表ごとに大きく違います。</b>Wizard of Oddsの例示の7つで、選んだ個数ごとの控除率を計算しました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">5.01%</p><p class="tt">例示の配当表のうち、最も低い控除率（表7・6個選び）</p></div><div class="tl"><p class="tn">13.57%</p><p class="tt">表1・10個選びの控除率（表1は全体に高い）</p></div><div class="tl"><p class="tn">25.00%</p><p class="tt">1個選びの控除率（表3・表5・表7）</p></div><figcaption>例示の配当表は、Wizard of Oddsのspot-keno（2026年12月1日に確認）の7つです。</figcaption></figure>
+<div class="tablebox"><table style="min-width:780px"><caption>※配当表ごとの控除率（単位は％）</caption><thead><tr><th scope="col">配当表</th><th scope="col">1個</th><th scope="col">2個</th><th scope="col">3個</th><th scope="col">4個</th><th scope="col">5個</th><th scope="col">6個</th><th scope="col">7個</th><th scope="col">8個</th><th scope="col">9個</th><th scope="col">10個</th></tr></thead><tbody><tr><th scope="row">表1</th><td>−</td><td>13.92</td><td>15.34</td><td>14.03</td><td>14.21</td><td>15.04</td><td>14.67</td><td>15.43</td><td>15.75</td><td>13.57</td></tr><tr><th scope="row">表2</th><td>−</td><td>13.92</td><td>16.75</td><td>13.86</td><td>14.21</td><td>14.79</td><td>14.67</td><td>15.43</td><td>15.13</td><td>13.28</td></tr><tr><th scope="row">表3</th><td>25.00</td><td>9.81</td><td>12.59</td><td>12.26</td><td>11.94</td><td>11.98</td><td>12.32</td><td>10.93</td><td>12.43</td><td>11.20</td></tr><tr><th scope="row">表4</th><td>−</td><td>15.82</td><td>9.81</td><td>9.81</td><td>9.67</td><td>9.24</td><td>9.15</td><td>9.33</td><td>10.07</td><td>10.21</td></tr><tr><th scope="row">表5</th><td>25.00</td><td>9.81</td><td>8.42</td><td>7.97</td><td>8.07</td><td>7.33</td><td>7.56</td><td>7.69</td><td>8.00</td><td>7.45</td></tr><tr><th scope="row">表6</th><td>−</td><td>−</td><td>7.04</td><td>7.23</td><td>7.28</td><td>7.34</td><td>7.36</td><td>7.38</td><td>7.34</td><td>7.31</td></tr><tr><th scope="row">表7</th><td>25.00</td><td>9.81</td><td>5.65</td><td>5.22</td><td>5.05</td><td>5.01</td><td>5.08</td><td>5.10</td><td>6.40</td><td>6.80</td></tr></tbody></table></div>
+<p>※「−」は、その配当表に載っていない個数です。表6の2個選びは、配当がすべて0のため除きました。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">表1・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:88.82%"></i></span><span class="bv2">14.21%</span></div></div><div class="bg2"><p class="bn2">表2・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:88.82%"></i></span><span class="bv2">14.21%</span></div></div><div class="bg2"><p class="bn2">表3・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:74.62%"></i></span><span class="bv2">11.94%</span></div></div><div class="bg2"><p class="bn2">表4・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:60.41%"></i></span><span class="bv2">9.67%</span></div></div><div class="bg2"><p class="bn2">表5・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:50.44%"></i></span><span class="bv2">8.07%</span></div></div><div class="bg2"><p class="bn2">表6・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:45.49%"></i></span><span class="bv2">7.28%</span></div></div><div class="bg2"><p class="bn2">表7・5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.59%"></i></span><span class="bv2">5.05%</span></div></div><figcaption>※5個選んだときの控除率。棒は16%を満点とした長さです。同じ5個選びでも、配当表で3倍近く開きます。</figcaption></figure>
+<ul>
+<li>最も低いのは、表7の6個選び（5.01%）です。最も高いのは、1個選びの25.00%（表3・5・7）です。</li>
+<li>3個以上選ぶ場合の範囲は、表1が13.57〜15.75%、表7が5.01〜6.80%です。全部の表は、次の節の表にあります。</li>
+<li>実店舗の調査では、ラスベガスの生のキノ（2001年）で還元率65〜80%、ラフリンの生のキノ（2012年）で50〜74%、サンディエゴのビデオキノ（2008年）で84〜95%でした（Wizard of Odds）。</li>
+<li>日本語のウィキペディアは、キノの払い戻し率が70%を下回る場合も珍しくない、と書いています。</li>
+</ul>
+<p>※例示の表は、実店舗の調査より、還元率が高い側にあります。実際の配当表は、店ごとに確かめる必要があります。</p>
+
+<h2 id="h-pick">何個選ぶかで控除率は変わるか、還元率の内訳</h2>
+<p><b>同じ配当表の中で、3個以上の範囲で個数を変えたときの控除率の差は、最大でも3.5ポイントです。</b>配当表を変えたときの差（5.01〜16.75%）より小さくなります。</p>
+<div class="tablebox fit"><table style="min-width:0"><caption>※同じ配当表の中での、3〜10個選びの控除率の範囲（単位は％。幅はポイント）</caption><thead><tr><th scope="col">配当表</th><th scope="col">最小</th><th scope="col">最大</th><th scope="col">幅</th></tr></thead><tbody><tr><th scope="row">表1</th><td>13.57</td><td>15.75</td><td>2.18</td></tr><tr><th scope="row">表2</th><td>13.28</td><td>16.75</td><td>3.47</td></tr><tr><th scope="row">表3</th><td>10.93</td><td>12.59</td><td>1.65</td></tr><tr><th scope="row">表4</th><td>9.15</td><td>10.21</td><td>1.06</td></tr><tr><th scope="row">表5</th><td>7.33</td><td>8.42</td><td>1.09</td></tr><tr><th scope="row">表6</th><td>7.04</td><td>7.38</td><td>0.35</td></tr><tr><th scope="row">表7</th><td>5.01</td><td>6.80</td><td>1.79</td></tr></tbody></table></div>
+<ul>
+<li>1個選びは、表3・5・7で25%です。当たる確率25%に、賭け1に対して3が戻るためです（0.25×3＝0.75）。</li>
+<li>2個選びは、表によって9.81〜15.82%と開きます（表6の2個選びを除く）。</li>
+<li>「何個選べば得か」は、配当表がわからなければ決められません。平均では、どの個数でも、控除率はプラスです。</li>
+</ul>
+<p>※個数による差は、表1〜表7の配当の細かい設計の違いで決まります。理論から決まる値ではありません。</p>
+
+<p><b>還元率の内訳を見ると、大半は、5〜7個当たりの払戻でできています。</b>最高配当は、ほとんど響きません。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">5個当たり（賭け1に対し5倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:85.71%"></i></span><span class="bv2">25.71%</span></div></div><div class="bg2"><p class="bn2">6個当たり（賭け1に対し24倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:91.84%"></i></span><span class="bv2">27.55%</span></div></div><div class="bg2"><p class="bn2">7個当たり（賭け1に対し142倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:76.26%"></i></span><span class="bv2">22.88%</span></div></div><div class="bg2"><p class="bn2">8個当たり（賭け1に対し1,000倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:45.14%"></i></span><span class="bv2">13.54%</span></div></div><div class="bg2"><p class="bn2">9個当たり（賭け1に対し4,500倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:9.18%"></i></span><span class="bv2">2.75%</span></div></div><div class="bg2"><p class="bn2">10個当たり（賭け1に対し10,000倍）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:0.37%"></i></span><span class="bv2">0.11%</span></div></div><figcaption>※表5・10個選びの還元率（92.55%）を、当たった個数ごとに分けた内訳。棒は30%を満点とした長さです。5個未満は払戻が0です。</figcaption></figure>
+<ul>
+<li>表5・10個選びでは、5〜7個当たりの払戻が、還元率の76.1ポイント（82%）を占めます。</li>
+<li>10個全部当たったときの1万倍は、還元率の0.11ポイントしか占めません。</li>
+<li>ジャックポット目当てで選んでも、平均の損益は、最高配当の確率より、5〜7個当たりの確率で決まります。</li>
+</ul>
+
+<h2 id="h-num">数字の選び方で確率は変わるか</h2>
+<p><b>どの数字を選んでも、当たる確率は同じです。</b>選ぶ数字だけを変えた乱数の実測と、厳密な値を並べました。</p>
+<div class="tablebox fit"><table><caption>10個選んで5個以上当たった割合（乱数。選ぶ数字だけを変えた4通りと、厳密な値）</caption><thead><tr><th scope="col">選び方</th><th scope="col">ゲーム数</th><th scope="col">5個以上</th></tr></thead><tbody><tr><th scope="row">1〜10番</th><td>4億</td><td>6.465%</td></tr><tr><th scope="row">71〜80番</th><td>3億</td><td>6.466%</td></tr><tr><th scope="row">1・9・17…73番（8おき）</th><td>3億</td><td>6.467%</td></tr><tr><th scope="row">毎ゲーム、選び直す</th><td>3億</td><td>6.468%</td></tr><tr><th scope="row">厳密（分数）</th><td>−</td><td>6.466%</td></tr></tbody></table></div>
+<ul>
+<li>10個選んで5個以上当たる割合は、4通りの選び方で、厳密な6.466%と重なりました。</li>
+<li>小さい番号、大きい番号、等間隔、毎回ランダムのどれでも、差は乱数の誤差の範囲です。</li>
+</ul>
+<div class="tablebox fit"><table><caption>※「直前の出方」で番号を選んだときの、次のゲームで出る割合（乱数）</caption><thead><tr><th scope="col">選び方</th><th scope="col">回数</th><th scope="col">出た割合</th></tr></thead><tbody><tr><th scope="row">10ゲーム出ていない番号</th><td>1.35億</td><td>24.995%</td></tr><tr><th scope="row">3ゲーム続けて出た番号</th><td>0.38億</td><td>25.003%</td></tr><tr><th scope="row">厳密（20/80）</th><td>−</td><td>25.000%</td></tr></tbody></table></div>
+<ul>
+<li>最近出ていない番号も、続けて出た番号も、次に出る割合は25%でした。</li>
+<li>抽選は毎回、80個から引き直すので、前のゲームの結果は、次に影響しません。</li>
+</ul>
+
+<h2 id="h-long">100ゲーム・1,000ゲームのあとの結果</h2>
+<p><b>平均がマイナスでも、プラスで終わる人はいます。</b>賭け1,000円で続けた結果を、1ゲームの分布を足し合わせて数えました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">21.4%</p><p class="tt">表5・10個選びで、100ゲーム後にプラスで終わる確率</p></div><div class="tl"><p class="tn">−42</p><p class="tt">そのときの合計の中央値（千円。賭け1,000円）</p></div><div class="tl"><p class="tn">−7.4</p><p class="tt">そのときの平均（千円。平均は必ずマイナス）</p></div><figcaption>平均と中央値が大きく違うのは、まれに大きな配当が出るためです。</figcaption></figure>
+<div class="tablebox"><table style="min-width:540px"><caption>賭け1,000円で続けたあとの、合計の損益（厳密な分布。プラス＝0円を超える確率。単位は円。仮想の金額です）</caption><thead><tr><th scope="col">条件</th><th scope="col">ゲーム数</th><th scope="col">プラス</th><th scope="col">平均</th><th scope="col">中央値</th></tr></thead><tbody><tr><th scope="row">表5・2個選び</th><td>100</td><td>39.6%</td><td>−9,810</td><td>−10,000</td></tr><tr><th scope="row">表5・2個選び</th><td>1,000</td><td>19.7%</td><td>−98,101</td><td>−100,000</td></tr><tr><th scope="row">表5・5個選び</th><td>100</td><td>6.3%</td><td>−8,070</td><td>−61,000</td></tr><tr><th scope="row">表5・5個選び</th><td>1,000</td><td>47.5%</td><td>−80,698</td><td>−520,000</td></tr><tr><th scope="row">表5・10個選び</th><td>100</td><td>21.4%</td><td>−7,449</td><td>−42,000</td></tr><tr><th scope="row">表5・10個選び</th><td>1,000</td><td>23.7%</td><td>−74,489</td><td>−220,000</td></tr><tr><th scope="row">表1・10個選び</th><td>100</td><td>23.5%</td><td>−13,568</td><td>−37,000</td></tr><tr><th scope="row">表1・10個選び</th><td>1,000</td><td>22.8%</td><td>−135,676</td><td>−198,000</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">表5・2個選び・100ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:39.57%"></i></span><span class="bv2">39.6%</span></div></div><div class="bg2"><p class="bn2">表5・2個選び・1,000ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:19.67%"></i></span><span class="bv2">19.7%</span></div></div><div class="bg2"><p class="bn2">表5・5個選び・100ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:6.32%"></i></span><span class="bv2">6.3%</span></div></div><div class="bg2"><p class="bn2">表5・5個選び・1,000ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:47.54%"></i></span><span class="bv2">47.5%</span></div></div><div class="bg2"><p class="bn2">表5・10個選び・100ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:21.37%"></i></span><span class="bv2">21.4%</span></div></div><div class="bg2"><p class="bn2">表5・10個選び・1,000ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:23.75%"></i></span><span class="bv2">23.7%</span></div></div><div class="bg2"><p class="bn2">表1・10個選び・100ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:23.47%"></i></span><span class="bv2">23.5%</span></div></div><div class="bg2"><p class="bn2">表1・10個選び・1,000ゲーム</p><div class="br2"><span class="bl2">プラス</span><span class="bt2x"><i style="width:22.82%"></i></span><span class="bv2">22.8%</span></div></div><figcaption>※プラスで終わる確率。棒は0〜100%。確率が高い条件があっても、平均の損益はどれもマイナスです。</figcaption></figure>
+<ul>
+<li>表5・5個選びで100ゲーム続けると、プラスで終わるのは6.3%です。ほとんどは、810倍の当たり（5個全部）が1回出たときです。</li>
+<li>同じ条件で1,000ゲーム続けると、プラスで終わるのは47.5%に増えます。810倍の当たりを、1回は引く人が増えるためです。</li>
+<li>それでも、1,000ゲームの平均は−80,698円です。大当たりを引いた人の分が、引かなかった人の損で支えられています。</li>
+<li>表5・2個選びは、プラスの確率が39.6%で、合計のぶれは小さい（100ゲームの標準偏差は約35,658円）です。平均は−9,810円です。</li>
+</ul>
+<p>※「プラス」は合計が0円を超えること。賭け1,000円は仮想の単位です。表5・10個選びの1,000ゲームでは、まれな高額配当で、中央値−220,000円に対して、平均−74,489円と開きます。</p>
+
+<h2 id="h-cmp">他のゲームとの比較</h2>
+<p><b>キノの控除率は、このサイトで扱う他のゲームより、高い側にあります。</b>例示の配当表でも、最低で5.0%です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ブラックジャック（基準）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:1.14%"></i></span><span class="bv2">0.40%</span></div></div><div class="bg2"><p class="bn2">ビデオポーカー（9/6）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:1.31%"></i></span><span class="bv2">0.46%</span></div></div><div class="bg2"><p class="bn2">バカラ（バンカー）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:3.03%"></i></span><span class="bv2">1.06%</span></div></div><div class="bg2"><p class="bn2">クラップス（パスライン）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:4.03%"></i></span><span class="bv2">1.41%</span></div></div><div class="bg2"><p class="bn2">ルーレット（ヨーロピアン）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:7.71%"></i></span><span class="bv2">2.70%</span></div></div><div class="bg2"><p class="bn2">カジノウォー（戦争）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:8.23%"></i></span><span class="bv2">2.88%</span></div></div><div class="bg2"><p class="bn2">スリーカードポーカー</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:9.63%"></i></span><span class="bv2">3.37%</span></div></div><div class="bg2"><p class="bn2">キノ・表7の6個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:14.31%"></i></span><span class="bv2">5.01%</span></div></div><div class="bg2"><p class="bn2">キノ・表5の5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:23.06%"></i></span><span class="bv2">8.07%</span></div></div><div class="bg2"><p class="bn2">キノ・表1の5個選び</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:40.60%"></i></span><span class="bv2">14.21%</span></div></div><div class="bg2"><p class="bn2">キノ・ラスベガスの実店舗調査（2001年）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">20〜35%</span></div></div><figcaption>※各ページの値と比較。棒は35%を満点とした長さです。ゲームごとに「1回の賭け」の意味が違うので、並べて眺める目安にとどめます。</figcaption></figure>
+<ul>
+<li><a href="/betting/blackjack-edge">ブラックジャック</a>の基準は0.40%、<a href="/betting/video-poker">ビデオポーカー</a>の9/6は0.46%です。</li>
+<li><a href="/betting/baccarat">バカラ</a>のバンカーは1.06%、<a href="/betting/roulette-edge">ルーレット</a>のヨーロピアンは2.70%です。</li>
+<li>ラスベガスの実店舗の調査（2001年）の20〜35%は、ルーレットの約7〜13倍です。</li>
+</ul>
+<p>※キノの値は、配当表と個数で変わります。他のゲームは、最適に打った場合や、特定の賭けの値です。目安として眺めてください。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>配当表は、Wizard of Oddsが例示した7つです。実在する店の配当表ではありません。実店舗の調査（還元率50〜95%）の一部の範囲を表しています。</li>
+<li>20個を選ぶ上限や、ボーナス付きの変則ルール（オール・キャッチ、マルチレース、ウェイ・チケット等）は含みません。</li>
+<li>40個から10個を引くなど、数字の個数が違うオンラインのキノは、この記事の確率が当てはまりません。</li>
+<li>乱数は、ゲームごとに全部を引き直す前提です。実際の機械の玉の偏りは含みません。</li>
+<li>表6の2個選びは、配当がすべて0で、還元率0%と載っています。比較の表からは除きました。</li>
+<li>日本国内で遊べるオンラインのゲームや、実際の店の配当表を紹介するものではありません。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>平均はマイナスで、勝てる数字の選び方や、賭け金の増やし方はありません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、Wizard of Oddsの表との突合</h2>
+<p>方法Aは、厳密な計算です。選んだ個数ごとに、当たる個数の確率を組合せの数（分数）で出し、配当表の払戻を掛けて足しました。方法Bは、C言語の乱数による抽選です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">52億＋12億</p><p class="tt">乱数で実際に抽選したゲーム数（当たる個数の確認＋続けた結果の確認）</p></div><div class="tl"><p class="tn">2.5</p><p class="tt">当たる個数の度数と厳密確率の差（標準誤差の何倍か・最大）</p></div><div class="tl"><p class="tn">0.005</p><p class="tt">Wizard of Oddsの表示還元率との差の最大（66組・ポイント。四捨五入の幅）</p></div><figcaption>厳密な確率・乱数・公開されている表の3つを突き合わせました。</figcaption></figure>
+<ol>
+<li>確率は、C(20,k)×C(60,n−k)÷C(80,n)を、分数のまま計算しました。n個選びの全部の確率を足して、ちょうど1になります（1〜10個）。</li>
+<li>方法Bは、SplitMix64の乱数で、80個から重ならないように20個を引く試行です。1〜10個選びを各4億ゲーム、10個選びは選ぶ数字を変えた3通りを各3億ゲーム、5個選びの毎回ランダムを3億ゲーム、行いました。</li>
+<li>当たる個数ごとの度数と、厳密確率の差は、標準誤差の最大2.5倍でした（全セルの最大値）。</li>
+<li>続けた結果は、1ゲームの払戻の分布を、必要な回数だけ足し合わせて厳密に出しました（FFTで畳み込み）。乱数の4条件（100ゲーム×100万回、1,000ゲーム×20万回）と、プラスの確率・平均・中央値が、標準誤差の最大2.1倍で一致しました。</li>
+<li>「最近の出方」は、各番号の直前の出方を記録しながら、3,000万ゲームを抽選して数えました。</li>
+</ol>
+<p><b>Wizard of Oddsが載せている還元率66組を、この記事の確率で計算し直しました。</b>2026年12月1日に開いた表の値です。</p>
+<div class="tablebox fit"><table><caption>7つの配当表ごとの、還元率の突合（WoOの表示値との差の最大。ポイント）</caption><thead><tr><th scope="col">配当表</th><th scope="col">比べた組</th><th scope="col">差の最大</th></tr></thead><tbody><tr><th scope="row">表1</th><td>9</td><td>0.004</td></tr><tr><th scope="row">表2</th><td>9</td><td>0.005</td></tr><tr><th scope="row">表3</th><td>10</td><td>0.005</td></tr><tr><th scope="row">表4</th><td>9</td><td>0.004</td></tr><tr><th scope="row">表5</th><td>10</td><td>0.003</td></tr><tr><th scope="row">表6</th><td>9</td><td>0.005</td></tr><tr><th scope="row">表7</th><td>10</td><td>0.005</td></tr></tbody></table></div>
+<p>全66組で、WoOが載せる小数第2位までの還元率と一致しました。差は最大0.005ポイントで、四捨五入の幅の範囲です。配当表の数字を、この記事の表に書き写した誤りも、これで確かめています。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Keno」<a href="https://wizardofodds.com/games/keno/">https://wizardofodds.com/games/keno/</a> （80個から20個、選ぶ個数は2〜10または1〜15個が多い、どの数字でも同じ。実店舗の還元率の調査：ラスベガス2001年65〜80%・ラフリン2012年50〜74%・サンディエゴのビデオキノ2008年84〜95%。2026年12月1日に確認）</li>
+<li>Wizard of Odds「Spot Keno」<a href="https://wizardofodds.com/games/keno/spot-keno/">https://wizardofodds.com/games/keno/spot-keno/</a> （例示の配当表7つ、1〜10個選びの確率、返還率。2026年12月1日に確認）</li>
+<li>Wikipedia「Keno」<a href="https://en.wikipedia.org/wiki/Keno">https://en.wikipedia.org/wiki/Keno</a> （ルール、選べる個数、配当表は店ごとに違う。2026年12月1日に確認）</li>
+<li>Wikipedia「キノ」<a href="https://ja.wikipedia.org/wiki/キノ">https://ja.wikipedia.org/wiki/キノ</a> （1〜80から1〜20個を選ぶ、払い戻し率が70%を下回る場合も珍しくない。2026年12月1日に確認）</li>
+</ul>
+<p>2026年12月1日に日本語で検索した範囲では、配当表ごとの控除率を個数別に並べ、続けた結果まで厳密に数えたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>n個選んでk個当たる確率は、組合せで厳密に決まり、選ぶ数字には左右されません（10個選びで5個以上は6.5%、全部は8,911,711回に1回）。</li>
+<li>控除率は配当表で決まります。例示の7つで5.01〜16.75%（2個以上選ぶ場合）で、実店舗の調査では20〜35%の例もあります。</li>
+<li>100ゲーム続けると、表5・10個選びで21.4%がプラスで終わりますが、平均は−7,449円（賭け1,000円）です。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/hasan">破産確率の計算機</a>を開いて、手持ちの資金が、控除率の高いゲームでどれだけ早く減るかを確かめることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/roulette-edge">ルーレットの控除率</a>、<a href="/betting/casino-war">カジノウォーの確率</a>、<a href="/betting/three-card-poker">スリーカードポーカー</a>にあります。</p>
+<p>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">キノ（ケノ）で、1個選んで当たる確率は？</span><br>25%です。80個から20個が出るので、どの数字も20/80です。</li>
+<li><span class="fq">10個選んで全部当たる確率は？</span><br>8,911,711回に1回（約891万分の1）です。5個以上当たるのは6.5%です。</li>
+<li><span class="fq">キノの還元率や控除率は、どのくらいですか？</span><br>配当表で決まります。Wizard of Oddsの例示の7つでは、控除率は5.01〜16.75%（2個以上選ぶ場合）です。実店舗の調査では、ラスベガス（2001年）で還元率65〜80%でした。</li>
+<li><span class="fq">何個選ぶのが得ですか？</span><br>配当表がわからないと決められません。同じ配当表の中で個数を変えたときの控除率の差は0.3〜3.5ポイントで、平均はどの個数でもマイナスです。</li>
+<li><span class="fq">出ていない数字を選ぶと当たりやすいですか？</span><br>当たりやすくなりません。直前の10ゲーム続けて出ていない番号が次に出る割合は、乱数で25.0%でした。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
