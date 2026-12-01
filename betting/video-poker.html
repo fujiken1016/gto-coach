@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>ビデオポーカーの還元率99.54%｜初手2,598,960通りを全部数えた</title>
+<meta name="description" content="ジャックス・オア・ベター9/6の還元率を、初手2,598,960通り×32通りの残し方で厳密に計算。最適に打って99.54%、ロイヤルは40,391分の1。配当表別の還元率と1000ハンドの結果の分布つき。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/video-poker">
+<meta property="og:title" content="ビデオポーカーの還元率99.54%｜初手2,598,960通りを全部数えた">
+<meta property="og:image" content="https://shoubu-lab.com/og_video_poker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_video_poker.jpg">
+<meta property="og:description" content="ジャックス・オア・ベター9/6の還元率を、初手2,598,960通り×32通りの残し方で厳密に計算。最適に打って99.54%、ロイヤルは40,391分の1。配当表別の還元率と1000ハンドの結果の分布つき。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/video-poker">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ビデオポーカーの還元率99.54%｜初手2,598,960通りを全部数えた","description":"ジャックス・オア・ベター9/6の還元率を、初手2,598,960通り×32通りの残し方で厳密に計算。最適に打って99.54%、ロイヤルは40,391分の1。配当表別の還元率と1000ハンドの結果の分布つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/video-poker","inLanguage":"ja","datePublished":"2026-12-01T16:00:00+09:00","dateModified":"2026-12-01T16:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ビデオポーカーの還元率","item":"https://shoubu-lab.com/betting/video-poker"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/video-poker 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ビデオポーカーの還元率</div>
+<h1>ビデオポーカー（ジャックス・オア・ベター9/6）の還元率は？初手2,598,960通りで数えた役の確率と、1000ハンドの結果</h1>
+<figure class="eye"><img src="/betting/img/poker-1024.webp" srcset="/betting/img/poker-640.webp 640w, /betting/img/poker-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="緑とオレンジに光るボタンのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+ビデオポーカー（9/6のジャックス・オア・ベター）は、完璧に打っても、還元率が99.54%で100%に届きません。<b>配られた2,598,960通りの全部で、平均の払戻が最大の残し方を選んで数えると、1000ハンド続けて賭け金以上が残るのは35.1%です。</b>平均の損失は0.46%（厳密値）です。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">ビデオポーカーの還元率の結論</a></li>
+<li><a href="#h-rule">ルールと、数えた条件</a></li>
+<li><a href="#h-count">2,598,960通り×32通りを、どう数えたか</a></li>
+<li><a href="#h-deal">配られた5枚と、最適な残し方</a></li>
+<li><a href="#h-final">最後に残る役の確率</a></li>
+<li><a href="#h-ex">最適な残し方の例</a></li>
+<li><a href="#h-naive">打ち方と配当表で、還元率はどう変わるか</a></li>
+<li><a href="#h-1000">1000ハンド続けたら、合計はどうなるか</a></li>
+<li><a href="#h-cmp">他のゲームとの比較</a></li>
+<li><a href="#h-limit">この計算の限界</a></li>
+<li><a href="#h-how">計算方法と、確かめたこと</a></li>
+<li><a href="#h-src">参考にした資料</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">ビデオポーカーの還元率の結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">99.54%</p><p class="tt">完璧に打ったときの還元率（9/6・5枚賭け）</p></div><div class="tl"><p class="tn">40,391分の1</p><p class="tt">ロイヤルフラッシュで終わる確率（1ハンド）</p></div><div class="tl"><p class="tn">97.56%</p><p class="tt">ロイヤルの分を除いた還元率</p></div><figcaption>厳密値です。配られた2,598,960通りの全部で、32通りの残し方のうち平均の払戻が最大のものを選んで数えました。</figcaption></figure>
+<ul>
+<li><b>還元率は99.5439%です。</b>分数にすると、1,653,526,326,983÷1,661,102,543,100です。賭け金1枚あたり、平均で0.0046枚を失います。</li>
+<li><b>ロイヤルフラッシュが、還元率のうち1.98ポイントを占めます。</b>ロイヤルを除くと、還元率は97.56%です。</li>
+<li>配当表が8/5なら97.30%、6/5なら95.00%まで下がります。</li>
+<li>最適な残し方を選ばず、役とJ以上の札だけを残す雑な打ち方だと、94.61%です（9/6でも、最適に打つ6/5より低い値です）。</li>
+<li>1000ハンドの合計が賭け金以上なのは35.1%、中央値は975枚です。</li>
+</ul>
+<p>※賭け金は仮想の単位です。還元率は、5枚賭けでロイヤルが4000枚（1枚あたり800）のときの値で、毎回、平均の払戻が最大になる残し方を選んだ場合です。</p>
+
+<h2 id="h-rule">ルールと、数えた条件</h2>
+<p><b>ビデオポーカーは、5枚のポーカーの手を1回だけ引き直して、役で払い戻しが決まるゲームです。</b>ジャックス・オア・ベターでは、J以上のペアから払い戻しがあります。</p>
+<ol>
+<li>52枚の山札から、5枚が配られます。</li>
+<li>残す札を選びます。残し方は、5枚それぞれで残すか捨てるかの2通りなので、2の5乗＝32通りです。</li>
+<li>捨てた札の枚数だけ、残りの山札から引きます。捨てた札は、山札に戻りません。</li>
+<li>最後の5枚の役で、払戻が決まります。引き直しは1回だけです。</li>
+</ol>
+<div class="tablebox fit"><table><caption>ジャックス・オア・ベター9/6の配当表（賭け1枚あたり・5枚賭けのとき）</caption><thead><tr><th scope="col">役</th><th scope="col">払戻（枚）</th><th scope="col">1枚賭け</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>800</td><td>250</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50</td><td>50</td></tr><tr><th scope="row">フォーカード</th><td>25</td><td>25</td></tr><tr><th scope="row">フルハウス</th><td>9</td><td>9</td></tr><tr><th scope="row">フラッシュ</th><td>6</td><td>6</td></tr><tr><th scope="row">ストレート</th><td>4</td><td>4</td></tr><tr><th scope="row">スリーカード</th><td>3</td><td>3</td></tr><tr><th scope="row">ツーペア</th><td>2</td><td>2</td></tr><tr><th scope="row">ジャックス以上のペア</th><td>1</td><td>1</td></tr><tr><th scope="row">それ以下</th><td>0</td><td>0</td></tr></tbody></table></div>
+<p>※「9/6」は、フルハウスが9枚、フラッシュが6枚という意味です。5枚賭けでは、ロイヤルが4000枚（1枚あたり800）に増えます。1枚賭けでは250枚です。</p>
+
+<h2 id="h-count">2,598,960通り×32通りを、どう数えたか</h2>
+<p><b>配られる5枚は、2,598,960通りです。</b>それぞれに32通りの残し方があり、残し方ごとに、残りの47枚からの引き方を全部数えます。</p>
+<div class="tablebox"><table><caption>残す札の枚数ごとの、引き直しの組合せの数（山札は47枚）</caption><thead><tr><th scope="col">残す枚数</th><th scope="col">残し方の数</th><th scope="col">1通りあたりの引き方</th><th scope="col">小計</th></tr></thead><tbody><tr><th scope="row">0枚</th><td>1</td><td>1,533,939</td><td>1,533,939</td></tr><tr><th scope="row">1枚</th><td>5</td><td>178,365</td><td>891,825</td></tr><tr><th scope="row">2枚</th><td>10</td><td>16,215</td><td>162,150</td></tr><tr><th scope="row">3枚</th><td>10</td><td>1,081</td><td>10,810</td></tr><tr><th scope="row">4枚</th><td>5</td><td>47</td><td>235</td></tr><tr><th scope="row">5枚</th><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">合計</th><td>32</td><td>―</td><td>2,598,960</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">残す0枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:59.02%"></i></span><span class="bv2">59.0%</span></div></div><div class="bg2"><p class="bn2">残す1枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:34.31%"></i></span><span class="bv2">34.3%</span></div></div><div class="bg2"><p class="bn2">残す2枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:6.24%"></i></span><span class="bv2">6.2%</span></div></div><div class="bg2"><p class="bn2">残す3枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:0.42%"></i></span><span class="bv2">0.4%</span></div></div><div class="bg2"><p class="bn2">残す4枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:0.01%"></i></span><span class="bv2">0.0%</span></div></div><div class="bg2"><p class="bn2">残す5枚</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">0.0%</span></div></div><figcaption>※2,598,960通りの引き直しのうち、残す枚数ごとの割合。バーは0〜100%。多く捨てるほど、引き方の数が増えます。</figcaption></figure>
+<p>※合計が2,598,960になるのは、偶然ではありません。52枚から5枚を選ぶ組合せを、「配られた5枚のうち何枚を残すか」で分けた数え方と同じ（ヴァンデルモンドの恒等式）だからです。</p>
+<ul>
+<li>素直に数えると、2,598,960通りの初手×2,598,960通りの引き直しで、約6.8兆通りです。マークを入れ替えると同じになる初手をまとめると、初手は134,459通り（クラス）で、約3,500億通りになります。</li>
+<li>この記事では、別の数え方（方法A）で全部を数えました。<b>「ある札の組を含む5枚の手のうち、各役のものが何通りか」を先に数えておき、捨てた札が山札に無い分を、足し引き（包除原理）で補う方法です。</b>初手ごとに、32通りの残し方の役の数が一度に出ます。</li>
+<li>方法Aの結果は、素直に全部数える方法（方法B）と、一部の初手で突き合わせました（後述）。</li>
+</ul>
+
+<h2 id="h-deal">配られた5枚と、最適な残し方</h2>
+<p><b>配られた時点で、ジャックス以上の役があるのは20.6%です。</b>残りの79.4%は、役なし（10以下のペアを含む）です。</p>
+<div class="tablebox fit"><table><caption>配られた5枚の役ごとの数（2,598,960通り）</caption><thead><tr><th scope="col">配られた時点の役</th><th scope="col">通り数</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>36</td><td>0.00%</td></tr><tr><th scope="row">フォーカード</th><td>624</td><td>0.02%</td></tr><tr><th scope="row">フルハウス</th><td>3,744</td><td>0.14%</td></tr><tr><th scope="row">フラッシュ</th><td>5,108</td><td>0.20%</td></tr><tr><th scope="row">ストレート</th><td>10,200</td><td>0.39%</td></tr><tr><th scope="row">スリーカード</th><td>54,912</td><td>2.11%</td></tr><tr><th scope="row">ツーペア</th><td>123,552</td><td>4.75%</td></tr><tr><th scope="row">ジャックス以上のペア</th><td>337,920</td><td>13.00%</td></tr><tr><th scope="row">役なし（10以下のペアを含む）</th><td>2,062,860</td><td>79.37%</td></tr></tbody></table></div>
+<p>※数え方は、Wizard of Oddsと同じです。役なしの2,062,860通りは、760,320通りの10以下のペアを含みます。</p>
+<p><b>最適な残し方で、いちばん多いのは「2枚だけ残す」です。</b>全体の63.5%で、ペアや、J以上の2枚を残す手です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">全部交換</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:4.64%"></i></span><span class="bv2">3.2%</span></div></div><div class="bg2"><p class="bn2">残す1枚</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:22.20%"></i></span><span class="bv2">15.5%</span></div></div><div class="bg2"><p class="bn2">残す2枚</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:90.77%"></i></span><span class="bv2">63.5%</span></div></div><div class="bg2"><p class="bn2">残す3枚</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:8.11%"></i></span><span class="bv2">5.7%</span></div></div><div class="bg2"><p class="bn2">残す4枚</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:16.06%"></i></span><span class="bv2">11.2%</span></div></div><div class="bg2"><p class="bn2">5枚（そのまま）</p><div class="br2"><span class="bl2">初手の割合</span><span class="bt2x"><i style="width:1.07%"></i></span><span class="bv2">0.7%</span></div></div><figcaption>※最適な残し方で何枚を残すかの割合（残す札が同じ価値のときは多く残す側に数えました）。バーは70%を満点とした長さです。</figcaption></figure>
+<ul>
+<li>全部交換が最適なのは84,360通り（3.2%）です。役の芽がない手では、1枚だけ残すより、全部引き直すほうが平均の払戻が大きくなります。</li>
+<li>5枚を全部残すのは19,488通り（0.75%）で、ストレート以上が完成している手の大半です。</li>
+<li>最適な残し方が1つに決まる初手は、2,598,084通りです（99.97%）。残りの876通りでは、複数の残し方の平均の払戻が同じになります。</li>
+<li>最適と2番手の差が0.01枚未満の初手は82,440通り（3.2%）で、ここでは迷っても、損は小さくなります。</li>
+</ul>
+
+<h2 id="h-final">最後に残る役の確率</h2>
+<p><b>最後にジャックス以上の役が付くのは45.46%で、役なしが54.54%です。</b>役なしには、10以下のペアも含みます。</p>
+<figure class="tiles "><div class="tl"><p class="tn">45.5%</p><p class="tt">何かしら払い戻しがある確率（ジャックス以上のペア〜）</p></div><div class="tl"><p class="tn">21.5%</p><p class="tt">最後が「ジャックス以上のペア」だけの確率（払戻は賭け金と同額）</p></div><div class="tl"><p class="tn">20.6%</p><p class="tt">配られた時点で、すでにジャックス以上の役がある確率</p></div><figcaption>厳密値です。役が付いても、ジャックス以上のペアは1枚戻るだけなので、損得なしです。</figcaption></figure>
+<div class="tablebox"><table><caption>最後に残る役の確率（9/6・最適に打ったとき・1ハンドあたり）</caption><thead><tr><th scope="col">最後の役</th><th scope="col">払戻（枚）</th><th scope="col">確率</th><th scope="col">何ハンドに1回</th><th scope="col">還元率への寄与</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>800</td><td>0.0025%</td><td>40,391</td><td>1.98%</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50</td><td>0.0109%</td><td>9,148</td><td>0.55%</td></tr><tr><th scope="row">フォーカード</th><td>25</td><td>0.2363%</td><td>423</td><td>5.91%</td></tr><tr><th scope="row">フルハウス</th><td>9</td><td>1.1512%</td><td>86.9</td><td>10.36%</td></tr><tr><th scope="row">フラッシュ</th><td>6</td><td>1.1015%</td><td>90.8</td><td>6.61%</td></tr><tr><th scope="row">ストレート</th><td>4</td><td>1.1229%</td><td>89.1</td><td>4.49%</td></tr><tr><th scope="row">スリーカード</th><td>3</td><td>7.4449%</td><td>13.4</td><td>22.33%</td></tr><tr><th scope="row">ツーペア</th><td>2</td><td>12.9279%</td><td>7.7</td><td>25.86%</td></tr><tr><th scope="row">ジャックス以上のペア</th><td>1</td><td>21.4585%</td><td>4.7</td><td>21.46%</td></tr><tr><th scope="row">役なし</th><td>0</td><td>54.54%</td><td>1.8</td><td>0%</td></tr><tr><th scope="row">合計</th><td>―</td><td>100%</td><td>―</td><td>99.5439%</td></tr></tbody></table></div>
+<p>※分母は、配られた5枚と引き直しの全部（1,661,102,543,100通りに通分）です。ロイヤルは41,126,022通りで、Wikipediaの表と同じ数でした。9つの役と役なしの10個すべてが、Wizard of Oddsの表（組合せの数）と一致しています。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ツーペア</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:86.19%"></i></span><span class="bv2">25.86%</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:74.45%"></i></span><span class="bv2">22.33%</span></div></div><div class="bg2"><p class="bn2">ジャックス以上のペア</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:71.53%"></i></span><span class="bv2">21.46%</span></div></div><div class="bg2"><p class="bn2">フルハウス</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:34.54%"></i></span><span class="bv2">10.36%</span></div></div><div class="bg2"><p class="bn2">フラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:22.03%"></i></span><span class="bv2">6.61%</span></div></div><div class="bg2"><p class="bn2">フォーカード</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:19.69%"></i></span><span class="bv2">5.91%</span></div></div><div class="bg2"><p class="bn2">ストレート</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:14.97%"></i></span><span class="bv2">4.49%</span></div></div><div class="bg2"><p class="bn2">ロイヤルフラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:6.60%"></i></span><span class="bv2">1.98%</span></div></div><div class="bg2"><p class="bn2">ストレートフラッシュ</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:1.82%"></i></span><span class="bv2">0.55%</span></div></div><figcaption>※還元率99.54%のうち、役ごとの寄与（払戻×確率）。バーは30%を満点とした長さです。ロイヤルは1ハンドあたり確率が小さい役でも、約2ポイントを占めます。</figcaption></figure>
+<ul>
+<li>還元率への寄与が最も大きいのは、ツーペア（25.86%）、スリーカード（22.33%）、ジャックス以上のペア（21.46%）の3つです。合計で約70%になります。</li>
+<li>ロイヤルは40,391ハンドに1回しか出ませんが、800枚の払戻で1.98ポイントを占めます。</li>
+<li>フルハウス（1.15%）、フラッシュ（1.10%）、ストレート（1.12%）は、どれも約90ハンドに1回です。</li>
+</ul>
+
+<h2 id="h-ex">最適な残し方の例</h2>
+<p><b>完成しているフラッシュを崩して、ロイヤルを狙うほうが、平均の払戻は大きくなります。</b>次の3つの初手で、32通りの残し方を全部数えました。</p>
+<div class="tablebox fit"><table><caption>初手 3♥ 10♥ J♥ Q♥ K♥：残し方ごとの平均の払戻（賭け1枚あたり）</caption><thead><tr><th scope="col">残し方</th><th scope="col">平均の払戻（枚）</th><th scope="col">最適との差</th></tr></thead><tbody><tr><th scope="row">10〜Kの4枚だけ残す（10♥ J♥ Q♥ K♥）</th><td>19.553</td><td>最適</td></tr><tr><th scope="row">5枚とも残す（フラッシュ完成）（3♥ 10♥ J♥ Q♥ K♥）</th><td>6.000</td><td>−13.553</td></tr><tr><th scope="row">3♥も残してJ・Q・Kの4枚（3♥ J♥ Q♥ K♥）</th><td>1.213</td><td>−18.340</td></tr></tbody></table></div>
+<p>※フラッシュを残すと確実に6枚ですが、4枚を残すと、ロイヤルの800枚が1/47の確率で当たるぶんを含めて平均19.553枚になります。</p>
+<div class="tablebox fit"><table><caption>初手 6♠ 2♥ 6♥ 9♥ K♥：残し方ごとの平均の払戻（賭け1枚あたり）</caption><thead><tr><th scope="col">残し方</th><th scope="col">平均の払戻（枚）</th><th scope="col">最適との差</th></tr></thead><tbody><tr><th scope="row">同じマークの4枚を残す（2♥ 6♥ 9♥ K♥）</th><td>1.213</td><td>最適</td></tr><tr><th scope="row">6のペアだけ残す（6♠ 6♥）</th><td>0.824</td><td>−0.389</td></tr><tr><th scope="row">6のペアとK♥を残す（6♠ 6♥ K♥）</th><td>0.675</td><td>−0.537</td></tr></tbody></table></div>
+<p>※低いペアより、同じマークの4枚（フラッシュ狙い）のほうが、平均の払戻は大きくなります。</p>
+<div class="tablebox fit"><table><caption>初手 8♠ J♠ J♥ 10♦ 9♣：残し方ごとの平均の払戻（賭け1枚あたり）</caption><thead><tr><th scope="col">残し方</th><th scope="col">平均の払戻（枚）</th><th scope="col">最適との差</th></tr></thead><tbody><tr><th scope="row">Jのペアだけ残す（J♠ J♥）</th><td>1.537</td><td>最適</td></tr><tr><th scope="row">Jのペアと9♣を残す（J♠ J♥ 9♣）</th><td>1.416</td><td>−0.120</td></tr><tr><th scope="row">両面のストレート狙い4枚を残す（8♠ J♥ 10♦ 9♣）</th><td>0.723</td><td>−0.813</td></tr></tbody></table></div>
+<p>※Jのペアは、両面のストレート狙い4枚より大きくなります。平均の払戻は、すべて厳密値です。この3つの初手は、方法Aと、素直に全部数える方法Bの結果が、全部の数字で一致しました。</p>
+
+<h2 id="h-naive">打ち方と配当表で、還元率はどう変わるか</h2>
+<p><b>「役はそのまま残し、なければJ以上の札だけ残す」打ち方の還元率は、94.61%です。</b>最適な99.54%より、4.93ポイント低くなります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">99.54%</p><p class="tt">最適に打ったときの還元率（9/6）</p></div><div class="tl"><p class="tn">94.61%</p><p class="tt">雑な打ち方（役とJ以上だけ残す）の還元率</p></div><div class="tl"><p class="tn">4.93ポイント</p><p class="tt">その差（毎ハンドの平均）</p></div><figcaption>9/6・5枚賭けの厳密値です。雑な打ち方は、後の注で定義しました。</figcaption></figure>
+<div class="tablebox fit"><table><caption>打ち方による還元率の違い（9/6）</caption><thead><tr><th scope="col">打ち方</th><th scope="col">還元率</th><th scope="col">平均の損失</th></tr></thead><tbody><tr><th scope="row">最適（32通りから平均の払戻が最大のもの）</th><td>99.54%</td><td>0.46%</td></tr><tr><th scope="row">雑な打ち方（役はそのまま・ペアは残す・なければJ以上だけ残す）</th><td>94.61%</td><td>5.39%</td></tr></tbody></table></div>
+<p>※この雑な打ち方は、この記事で決めたものです。ペアやスリーカードは同じ数字の札だけ残し、4枚フラッシュや4枚ストレート、ロイヤルの3枚は狙いません。一般に出回っている簡易な戦略表より、ずっと粗い打ち方です。</p>
+<ul>
+<li>差の4.93ポイントは、最適な打ち方で配当表を6/5まで下げたときの損（4.55ポイント）とほぼ同じ大きさです。</li>
+<li>残し方を間違えたときの損は、1回では小さくても、毎回の平均で積み上がります。</li>
+</ul>
+
+<p><b>配当表も、還元率を大きく動かします。</b>フルハウスかフラッシュの払戻が1枚減ると、還元率は約1ポイント下がります。</b>下がる量は、その役の出現率とほぼ同じです。</p>
+<div class="tablebox"><table><caption>配当表ごとの還元率（5枚賭け・最適に打ったとき）</caption><thead><tr><th scope="col">配当表（フルハウス／フラッシュ）</th><th scope="col">払戻（FH・フラッシュ）</th><th scope="col">還元率</th><th scope="col">9/6との差</th><th scope="col">平均の損失</th></tr></thead><tbody><tr><th scope="row">9/6</th><td>9・6</td><td>99.54%</td><td>―</td><td>0.46%</td></tr><tr><th scope="row">9/5</th><td>9・5</td><td>98.45%</td><td>−1.09</td><td>1.55%</td></tr><tr><th scope="row">8/6</th><td>8・6</td><td>98.39%</td><td>−1.15</td><td>1.61%</td></tr><tr><th scope="row">8/5</th><td>8・5</td><td>97.30%</td><td>−2.25</td><td>2.70%</td></tr><tr><th scope="row">7/5</th><td>7・5</td><td>96.15%</td><td>−3.40</td><td>3.85%</td></tr><tr><th scope="row">6/5</th><td>6・5</td><td>95.00%</td><td>−4.55</td><td>5.00%</td></tr><tr><th scope="row">9/6（1枚賭け・ロイヤル250）</th><td>9・6</td><td>98.37%</td><td>−1.17</td><td>1.63%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">9/6</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:92.40%"></i></span><span class="bv2">99.54%</span></div></div><div class="bg2"><p class="bn2">9/5</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:74.16%"></i></span><span class="bv2">98.45%</span></div></div><div class="bg2"><p class="bn2">8/6</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:73.21%"></i></span><span class="bv2">98.39%</span></div></div><div class="bg2"><p class="bn2">8/5</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:54.97%"></i></span><span class="bv2">97.30%</span></div></div><div class="bg2"><p class="bn2">7/5</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:35.79%"></i></span><span class="bv2">96.15%</span></div></div><div class="bg2"><p class="bn2">6/5</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:16.60%"></i></span><span class="bv2">95.00%</span></div></div><div class="bg2"><p class="bn2">雑な打ち方（9/6）</p><div class="br2"><span class="bl2">還元率</span><span class="bt2x"><i style="width:10.17%"></i></span><span class="bv2">94.61%</span></div></div><figcaption>※バーは94%を0、100%を満点とした長さです。雑な打ち方（後述）は、最適に打つ6/5の配当表より低くなります。</figcaption></figure>
+<ul>
+<li>9/6から8/6（フルハウス9→8）の差は1.151ポイントで、フルハウスの出現率（1.151%）と、小数第3位まで一致します。フルハウスを減らしても、残し方がほとんど変わらないためです。</li>
+<li>9/6から9/5（フラッシュ6→5）の差は1.094ポイントで、フラッシュの出現率（1.101%）より、少し小さくなります。払戻が減ると、フラッシュ狙いの残し方の一部が最適ではなくなり、打ち方を変えて少し取り戻せるためです。</li>
+<li>1枚賭けにすると、ロイヤルが250枚（5枚賭けでは1枚あたり800）に下がり、還元率は98.37%になります。1枚賭けの値は、この記事の計算値で、外部の表とは照合していません。</li>
+</ul>
+<p>※「9/6」は、ほかのビデオポーカー（ボーナス系など）にもある表記です。ゲームが違えば配当表が違うので、数字だけでは還元率を判断できません。</p>
+
+<h2 id="h-1000">1000ハンド続けたら、合計はどうなるか</h2>
+<p><b>1000ハンド続けた終わりに、払戻の合計が賭け金（1000枚）以上なのは35.1%です。</b>中央値は975枚で、平均の995枚より低くなります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">35.1%</p><p class="tt">1000ハンド後に合計が賭け金（1000枚）以上の確率</p></div><div class="tl"><p class="tn">975枚</p><p class="tt">1000ハンド後の合計の中央値（賭け金1000枚）</p></div><div class="tl"><p class="tn">2.45%</p><p class="tt">1000ハンドの中でロイヤルが出る確率</p></div><figcaption>9/6・最適・1枚ずつ賭けて1000ハンド続けたときの、厳密な値です（払戻を足し合わせた分布）。</figcaption></figure>
+<p>1ハンドの払戻の標準偏差は4.418枚で、Wizard of Oddsの分散（19.514676）と一致しました。1000ハンドの合計の標準偏差は約140枚です。</p>
+<div class="tablebox fit"><table><caption>1000ハンド後の合計（賭け金1000枚）の分布</caption><thead><tr><th scope="col">合計の払戻</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">800枚未満</th><td>0.06%</td></tr><tr><th scope="row">800〜899枚</th><td>9.72%</td></tr><tr><th scope="row">900〜999枚</th><td>55.09%</td></tr><tr><th scope="row">1000〜1099枚</th><td>30.06%</td></tr><tr><th scope="row">1100〜1199枚</th><td>2.58%</td></tr><tr><th scope="row">1200〜1299枚</th><td>0.05%</td></tr><tr><th scope="row">1300枚以上</th><td>2.45%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">800枚未満</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:0.06%"></i></span><span class="bv2">0.1%</span></div></div><div class="bg2"><p class="bn2">800〜899枚</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:9.72%"></i></span><span class="bv2">9.7%</span></div></div><div class="bg2"><p class="bn2">900〜999枚</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:55.09%"></i></span><span class="bv2">55.1%</span></div></div><div class="bg2"><p class="bn2">1000〜1099枚</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:30.06%"></i></span><span class="bv2">30.1%</span></div></div><div class="bg2"><p class="bn2">1100〜1199枚</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:2.58%"></i></span><span class="bv2">2.6%</span></div></div><div class="bg2"><p class="bn2">1200〜1299枚</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:0.05%"></i></span><span class="bv2">0.1%</span></div></div><div class="bg2"><p class="bn2">1300枚以上</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:2.45%"></i></span><span class="bv2">2.4%</span></div></div><figcaption>※1000ハンドの合計の払戻の分布（賭け金は1000枚）。バーは0〜100%。1300枚以上は、ほぼロイヤルが出た場合です。</figcaption></figure>
+<div class="tablebox fit"><table><caption>1000ハンド後の合計のパーセンタイル（賭け金1000枚）</caption><thead><tr><th scope="col">下から</th><th scope="col">合計（枚）</th></tr></thead><tbody><tr><th scope="row">5%</th><td>880</td></tr><tr><th scope="row">25%</th><td>935</td></tr><tr><th scope="row">50%（中央値）</th><td>975</td></tr><tr><th scope="row">75%</th><td>1019</td></tr><tr><th scope="row">95%</th><td>1100</td></tr></tbody></table></div>
+<ul>
+<li>平均（995.4枚）が賭け金の1000枚に近くても、中央値は975枚です。大きな払戻（ロイヤル）が平均を押し上げるためです。</li>
+<li>1000ハンドの合計が1300枚以上になる確率は2.45%で、ロイヤルが1回でも出る確率（2.45%）とほぼ同じです。ロイヤルなしで1300枚を超えることは、ほとんどありません。</li>
+<li>ロイヤルが出るのは、1000ハンドの平均で0.025回です。出ないまま続けると、還元率は約97.6%の側に寄ります。</li>
+</ul>
+<p>連敗や、損が続く確率を知りたいときは、<a href="/betting/renpai">連敗確率の計算機</a>と<a href="/betting/hasan">破産確率の計算機</a>が使えます。</p>
+
+<h2 id="h-cmp">他のゲームとの比較</h2>
+<p><b>9/6を最適に打つ場合の平均の損失は0.46%で、このサイトで扱う他のゲームより小さくなります。</b>ただし、配当表が6/5なら5.00%まで上がります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ビデオポーカー（9/6・5枚賭け）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:11.40%"></i></span><span class="bv2">0.46%</span></div></div><div class="bg2"><p class="bn2">バカラ（バンカー）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:26.50%"></i></span><span class="bv2">1.06%</span></div></div><div class="bg2"><p class="bn2">クラップス（パスライン）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:35.25%"></i></span><span class="bv2">1.41%</span></div></div><div class="bg2"><p class="bn2">ルーレット（ヨーロピアン）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:67.50%"></i></span><span class="bv2">2.70%</span></div></div><div class="bg2"><p class="bn2">シックボー（大・小）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:69.50%"></i></span><span class="bv2">2.78%</span></div></div><div class="bg2"><p class="bn2">カジノウォー（戦争）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:72.00%"></i></span><span class="bv2">2.88%</span></div></div><div class="bg2"><p class="bn2">スリーカードポーカー（アンティ＋プレイ）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:84.25%"></i></span><span class="bv2">3.37%</span></div></div><div class="bg2"><p class="bn2">ビデオポーカー（6/5・5枚賭け）</p><div class="br2"><span class="bl2">平均の損失</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">5.00%</span></div></div><figcaption>※各ページの値との比較（賭けの1回あたり）。バーは4%を満点とした長さです。ゲームごとに「1回の賭け」の意味が違うので、並べて眺める目安です。</figcaption></figure>
+<ul>
+<li><a href="/betting/baccarat">バカラ</a>のバンカーは1.06%、<a href="/betting/craps">クラップスのパスライン</a>は1.41%で、9/6より高い値です。</li>
+<li><a href="/betting/roulette-edge">ルーレット</a>のヨーロピアンは2.70%で、ビデオポーカーの8/5（2.70%）と同じくらいです。</li>
+<li><a href="/betting/casino-war">カジノウォー</a>の戦争は2.88%、<a href="/betting/three-card-poker">スリーカードポーカー</a>のアンティ＋プレイは3.37%です。</li>
+</ul>
+<p>※ビデオポーカーの値は、毎回最適に残した場合です。残し方を間違えると、損は大きくなります。ゲームごとに、賭けの単位や1回の速さが違うので、並べて眺める目安にとどめます。</p>
+
+<h2 id="h-limit">この計算の限界</h2>
+<ul>
+<li>1回の引き直しだけの、1ハンドのゲームです。複数のハンドを同時に引くゲームや、ボーナス役のあるゲームは含みません。</li>
+<li>配当表は、9/6と、フルハウス・フラッシュだけを変えた5つです。ほかの役の払戻が違う表の値は、別です。</li>
+<li>還元率は、毎回、平均の払戻が最大の残し方を選ぶ前提です。実際の機械や、人間の判断は、この値には届きません。</li>
+<li>機械の山札は、毎ハンド、新しく混ぜ直す前提です。乱数の仕組みが違う機械は、確かめていません。</li>
+<li>5枚賭けでロイヤルが4000枚の表を使いました。1枚賭けは別の表で、還元率が下がります。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>平均はマイナスで、勝てる打ち方や、賭け金の増やし方はありません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と、確かめたこと</h2>
+<p>方法Aで、2,598,960通りの初手×32通りの残し方の、役ごとの数を整数で出しました。そこから、最適な残し方を選び、還元率・役の確率・1000ハンドの分布を出しました。</p>
+<ol>
+<li>還元率が99.54390%で、Wizard of Odds（0.99543904）とDatagenetics（99.543904%）に一致しました。9/5・8/6・8/5・7/5・6/5の5つも、Wikipediaの表と小数第2位まで一致しました。</li>
+<li>役ごとの組合せの数が、Wizard of Oddsの表と一致しました（10個すべて）。ロイヤルは41,126,022通りで、Wikipediaと同じです。配られた5枚の役の数も、Datagenetics（2,062,860など）と同じです。</li>
+<li>別の数え方（方法B）で突き合わせました。マークの入れ替えで同じになる初手134,459クラスのうち、12クラスに1つの割合で（等間隔に選んだ11,205クラス）、32通りの残し方×残りの山札からの引き方を全部、直接数えました。方法Aの役ごとの数と、<b>全部の数字（11,205×32×11個）が一致しました</b>。</li>
+<li>乱数で確かめました。C言語で、実際に52枚を混ぜて5枚を配り、最適な残し方で引き直す試行を、1000ハンド×80万セッション（8億ハンド）行いました。厳密な値との差は、17個の比較で最大でも標準誤差の2.85倍でした。</li>
+<li>1000ハンドの分布は、1ハンドの払戻の確率を1000回足し合わせて出し、乱数の結果と照合しました。</li>
+</ol>
+<div class="tablebox"><table><caption>厳密な値と、乱数で実際に配った結果（8億ハンド＝80万セッション）</caption><thead><tr><th scope="col">項目</th><th scope="col">厳密な値</th><th scope="col">乱数の結果</th><th scope="col">差（標準誤差の倍数）</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>0.0025%</td><td>0.0025%</td><td>0.22倍</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>0.0109%</td><td>0.0109%</td><td>0.06倍</td></tr><tr><th scope="row">フォーカード</th><td>0.2363%</td><td>0.2360%</td><td>1.56倍</td></tr><tr><th scope="row">フルハウス</th><td>1.1512%</td><td>1.1513%</td><td>0.31倍</td></tr><tr><th scope="row">フラッシュ</th><td>1.1015%</td><td>1.1011%</td><td>1.00倍</td></tr><tr><th scope="row">ストレート</th><td>1.1229%</td><td>1.1230%</td><td>0.24倍</td></tr><tr><th scope="row">スリーカード</th><td>7.4449%</td><td>7.4446%</td><td>0.31倍</td></tr><tr><th scope="row">ツーペア</th><td>12.9279%</td><td>12.9264%</td><td>1.22倍</td></tr><tr><th scope="row">ジャックス以上のペア</th><td>21.4585%</td><td>21.4592%</td><td>0.46倍</td></tr><tr><th scope="row">役なし（10以下のペアを含む）</th><td>54.5435%</td><td>54.5450%</td><td>0.85倍</td></tr><tr><th scope="row">1000ハンド後に合計が賭け金以上（1000枚以上）</th><td>35.13%</td><td>35.12%</td><td>0.31倍</td></tr><tr><th scope="row">1000ハンドの合計の平均（枚）</th><td>995.44</td><td>995.36</td><td>0.48倍</td></tr></tbody></table></div>
+<p>※乱数の結果は、1ハンドごとに52枚を混ぜた試行です。差の「標準誤差の倍数」は、偶然の誤差だけなら、17個の比較の最大が2〜3倍になるのが普通です。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wikipedia「Video poker」<a href="https://en.wikipedia.org/wiki/Video_poker">https://en.wikipedia.org/wiki/Video_poker</a> （9/6の還元率99.5439%、ロイヤルの組合せ41,126,022、配当表別の還元率。2026年12月1日に確認）</li>
+<li>Wizard of Odds「Jacks or Better」の表 <a href="https://wizardofodds.com/games/video-poker/tables/jacks-or-better/">https://wizardofodds.com/games/video-poker/tables/jacks-or-better/</a> （役ごとの組合せの数と確率、還元率0.99543904。2026年12月1日に確認）</li>
+<li>Wizard of Odds「Standard Deviation for Multihand Video Poker」<a href="https://wizardofodds.com/games/video-poker/appendix/3/">https://wizardofodds.com/games/video-poker/appendix/3/</a> （9/6の分散19.514676・標準偏差4.417542。2026年12月1日に確認）</li>
+<li>Datagenetics「Video Poker Strategy」<a href="https://datagenetics.com/blog/july32019/index.html">https://datagenetics.com/blog/july32019/index.html</a> （還元率99.543904%、配られた5枚の役の数。2026年12月1日に確認）</li>
+</ul>
+<p>2026年12月1日に日本語で検索した範囲では、役の出現確率と配当表別の還元率に加えて、1000ハンドの結果の分布まで並べたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<ul>
+<li>9/6を最適に打った還元率は99.54%で、平均の損失は0.46%です。ロイヤルが1.98ポイントを占め、出ない間は約97.6%です。</li>
+<li>残し方を雑にすると94.61%まで下がります。配当表が8/5なら97.30%、6/5なら95.00%です。</li>
+<li>1000ハンドの合計が賭け金以上なのは35.1%で、1300枚以上になるのは、ほぼロイヤルが出たときだけです。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/three-card-poker">スリーカードポーカーの確率と控除率</a>を開いて、同じ「ポーカーの役」のゲームの控除率と見比べることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/casino-war">カジノウォーの確率</a>、<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>、<a href="/edge/">還元率ランキング</a>にあります。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">ジャックス・オア・ベター9/6の還元率は？</span><br>最適に打って99.54%（0.995439）です。5枚賭けで、ロイヤルが4000枚のときの値で、平均の損失は0.46%です。</li>
+<li><span class="fq">ロイヤルフラッシュが出る確率は？</span><br>最適に打って、1ハンドあたり約40,391分の1です。1000ハンドの中で1回でも出る確率は2.45%です。</li>
+<li><span class="fq">9/6や8/5は、何の数字ですか？</span><br>フルハウスの払戻（9や8）と、フラッシュの払戻（6や5）です。8/5は97.30%、6/5は95.00%まで還元率が下がります。</li>
+<li><span class="fq">完成しているフラッシュは、必ず残すのですか？</span><br>いいえ。ロイヤルまで1枚の4枚が同じマークにあるときは、フラッシュを崩して4枚を残すほうが、平均の払戻が大きくなります（上の例では19.553枚と6.000枚）。</li>
+<li><span class="fq">この数字で、勝つ方法はわかりますか？</span><br>勝つ方法は、わかりません。最適に打っても平均はマイナス（0.46%）で、1000ハンド後に賭け金以上が残るのは35.1%です。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
