@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算</title>
+<meta name="description" content="カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/caribbean-stud">
+<meta property="og:title" content="カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算">
+<meta property="og:image" content="https://shoubu-lab.com/og_caribbean_stud.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_caribbean_stud.jpg">
+<meta property="og:description" content="カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/caribbean-stud">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算","description":"カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/caribbean-stud","inLanguage":"ja","datePublished":"2026-12-02T05:00:00+09:00","dateModified":"2026-12-02T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"カリビアンスタッドポーカーの控除率","item":"https://shoubu-lab.com/betting/caribbean-stud"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/caribbean-stud 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:8.5em;text-wrap:balance}.bt2 .tablebox.fit th,.bt2 .tablebox.fit td{text-wrap:balance}.bt2 .tablebox.fit td.nw,.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ カリビアンスタッドポーカーの控除率</div>
+<h1>カリビアンスタッドポーカーの控除率は？最適に打っても5.22%、降りる手とレイズする手を全数で数えた</h1>
+<figure class="eye"><img src="/betting/img/cs-1024.webp" srcset="/betting/img/cs-640.webp 640w, /betting/img/cs-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="緑のフェルトの卓に積まれた、無地の赤いチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+カリビアンスタッドポーカーは、ディーラーが見せる1枚を見て、降りるかレイズするかを決めるポーカーです。<b>最適に打っても、アンティ1あたり平均5.22%を失います。</b>配られる5枚の47.8%は降りるのが最適で、残りのレイズする手が、その損をほぼ取り戻す形です。全数を数えて、降りる・レイズの境目と、続けた結果まで出しました（数字は、2026年12月2日時点の計算値です）。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">カリビアンスタッドの結論</a></li>
+<li><a href="#h-rule">ルールと、レイズの配当表</a></li>
+<li><a href="#h-deal">配られた5枚と、降りる・レイズ</a></li>
+<li><a href="#h-pair">ペアは、何から平均でプラスか</a></li>
+<li><a href="#h-ak">A-Kだけの手は、見せ札で決まる</a></li>
+<li><a href="#h-up">見せ札ごとの決断と、Wizard式との差</a></li>
+<li><a href="#h-res">1ハンドの結果の内訳</a></li>
+<li><a href="#h-strat">打ち方を変えると、控除率はどう動くか</a></li>
+<li><a href="#h-long">100・1,000ハンド続けた結果</a></li>
+<li><a href="#h-limit">この計算の前提と限界</a></li>
+<li><a href="#h-how">計算方法と突合</a></li>
+<li><a href="#h-ref">公開されている数字との照合と出典</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">カリビアンスタッドの結論</h2>
+<figure class="tiles "><div class="tl"><p class="tn">5.22%</p><p class="tt">最適に打ったときの控除率（アンティ1あたりの平均の損）</p></div><div class="tl"><p class="tn">2.56%</p><p class="tt">賭けた金額あたりの控除率（平均の賭け金は2.0445）</p></div><div class="tl"><p class="tn">47.8%</p><p class="tt">配られた5枚のうち、降りる割合</p></div><figcaption>厳密値です。配られた5枚×ディーラーの見せ札×ディーラーの残り4枚の全部を、降りる・レイズする決断ごとに数えました。</figcaption></figure>
+<p>※数字は、この記事の全数計算（2026年12月2日時点）の値です。</p>
+<ul>
+<li><b>最適に打ったときの控除率は5.2243%です。</b>分数にすると、142,031,221÷2,718,662,100です。アンティ1を賭けるたびに、平均で0.0522を失います。</li>
+<li>配られる5枚の47.8%は、降りるのが最適です。降りる手は−1ずつで、平均を−0.4777押し下げます。レイズする手は+0.4255で、差し引きが控除率です。</li>
+<li>ワンペアは必ずレイズですが、平均でプラスになるのは7のペア以上です。6以下のペアは、レイズしても平均で損です（それでも、降りて−1よりはましです）。</li>
+<li>A-Kがそろっただけの手は、見せ札しだいです。見せ札が手札のどれかと同じランクなら、A-K-Q-x-xとA-K-J-x-xは必ずレイズです。同じランクがなければ、Q以外は、すべて降ります。</li>
+<li>1,000ハンド続けて、合計がプラスなのは22.3%です。中央値は−54（アンティの枚数）です。</li>
+</ul>
+<p>※賭け金は仮想の単位で、現金は扱いません。控除率は、各手・各見せ札で期待値が高いほうを選ぶ、完璧な打ち方の計算上の値です。この配当の卓が、実際に営業している店があることを示すものではありません。</p>
+
+<h2 id="h-rule">ルールと、レイズの配当表</h2>
+<p>ここで扱うのは、よく紹介される米国式のルールです。先に、1ハンドの流れを書きます。</p>
+<ol>
+<li>アンティ（最初の賭け）を1置く。あなたとディーラーに5枚ずつ配る。ディーラーの5枚のうち、1枚だけ表向き。</li>
+<li>あなたは5枚を見て、降りる（アンティを失う）か、アンティの2倍のレイズを足す。</li>
+<li>ディーラーが5枚を開く。<b>A-K以上（A-K高か、ペア以上）でなければ、資格なし</b>。資格なしなら、アンティは1対1、レイズは戻る。</li>
+<li>資格ありなら、手の強いほうが勝つ。勝てばアンティ1対1、レイズは下の配当表。負ければ両方失い、引き分けは両方戻る。</li>
+</ol>
+<figure class="fg"><svg viewBox="0 0 320 352" role="img" aria-label="カリビアンスタッドポーカーの1ハンドの流れ。アンティを置き、5枚を配り、降りるかレイズするかを決め、ディーラーが5枚を開き、資格がなければアンティだけ払われ、資格があれば手を比べる" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="16" font-weight="700">1  アンティ1を置く</text><text x="16" y="52" fill="#aab3e6" font-size="14">5枚ずつ配る。見せ札は1枚だけ</text><rect x="4" y="76" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#eef2ff" font-size="16" font-weight="700">2  降りるか、レイズするか</text><text x="16" y="122" fill="#aab3e6" font-size="14">降りる＝−1　レイズ＝2倍を足す</text><text x="16" y="144" fill="#59f5c0" font-size="14" font-weight="700">賭け金は、降りて1・レイズで3</text><rect x="4" y="168" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="192" fill="#eef2ff" font-size="16" font-weight="700">3  ディーラーが5枚を開く</text><text x="16" y="214" fill="#aab3e6" font-size="14">A-K以上でなければ資格なし</text><text x="16" y="236" fill="#59f5c0" font-size="14" font-weight="700">資格なし＝+1（レイズは戻る）</text><rect x="4" y="260" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="284" fill="#eef2ff" font-size="16" font-weight="700">4  資格ありなら、手を比べる</text><text x="16" y="306" fill="#aab3e6" font-size="14">勝ち＝アンティ1対1＋配当表</text><text x="16" y="328" fill="#59f5c0" font-size="14" font-weight="700">勝ち+3〜+201　引分0　負け−3</text></svg><figcaption>※1ハンドの流れ。降りる・レイズの決断は、ディーラーの1枚だけを見て、1回だけ行います。</figcaption></figure>
+<div class="tablebox fit cmp"><table><caption>※レイズの配当表（アンティはいつも1対1。表の右の列は、アンティ1・レイズ2を賭けて勝ったときの合計）</caption><thead><tr><th scope="col">あなたの手</th><th scope="col">レイズの払戻</th><th scope="col">勝ったときの合計</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>100対1</td><td>+201</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50対1</td><td>+101</td></tr><tr><th scope="row">フォーカード</th><td>20対1</td><td>+41</td></tr><tr><th scope="row">フルハウス</th><td>7対1</td><td>+15</td></tr><tr><th scope="row">フラッシュ</th><td>5対1</td><td>+11</td></tr><tr><th scope="row">ストレート</th><td>4対1</td><td>+9</td></tr><tr><th scope="row">スリーカード</th><td>3対1</td><td>+7</td></tr><tr><th scope="row">ツーペア</th><td>2対1</td><td>+5</td></tr><tr><th scope="row">ワンペア以下</th><td>1対1</td><td>+3</td></tr></tbody></table></div>
+<p>ディーラーが資格を満たす確率は、56.32%です（5枚の全2,598,960通りのうち、1,463,700通り）。ディーラーの手は、半分近くが資格なしで終わります。</p>
+<p>配当表は、手が強いほど大きくなります。ただ、レイズを決めるのは配当表ではなく、ディーラーに勝てるかどうかです。あなたの手と、見せ札を見て決めます。</p>
+<p>プログレッシブジャックポットの追加賭けは、掛け金ごとに配当が変わる別の賭けなので、この記事では扱いません。</p>
+
+<h2 id="h-deal">配られた5枚と、降りる・レイズ</h2>
+<figure class="tiles "><div class="tl"><p class="tn">50.1%</p><p class="tt">配られた5枚が、役なし（ペアもない）の確率</p></div><div class="tl"><p class="tn">42.3%</p><p class="tt">ワンペアの確率。ここからレイズが始まります</p></div><div class="tl"><p class="tn">+0.395</p><p class="tt">ワンペア全体の、1ハンドの平均の損益（アンティ1あたり）</p></div><figcaption>役なしの手は、A-Kがそろっていなければ必ず降り、A-Kがそろっていても、63.6%は降ります。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※配られた5枚の役別の確率と、最適に打ったときの平均の損益（アンティ1あたり。レイズする割合は、ディーラーの見せ札47通りを平均）</caption><thead><tr><th scope="col">配られた5枚</th><th scope="col">確率%</th><th scope="col">レイズ%</th><th scope="col">平均の損益</th></tr></thead><tbody><tr><th scope="row">役なし（A-Kがそろわない）</th><td>43.68</td><td>0.0</td><td>−1.000</td></tr><tr><th scope="row">役なし（A-Kを含む）</th><td>6.44</td><td>36.4</td><td>−0.962</td></tr><tr><th scope="row">ワンペア</th><td>42.26</td><td>100.0</td><td>+0.395</td></tr><tr><th scope="row">ツーペア</th><td>4.75</td><td>100.0</td><td>+2.840</td></tr><tr><th scope="row">スリーカード</th><td>2.11</td><td>100.0</td><td>+4.260</td></tr><tr><th scope="row">ストレート</th><td>0.39</td><td>100.0</td><td>+5.457</td></tr><tr><th scope="row">フラッシュ</th><td>0.20</td><td>100.0</td><td>+6.567</td></tr><tr><th scope="row">フルハウス</th><td>0.14</td><td>100.0</td><td>+9.100</td></tr><tr><th scope="row">フォーカード</th><td>0.0240</td><td>100.0</td><td>+24.673</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>0.0014</td><td>100.0</td><td>+57.836</td></tr><tr><th scope="row">ロイヤルフラッシュ</th><td>0.0002</td><td>100.0</td><td>+110.259</td></tr></tbody></table></div>
+<p>※全数計算の値（2026年12月2日時点）。</p>
+<p>配られた5枚の47.8%で降ります。役なしの手のうち、A-Kがそろわない手（43.7%）は、見せ札が何でも降りるのが最適でした。A-Kを含む役なし（6.4%）は、36.4%の場面でレイズします。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">降りる手</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:95.55%"></i></span><span class="bv2">−0.4777</span></div></div><div class="bg2"><p class="bn2">レイズする手</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:85.10%"></i></span><span class="bv2">+0.4255</span></div></div><div class="bg2"><p class="bn2">合計（控除率）</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:10.45%"></i></span><span class="bv2">−0.0522</span></div></div><figcaption>※アンティ1あたりの平均の損益への寄与。棒は0.5を満点とした長さです。降りた手の損（左）を、レイズした手の儲け（中）が、ほぼ取り戻します。</figcaption></figure>
+<p>ワンペア以上は、見せ札が何でも、必ずレイズです。ワンペアの平均の損益はプラス0.395ですが、ペアの数字によって大きく違います。</p>
+
+<h2 id="h-pair">ペアは、何から平均でプラスか</h2>
+<figure class="fg"><div class="bg2"><p class="bn2">Aのペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:99.93%"></i></span><span class="bv2">+1.60</span></div></div><div class="bg2"><p class="bn2">Qのペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:85.99%"></i></span><span class="bv2">+1.24</span></div></div><div class="bg2"><p class="bn2">10のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:70.05%"></i></span><span class="bv2">+0.82</span></div></div><div class="bg2"><p class="bn2">8のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:54.02%"></i></span><span class="bv2">+0.40</span></div></div><div class="bg2"><p class="bn2">7のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:46.01%"></i></span><span class="bv2">+0.20</span></div></div><div class="bg2"><p class="bn2">6のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:38.01%"></i></span><span class="bv2">−0.01</span></div></div><div class="bg2"><p class="bn2">4のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:21.96%"></i></span><span class="bv2">−0.43</span></div></div><div class="bg2"><p class="bn2">2のペア</p><div class="br2"><span class="bl2">平均の損益</span><span class="bt2x"><i style="width:5.88%"></i></span><span class="bv2">−0.85</span></div></div><figcaption>※ペアの数字別の平均の損益（アンティ1あたり）。棒の長さは、降りたとき（−1）からどれだけ良いかを表します（2.6を満点とした長さ）。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※ワンペアをレイズしたときの、ペアの数字別の平均の損益（アンティ1あたり。降りれば−1）と、勝つ・負ける確率（ディーラーの見せ札と4枚の全部で平均。残りは、ディーラー不成立と引き分け）</caption><thead><tr><th scope="col">ペア</th><th scope="col">平均の損益</th><th scope="col">勝つ%</th><th scope="col">負ける%</th></tr></thead><tbody><tr><th scope="row">Aのペア</th><td>+1.598</td><td>46.2</td><td>8.1</td></tr><tr><th scope="row">Kのペア</th><td>+1.390</td><td>42.7</td><td>11.6</td></tr><tr><th scope="row">Qのペア</th><td>+1.236</td><td>41.9</td><td>15.1</td></tr><tr><th scope="row">Jのペア</th><td>+1.028</td><td>38.4</td><td>18.5</td></tr><tr><th scope="row">10のペア</th><td>+0.821</td><td>35.0</td><td>21.9</td></tr><tr><th scope="row">9のペア</th><td>+0.613</td><td>31.5</td><td>25.4</td></tr><tr><th scope="row">8のペア</th><td>+0.404</td><td>28.0</td><td>28.9</td></tr><tr><th scope="row">7のペア</th><td>+0.196</td><td>24.5</td><td>32.4</td></tr><tr><th scope="row">6のペア</th><td>−0.012</td><td>21.1</td><td>35.8</td></tr><tr><th scope="row">5のペア</th><td>−0.220</td><td>17.6</td><td>39.3</td></tr><tr><th scope="row">4のペア</th><td>−0.429</td><td>14.1</td><td>42.8</td></tr><tr><th scope="row">3のペア</th><td>−0.638</td><td>10.7</td><td>46.3</td></tr><tr><th scope="row">2のペア</th><td>−0.847</td><td>7.2</td><td>49.8</td></tr></tbody></table></div>
+<p>※ペア別の値も、全数計算（2026年12月2日時点）です。</p>
+<ul>
+<li>平均でプラスになるのは、7のペア以上です。6のペアは−0.012で、ほぼゼロです。</li>
+<li>2のペアは−0.847でも、降りる（−1）よりはましです。ペアは、降りずにレイズします。</li>
+<li>KとAのペアで「ディーラー不成立」が45.7%と、ほかの数字（43.0%前後）より高いのは、手の中のKかAが2枚、ディーラーの山から減るぶん、ディーラーが資格を満たしにくくなるからです。</li>
+</ul>
+
+<h2 id="h-ak">A-Kだけの手は、見せ札で決まる</h2>
+<figure class="tiles "><div class="tl"><p class="tn">36.4%</p><p class="tt">A-Kを含む役なしで、レイズする割合（見せ札47通りの平均）</p></div><div class="tl"><p class="tn">100%</p><p class="tt">A-K-Q-x-xで、見せ札が手札と同じランクのときのレイズ</p></div><div class="tl"><p class="tn">4,582</p><p class="tt">Wizard式と最適で決断が違う（手札クラス×見せ札）の数</p></div><figcaption>A-Kを含む役なしは、全体の6.4%です。レイズが選べるのは、見せ札が合った場面に限られます。</figcaption></figure>
+<p>役なしでもA-Kがそろった手は、レイズが損にも得にもなりうる境目です。3枚目の札の高さごとに平均すると、レイズの平均の損益は−0.92〜−1.13で、降りて−1と、ほとんど変わりません。見せ札が手札に合ったときだけ、レイズが少しましになります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">3枚目がQ</p><div class="br2"><span class="bl2">レイズ</span><span class="bt2x"><i style="width:74.14%"></i></span><span class="bv2">74.1%</span></div></div><div class="bg2"><p class="bn2">3枚目がJ</p><div class="br2"><span class="bl2">レイズ</span><span class="bt2x"><i style="width:31.91%"></i></span><span class="bv2">31.9%</span></div></div><div class="bg2"><p class="bn2">3枚目が10</p><div class="br2"><span class="bl2">レイズ</span><span class="bt2x"><i style="width:19.03%"></i></span><span class="bv2">19.0%</span></div></div><div class="bg2"><p class="bn2">3枚目が9以下</p><div class="br2"><span class="bl2">レイズ</span><span class="bt2x"><i style="width:18.33%"></i></span><span class="bv2">18.3%</span></div></div><figcaption>※A-Kがそろった役なしを、見せ札47通りの全部でみたときの、レイズする割合（3枚目の札の高さ別）。棒は100%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※A-Kがそろった役なし（ペアなし・ストレートなし・フラッシュなし）をレイズする割合。A-Kに、3枚目の札を加えた手。「合う」は、見せ札のランクが手札のどれかと同じ（47枚のうち15枚）、「別」は、手札にないランク。右の3列は、レイズする割合</caption><thead><tr><th scope="col">A-Kと</th><th scope="col">手の数</th><th scope="col">全体%</th><th scope="col">合う%</th><th scope="col">別%</th></tr></thead><tbody><tr><th scope="row">3枚目がQ</th><td>44,880</td><td>74.1</td><td>100.0</td><td>62.0</td></tr><tr><th scope="row">3枚目がJ</th><td>36,720</td><td>31.9</td><td>100.0</td><td>0.0</td></tr><tr><th scope="row">3枚目が10</th><td>28,560</td><td>19.0</td><td>59.6</td><td>0.0</td></tr><tr><th scope="row">3枚目が9以下</th><td>57,120</td><td>18.3</td><td>57.4</td><td>0.0</td></tr></tbody></table></div>
+<p>3枚目の札がQかJなら、見せ札が手札と同じランクのときは、100%レイズです。10以下では、同じランクでも、レイズは6割弱です。見せ札が手札にないランクなら、3枚目がQのときだけレイズが残り（62.0%）、J以下は、全部降ります。</p>
+<h2 id="h-up">見せ札ごとの決断と、Wizard式との差</h2>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※A-Kがそろった3つの手札（スートはばらばら）で、見せ札のランクごとに、レイズしたときの平均の損益（アンティ1あたり）と、最適な決断（○＝レイズ、×＝降りる）。降りれば−1</caption><thead><tr><th scope="col">見せ札</th><th scope="col">A-K-Q-4-3</th><th scope="col">A-K-J-8-3</th><th scope="col">A-K-10-7-4</th></tr></thead><tbody><tr><th scope="row">A</th><td>−0.73 ○</td><td>−0.89 ○</td><td>−1.08 ×</td></tr><tr><th scope="row">K</th><td>−0.74 ○</td><td>−0.89 ○</td><td>−1.09 ×</td></tr><tr><th scope="row">Q</th><td>−0.98 ○</td><td>−1.17 ×</td><td>−1.17 ×</td></tr><tr><th scope="row">J</th><td>−1.01 ×</td><td>−0.91 ○</td><td>−1.18 ×</td></tr><tr><th scope="row">10</th><td>−1.02 ×</td><td>−1.05 ×</td><td>−0.94 ○</td></tr><tr><th scope="row">9</th><td>−1.02 ×</td><td>−1.05 ×</td><td>−1.09 ×</td></tr><tr><th scope="row">8</th><td>−1.02 ×</td><td>−0.86 ○</td><td>−1.09 ×</td></tr><tr><th scope="row">7</th><td>−1.02 ×</td><td>−1.04 ×</td><td>−0.89 ○</td></tr><tr><th scope="row">6</th><td>−1.02 ×</td><td>−1.04 ×</td><td>−1.07 ×</td></tr><tr><th scope="row">5</th><td>−1.02 ×</td><td>−1.04 ×</td><td>−1.07 ×</td></tr><tr><th scope="row">4</th><td>−0.81 ○</td><td>−1.03 ×</td><td>−0.88 ○</td></tr><tr><th scope="row">3</th><td>−0.81 ○</td><td>−0.84 ○</td><td>−1.06 ×</td></tr><tr><th scope="row">2</th><td>−1.00 ○</td><td>−1.02 ×</td><td>−1.06 ×</td></tr></tbody></table></div>
+<p>この表の読み方です。A-K-Q-J-9（表にない手札）は、見せ札が何でもレイズです。A-K-Q-4-3は、見せ札が手札と同じランク（3・4・Q・K・A）のほか、2のときもレイズします（2は、4番目に高い札の4より低い）。A-K-J-8-3は、見せ札が手札と同じランク（3・8・J・K・A）のときだけレイズします。A-K-10-7-4は、見せ札が10・7・4のときだけレイズし、KかAのときは、手札のKやAと合っていても降ります。見せ札がKかAのときは、手札にQかJがないと、レイズが損になります。</p>
+<p>Wizard of Oddsの戦略は、この境目を3つの規則にまとめています。この記事の最適な決断と違う場面は、4,582の（手札クラス×見せ札）で、控除率の差は0.0002ポイントでした。人が覚えるには、この3つの規則で十分です。</p>
+
+<h2 id="h-res">1ハンドの結果の内訳</h2>
+<figure class="tiles "><div class="tl"><p class="tn">61.5%</p><p class="tt">降りる、または負けて、損になる割合</p></div><div class="tl"><p class="tn">22.7%</p><p class="tt">ディーラーが資格を満たさず、+1になる割合</p></div><div class="tl"><p class="tn">1,189,352</p><p class="tt">ロイヤルフラッシュで勝つ、何ハンドに1回</p></div><figcaption>勝つ・負けるより、降りるか、ディーラーの資格なしで終わる割合が大きいのが特徴です。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">降りる</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:95.55%"></i></span><span class="bv2">−0.4777</span></div></div><div class="bg2"><p class="bn2">負け</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:82.07%"></i></span><span class="bv2">−0.4104</span></div></div><div class="bg2"><p class="bn2">ディーラー不成立</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:45.48%"></i></span><span class="bv2">+0.2274</span></div></div><div class="bg2"><p class="bn2">勝ち：ワンペア以下</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:70.53%"></i></span><span class="bv2">+0.3527</span></div></div><div class="bg2"><p class="bn2">勝ち：ツーペア以上</p><div class="br2"><span class="bl2">寄与</span><span class="bt2x"><i style="width:51.16%"></i></span><span class="bv2">+0.2558</span></div></div><figcaption>※結果ごとの、アンティ1あたりの損益への寄与（負は損）。棒は0.5を満点とした長さです。損は降りると負け、取り戻すのは、ワンペア以下で勝つのとディーラー不成立が中心です。</figcaption></figure>
+<div class="tablebox"><table style="min-width:640px"><caption>※最適に打ったときの、1ハンドの結果（配られた5枚×ディーラーの見せ札×ディーラーの残り4枚の全部＝19,933,230,517,200通り。損益はアンティ1あたり）</caption><thead><tr><th scope="col">結果</th><th scope="col">損益</th><th scope="col">組合せ数</th><th scope="col">確率（%）</th><th scope="col">寄与</th></tr></thead><tbody><tr><th scope="row">勝ち：ロイヤルフラッシュ</th><td>+201</td><td>16,759,740</td><td>0.0001</td><td>+0.000169</td></tr><tr><th scope="row">勝ち：ストレートフラッシュ</th><td>+101</td><td>156,929,720</td><td>0.0008</td><td>+0.000795</td></tr><tr><th scope="row">勝ち：フォーカード</th><td>+41</td><td>2,832,435,800</td><td>0.0142</td><td>+0.005826</td></tr><tr><th scope="row">勝ち：フルハウス</th><td>+15</td><td>16,624,475,280</td><td>0.0834</td><td>+0.012510</td></tr><tr><th scope="row">勝ち：フラッシュ</th><td>+11</td><td>21,856,990,280</td><td>0.110</td><td>+0.012062</td></tr><tr><th scope="row">勝ち：ストレート</th><td>+9</td><td>43,805,516,100</td><td>0.220</td><td>+0.019779</td></tr><tr><th scope="row">勝ち：スリーカード</th><td>+7</td><td>234,242,908,320</td><td>1.175</td><td>+0.082260</td></tr><tr><th scope="row">勝ち：ツーペア</th><td>+5</td><td>488,012,139,360</td><td>2.448</td><td>+0.122412</td></tr><tr><th scope="row">勝ち：ワンペア以下</th><td>+3</td><td>2,343,248,003,808</td><td>11.755</td><td>+0.352665</td></tr><tr><th scope="row">ディーラーが資格を満たさない</th><td>+1</td><td>4,532,514,033,720</td><td>22.738</td><td>+0.227385</td></tr><tr><th scope="row">引き分け</th><td>0</td><td>321,623,100</td><td>0.0016</td><td>0.000000</td></tr><tr><th scope="row">降りる</th><td>−1</td><td>9,523,005,974,460</td><td>47.775</td><td>−0.477745</td></tr><tr><th scope="row">負け</th><td>−3</td><td>2,726,592,727,512</td><td>13.679</td><td>−0.410359</td></tr><tr><th scope="row">合計</th><td></td><td>19,933,230,517,200</td><td>100</td><td>−0.052243</td></tr></tbody></table></div>
+<p>※全数計算の値で、次の割合を出しました。降りる47.8%と、負け13.7%で、61.5%が損です。ディーラー不成立は22.7%（レイズが戻って+1）で、ワンペア以下で勝つ11.8%が、+3です。ロイヤルフラッシュで勝つのは、1,189,352ハンドに1回ほどです。</p>
+<p>ロイヤルフラッシュの寄与は+0.000169で、損の合計（0.0522）の0.3%にすぎません。大きく動かすのは、降りる（−0.478）と負け（−0.410）の損と、それを取り戻すワンペア以下で勝つ（+0.353）・ディーラー不成立（+0.227）の2つです。</p>
+
+<h2 id="h-strat">打ち方を変えると、控除率はどう動くか</h2>
+<figure class="fg"><div class="bg2"><p class="bn2">最適</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:30.73%"></i></span><span class="bv2">5.22%</span></div></div><div class="bg2"><p class="bn2">Wizard式</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:30.73%"></i></span><span class="bv2">5.22%</span></div></div><div class="bg2"><p class="bn2">A-K-J-8-3以上</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.27%"></i></span><span class="bv2">5.32%</span></div></div><div class="bg2"><p class="bn2">A-Kは見せ札が合えば</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.37%"></i></span><span class="bv2">5.33%</span></div></div><div class="bg2"><p class="bn2">ワンペア以上</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:32.17%"></i></span><span class="bv2">5.47%</span></div></div><div class="bg2"><p class="bn2">A-K以上</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:33.42%"></i></span><span class="bv2">5.68%</span></div></div><div class="bg2"><p class="bn2">全部レイズ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:97.69%"></i></span><span class="bv2">16.61%</span></div></div><figcaption>※アンティあたりの控除率。棒は17%を満点とした長さです。「全部レイズ」だけが、16.61%で大きく外れます。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※打ち方ごとの控除率（厳密値）。対アンティ＝アンティ1あたり、対賭け金＝賭けた金額あたり</caption><thead><tr><th scope="col">打ち方</th><th scope="col">レイズ%</th><th scope="col">対アンティ%</th><th scope="col">対賭け金%</th></tr></thead><tbody><tr><th scope="row"><span style="white-space:nowrap">最適</span></th><td>52.2</td><td>5.224</td><td>2.555</td></tr><tr><th scope="row"><span style="white-space:nowrap">Wizard式</span></th><td>52.3</td><td>5.225</td><td>2.554</td></tr><tr><th scope="row"><span style="white-space:nowrap">A-K-J-8-3</span></th><td>52.4</td><td>5.316</td><td>2.596</td></tr><tr><th scope="row"><span style="white-space:nowrap">A-Kは合えば</span></th><td>51.9</td><td>5.334</td><td>2.616</td></tr><tr><th scope="row"><span style="white-space:nowrap">ワンペア以上</span></th><td>49.9</td><td>5.470</td><td>2.738</td></tr><tr><th scope="row"><span style="white-space:nowrap">A-K以上</span></th><td>56.3</td><td>5.682</td><td>2.672</td></tr><tr><th scope="row"><span style="white-space:nowrap">全部レイズ</span></th><td>100.0</td><td>16.607</td><td>5.536</td></tr></tbody></table></div>
+<p>「Wizard式」は、A-Kだけの手に3つの規則を当てる打ち方、「A-K-J-8-3以上」は、その手より強ければレイズ、「A-Kは見せ札が合えば」は、A-Kだけの手を、見せ札が手札と同じランクのときだけレイズする打ち方です。「ワンペア以上」「A-K以上」は、その手以上を必ずレイズします。</p>
+<p>※全数計算（2026年12月2日時点）の値です。</p>
+<ul>
+<li>簡単な覚え方でも、最適との差は小さいです。「A-K-J-8-3以上ならレイズ」は5.316%で、最適より0.092ポイント高いだけです。</li>
+<li>A-Kだけの手を、全部レイズする打ち方（「A-K以上ならレイズ」）は、5.682%です。「ワンペア以上ならレイズ」の5.470%より、悪くなります。A-Kだけの手は、見せ札が合わないとき降りたほうが、まだましです。</li>
+<li>賭け金あたりでは、「A-K以上ならレイズ」の2.672%が、「ワンペア以上ならレイズ」の2.738%より低く見えます。レイズが増えて平均の賭け金が増えるぶん、割り算が小さくなるためで、損は増えています。</li>
+<li>全部レイズすると、16.61%です。最適の3.2倍の損になります。</li>
+</ul>
+
+<h2 id="h-long">100・1,000ハンド続けた結果</h2>
+<figure class="tiles "><div class="tl"><p class="tn">37.6%</p><p class="tt">100ハンド後に、合計がプラスの確率</p></div><div class="tl"><p class="tn">22.3%</p><p class="tt">1,000ハンド後に、合計がプラスの確率</p></div><div class="tl"><p class="tn">−54</p><p class="tt">1,000ハンド後の中央値（アンティの枚数）</p></div><figcaption>1ハンドの標準偏差は2.24アンティで、平均の損（−0.052）の40倍以上あります。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">100ハンド後に合計プラス</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:37.61%"></i></span><span class="bv2">37.6%</span></div></div><div class="bg2"><p class="bn2">1,000ハンド後に合計プラス</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:22.30%"></i></span><span class="bv2">22.3%</span></div></div><div class="bg2"><p class="bn2">1,000ハンド後に+100以上</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:1.89%"></i></span><span class="bv2">1.9%</span></div></div><div class="bg2"><p class="bn2">1,000ハンド後に−100以下</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:25.64%"></i></span><span class="bv2">25.6%</span></div></div><figcaption>※最適に打って続けたときの確率（アンティ1を毎回賭ける）。棒は100%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp"><table><caption>※最適に打って続けたときの、合計の損益（アンティの枚数。毎回アンティ1を賭ける）の厳密な分布</caption><thead><tr><th scope="col">項目</th><th scope="col">100ハンド</th><th scope="col">1,000ハンド</th></tr></thead><tbody><tr><th scope="row">平均</th><td>−5.2</td><td>−52.2</td></tr><tr><th scope="row">標準偏差</th><td>22.4</td><td>70.9</td></tr><tr><th scope="row">合計がプラス（%）</th><td>37.6</td><td>22.3</td></tr><tr><th scope="row">ゼロ以上（%）</th><td>41.1</td><td>23.1</td></tr><tr><th scope="row">下位5%の境目</th><td>−40</td><td>−166</td></tr><tr><th scope="row">中央値</th><td>−6</td><td>−54</td></tr><tr><th scope="row">上位5%の境目</th><td>+32</td><td>+66</td></tr></tbody></table></div>
+<p>※続けた結果も、全数計算（2026年12月2日時点）の値です。</p>
+<ul>
+<li>100ハンドなら、合計がプラスになるのは37.6%です。5%〜95%の範囲は−40〜+32で、平均（−5.2）より、ばらつき（標準偏差22.4）のほうが大きいです。</li>
+<li>1,000ハンドだと、プラスは22.3%まで下がります。平均は−52.2、標準偏差は70.9で、−100以下になる確率が25.6%です。</li>
+<li>+100以上になるのは、1,000ハンドで1.9%です。ロイヤルやストレートフラッシュは、まれすぎて、続けるほど平均に近づいていきます。</li>
+</ul>
+<p>続ける回数が増えると、ばらつきは回数の平方根で増え、平均の損は回数に比例して増えます。破産の確率は、<a href="/betting/hasan">破産確率の計算機</a>で、仮想の資金を動かして確かめられます。同じディーラーと勝負するポーカー系の<a href="/betting/three-card-poker">スリーカードポーカー</a>や、決断が数字を変える<a href="/betting/let-it-ride">レットイットライド</a>とも、続けた結果の形を比べられます。</p>
+
+<h2 id="h-limit">この計算の前提と限界</h2>
+<p><b>この記事は、米国式の配当・ディーラーはA-K以上で資格・5枚のアンティと2倍のレイズ・最適に打つ、という条件の計算です。</b>店の実際の運用や、営業を保証するものではありません。</p>
+<div class="tablebox fit txt"><table><caption>※この計算に含めたものと、含めないもの</caption><thead><tr><th scope="col">項目</th><th scope="col">この記事での扱い</th></tr></thead><tbody><tr><th scope="row">配当表</th><td>米国式の標準（ペア以下1対1〜ロイヤル100対1）。上限額や、地域ごとの違いは含めない</td></tr><tr><th scope="row">決断</th><td>各（手札クラス×見せ札）で、レイズと降りるのうち期待値が大きい方。同値は0件</td></tr><tr><th scope="row">カード</th><td>52枚を1回ずつ配る。ほかのプレイヤーの札は、考えない（1人で打つ）</td></tr><tr><th scope="row">追加賭け</th><td>プログレッシブジャックポットは含めない</td></tr><tr><th scope="row">実在する店</th><td>営業の有無や、法的な扱いは扱わない（確率の計算だけ）</td></tr></tbody></table></div>
+<ul>
+<li>ほかのプレイヤーの札が見えると、山の残りが変わります。この記事は、1人で卓についた計算で、ほかのプレイヤーの札は考えていません。</li>
+<li>人の打ち方は、最適な決断と食い違うことがあります。食い違うほど、控除率は上がります。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>損をなくす打ち方も、勝てる配当表も、案内しません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と突合</h2>
+<p>方法Aは、全数の厳密計算です。配られた5枚（スート違いを同じとみなして134,459クラス）と、ディーラーの見せ札（47枚）の全組合せについて、ディーラーの残り4枚（163,185通り）を、整数で数えました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">122,151,120</p><p class="tt">全数で数えた「手札×見せ札」の数（スート同値134,459クラス×47枚）</p></div><div class="tl"><p class="tn">1,407組</p><p class="tt">別実装で、ディーラーの163,185通りを直接数えて照合（不一致0）</p></div><div class="tl"><p class="tn">8億</p><p class="tt">乱数で回したハンドの数</p></div><figcaption>手札の全数・総当たりの別実装・乱数・公開されている数字の4つを突き合わせました。</figcaption></figure>
+<ol>
+<li>方法Aは、ディーラーの5枚を「ランクの組（6,175通り）」に分けて、残りの札で作れる数を掛け算で出します。フラッシュは、スートごとに別に数え、ストレート・ストレートフラッシュは、ランクの並びから判定します。</li>
+<li>各（手札クラス×見せ札）で、レイズの期待値を整数で計算し、降りる（−1）より大きければレイズします。同値になった場面は、0件でした。</li>
+<li>方法Bは、判定を別に作りました。ディーラーの手を、並べ替えて役を判定する総当たりです。手札クラス×見せ札のうち1,407組（役の種類ごとに最大120組・役なしは400組・ロイヤルは全47組）の、163,185通りを1通りずつ数え、方法Aの結果（資格なし・勝ち・引き分け・負け）と1,407組すべてで一致しました。</li>
+<li>乱数は、52枚を実際に混ぜて10枚を配り、方法Aの決断の表に従って打ちました。8億ハンドと、1,000ハンドの続けた結果600,000セッションです。</li>
+<li>Wizard of Oddsの結果の表（13行）は、組合せ数が整数まで全行一致しました。打ち方7種の控除率も、小数第3位まで一致しました。</li>
+</ol>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※乱数と厳密値の比較（8億ハンド、続けた結果は600,000セッション。ずれ＝標準誤差の何倍か。小さいほど一致）</caption><thead><tr><th scope="col">項目</th><th scope="col">厳密</th><th scope="col">乱数</th><th scope="col">ずれ</th></tr></thead><tbody><tr><th scope="row">1ハンドの平均損益（アンティ）</th><td>−0.05224</td><td>−0.05229</td><td>−0.6</td></tr><tr><th scope="row">降りる割合（%）</th><td>47.775</td><td>47.775</td><td>+0.4</td></tr><tr><th scope="row">ディーラー不成立（%）</th><td>22.738</td><td>22.741</td><td>+2.0</td></tr><tr><th scope="row">負け（%）</th><td>13.679</td><td>13.678</td><td>−0.8</td></tr><tr><th scope="row">勝ち：ワンペア以下（%）</th><td>11.755</td><td>11.754</td><td>−1.6</td></tr><tr><th scope="row">100ハンド後にプラス（%）</th><td>37.61</td><td>37.60</td><td>−0.1</td></tr><tr><th scope="row">1,000ハンド後にプラス（%）</th><td>22.30</td><td>22.26</td><td>−0.6</td></tr></tbody></table></div>
+<p>※上の表のずれは、最大でも標準誤差の2.0倍です。表にない勝ちの区分（ツーペア〜ロイヤル）を含めた全項目でも、最大2.0倍でした。</p>
+
+<h2 id="h-ref">公開されている数字との照合と出典</h2>
+<p>ほかの資料の数字とも、突き合わせました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">13行</p><p class="tt">Wizard of Oddsの結果の表で、組合せ数が整数まで一致した行（全行）</p></div><div class="tl"><p class="tn">7種</p><p class="tt">控除率が小数第3位まで一致した打ち方</p></div><div class="tl"><p class="tn">0件</p><p class="tt">降りる・レイズの期待値が同値になった場面</p></div><figcaption>この記事の全数計算と、公開されている数字は、全部一致しました。</figcaption></figure>
+<ul>
+<li>※照合した数字です。Wizard of Oddsの控除率5.224%、賭け金あたり2.555%、最適なら約52.23%でレイズ、は、この記事の計算（5.2243%・2.5553%・52.225%）と一致しました。</li>
+<li>Wizard of Oddsの結果の表の組合せ数（降りる9,523,005,974,460、資格なし4,532,514,033,720、負け2,726,592,727,512など）は、全行が整数まで一致しました。</li>
+<li>Pagatは、最適な控除率を賭け金あたり約2.56%と書き、「A-K-J-8-3以上ならレイズ」は最適の0.1%以内と書いています。この記事の計算では、賭け金あたり2.555%、簡易な打ち方は最適より0.092ポイント高いだけで、一致します。</li>
+<li>PokerNewsは、控除率を「約5%」とだけ書いています。この記事の5.22%と、矛盾しません。</li>
+<li>4つの資料の配当表（ペア以下1対1〜ロイヤル100対1・資格はA-K）は、そろっていました。</li>
+</ul>
+<p>手本のWizard of Oddsは、結果の表（1ハンドの内訳）と打ち方別の比較までです。この記事は、それに、手札の役別（降りる割合と平均の損益）、ペアの数字別、A-K手の見せ札別、1,000ハンド後の分布を足しました。</p>
+
+<p id="h-src"><b>参考にした資料</b></p>
+<ul class="src">
+<li>Wizard of Odds「Caribbean Stud Poker」<a href="https://wizardofodds.com/games/caribbean-stud-poker/">https://wizardofodds.com/games/caribbean-stud-poker/</a> （米国式のルールと配当表、控除率5.224%、結果の表、打ち方の比較。2026年12月2日に確認）</li>
+<li>Wikipedia「Caribbean stud poker」<a href="https://en.wikipedia.org/wiki/Caribbean_stud_poker">https://en.wikipedia.org/wiki/Caribbean_stud_poker</a> （ルール、配当表、資格の規則。2026年12月2日に確認）</li>
+<li>Pagat「Caribbean Stud Poker」<a href="https://pagat.com/banking/caribbean.html">https://pagat.com/banking/caribbean.html</a> （ルール、配当表、最適2.56%と簡易な打ち方。2026年12月2日に確認）</li>
+<li>PokerNews「Caribbean Stud Poker」<a href="https://www.pokernews.com/casino/video-poker/caribbean-stud-poker.htm">https://www.pokernews.com/casino/video-poker/caribbean-stud-poker.htm</a> （ルール、配当表、基本戦略の紹介。2026年12月2日に確認）</li>
+</ul>
+<p>2026年12月2日に検索した範囲では、日本語で、降りる・レイズの境目と、手札の役別・ペアの数字別・見せ札別の内訳、続けた結果の分布まで厳密に数えたページは見つかりませんでした（網羅的な調査ではありません）。英語の4ページは、ルールと打ち方の紹介が中心で、1,000ハンド後にプラスになる確率や、ペアの数字別の損益は載っていませんでした。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<p>※まとめの数字も、全数計算（2026年12月2日時点）の値です。</p>
+<ul>
+<li>最適に打っても、控除率は5.22%（アンティあたり。賭け金あたり2.56%）です。</li>
+<li>配られる5枚の47.8%は、降りるのが最適です。ワンペアは必ずレイズで、7のペア以上が平均でプラスです。</li>
+<li>A-Kだけの手は、見せ札が手札と同じランクのときだけ、レイズが選べる境目です。</li>
+<li>1,000ハンド後に合計がプラスなのは22.3%で、中央値は−54です。</li>
+</ul>
+<p>次の1アクションは、<a href="/betting/hasan">破産確率の計算機</a>を開いて、仮想の資金が、揺れの大きい賭けでどれだけ早く動くかを確かめることです。</p>
+<p>ほかの確率の記事は、<a href="/betting/video-poker">ビデオポーカーの還元率</a>、<a href="/betting/deuces-wild">デューシズワイルド</a>、<a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>にあります。</p>
+<p>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">カリビアンスタッドポーカーの控除率は？</span><br>米国式の配当で、最適に打つと、アンティあたり5.22%、賭けた金額あたり2.56%です。人の打ち方が最適から外れるほど、上がります（※全数計算、2026年12月2日時点）。</li>
+<li><span class="fq">ペアは、必ずレイズしますか？</span><br>はい。ワンペア以上は、見せ札が何でも、レイズが降りるより期待値が大きくなります。2のペアでも、レイズの平均は−0.85で、降りる−1よりましです。</li>
+<li><span class="fq">A-Kだけの手は、レイズしますか？</span><br>見せ札によります。見せ札が手札のどれかと同じランクのとき（A-K-Q-x-xなら100%）はレイズ、そうでなければ、降りる手が多くあります。A-Kだけの手を全部レイズする打ち方は（※全数計算）、5.68%で、ペア以上だけレイズする打ち方（5.47%）より悪くなります。</li>
+<li><span class="fq">ディーラーが資格を満たさないと、どうなりますか？</span><br>アンティは1対1で払われ、レイズは戻ります。ディーラーの手は（※5枚の全数）、全体の56.32%が資格あり（A-K以上）、43.68%が資格なしです。</li>
+<li><span class="fq">プログレッシブジャックポットの追加賭けは、含めていますか？</span><br>含めていません。追加賭けは、ジャックポットの大きさで配当が変わるため、この記事の厳密な計算の対象外です。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
