@@ -539,6 +539,13 @@ td.hilite{box-shadow:none}
 footer{font-size:.875rem;line-height:1.8}
 footer a{display:inline-block;padding:13px 8px;overflow-wrap:anywhere}
 footer>a{display:inline;padding:0}  /* J1160(K95): 出典注記の地の文の中のリンクまで 13px の余白つき inline-block にしていて、行が間延びし語の途中で行が割れていた。ナビのリンク（span 内）は従来どおり 44px 標的 */
+/*J1153 K95/K96：①出典の長文が中央揃い＋リンクが inline-block で、行が「収／録」のように語の途中で割れ、行頭行末がガタガタ→左揃い・本文中のリンクは inline（縦の当たり判定だけ14px上下）・語中で割らない ②リンク列の区切り「｜」を消し、間隔だけに（行頭に｜が取り残される）*/
+footer{text-align:left;max-width:42em;margin-left:auto;margin-right:auto}
+/*J1153 K95：書籍カードの題名・著者・刊行月の孤立文字（最終行1〜2字）を文節で均等に折る（雀トレの書籍カードと同じ処理）*/
+.books .bt,.books .ba,.books .j18g-rate{text-wrap:balance;word-break:auto-phrase}
+footer a[target=_blank]{display:inline;padding:14px 0;overflow-wrap:normal}
+footer>span{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 6px;text-align:center}
+footer>span a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px!important;margin:0!important}
 nav.sl-tools{overflow:visible}
 nav.sl-tools .sl-tools__list{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 nav.sl-tools a span,nav.sl-tools .sl-tools__cur span{min-width:0;overflow-wrap:anywhere}
@@ -779,14 +786,14 @@ document.addEventListener('click',function(e){
 },true);
 </script>
   <footer>
-    プリフロップ根拠: <a href="https://github.com/AHTOOOXA/poker-charts" target="_blank" rel="noopener">poker-charts（MIT License）</a> 収録の公開チャート（Greenline Poker 2024年版を優先し、無い場面は pekarstas の GGPoker 向けチャート）を、そのまま頻度に直した52種（100bb 6-max・取得日 2026-11-16）に、下記の別出典3種を加えた計55種です。55種×169手＝9,295セルを出典と突合し、食い違い0を確認済みです（2026-11-19）。ミックス表記は50%ずつとして扱います。<strong>HJのオープンにCOが答える場面と、HJのオープンにCO・BTNが3ベットしてHJが4ベットした場面（計3種）</strong>は、上の2出典に無いため、別の公開データ <a href="https://github.com/a-hanamoto/leakproof-preflop-ranges" target="_blank" rel="noopener">Leakproof</a>の6max-100bb-norake 1.0.0（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>・取得日 2026-11-19）の該当3ノードを変換して使っています（変更点：レイズ=レイズ＋オールインの合計、頻度を整数%に丸め）。この3種だけレーキなし・COはオープンにコールしない前提で、ほかの表と計算条件が違います。公開チャートはソルバーの完全な解ではなく、実戦向けに単純化した表です。<br>
+    プリフロップ根拠: <a href="https://github.com/AHTOOOXA/poker-charts" target="_blank" rel="noopener">poker-charts（MIT License）</a> 収録の公開チャート（Greenline Poker 2024年版を優先し、無い場面は pekarstas の GGPoker 向けチャート）を、そのまま頻度に直した52種（100bb 6-max・取得日 2026-11-16）に、下記の別出典3種を加えた計55種です。55種×169手＝9,295セルを出典と突合し、食い違い0を確認済みです（2026-11-19）。ミックス表記は50%ずつとして扱います。<strong>HJのオープンにCOが答える場面と、HJのオープンにCO・BTNが3ベットしてHJが4ベットした場面（計3種）</strong>は、上の2出典に無いため、別の公開データ <a href="https://github.com/a-hanamoto/leakproof-preflop-ranges" target="_blank" rel="noopener">Leakproof</a>の6max-100bb-norake 1.0.0（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>・取得日 2026-11-19）の該当3ノードを変換して使っています（変更点：レイズ=レイズ＋オールインの合計、頻度を整数%に丸め）。この3種だけレーキなし・COはオープンにコールしない前提で、ほかの表と計算条件が違います。公開チャートはソルバーの完全な解ではなく、実戦向けに単純化した表です。<span style="display:block;height:10px" aria-hidden="true"></span>
     ポストフロップ: 相手の推定レンジ（ブラフ含むGTO想定）へのモンテカルロ勝率＋ポットオッズ/MDF/SPR判定に加え、集計ソルバーレポート由来のCB頻度・チェックレイズ/プローブ頻度・バリュー:ブラフ均衡比、書籍理論（ジオメトリックサイジング/マルチウェイ防御/コミットメント）とプロの定石（対人エクスプロイト）で講評。トーナメント15bb以下はナッシュ押し引きチャート（Beasts of Poker転載・アンティあり基準）。300BBモードのチャートは100bb基準の近似。学習用であり完全な最適解ではありません。<br>
     <span style="display:inline-block;margin-top:8px">
       <a href="/betting/" style="color:var(--mint);margin:0 6px;font-weight:700">ベッティングシステム検証室</a>
       <a href="/koei/" style="color:var(--mint);margin:0 6px;font-weight:700">公営競技の資金管理法</a>
     </span><br>
     <span style="display:inline-block;margin-top:4px">
-      <a href="/privacy" style="color:var(--sub);margin:0 6px">プライバシーポリシー</a>｜<a href="/disclaimer" style="color:var(--sub);margin:0 6px">免責事項</a>｜<a href="/about" style="color:var(--sub);margin:0 6px">運営者情報</a>｜<a href="/contact" style="color:var(--sub);margin:0 6px">お問い合わせ</a>
+      <a href="/privacy" style="color:var(--sub);margin:0 6px">プライバシーポリシー</a><a href="/disclaimer" style="color:var(--sub);margin:0 6px">免責事項</a><a href="/about" style="color:var(--sub);margin:0 6px">運営者情報</a><a href="/contact" style="color:var(--sub);margin:0 6px">お問い合わせ</a>
     </span><br>
     <span style="display:inline-block;margin-top:4px">© 2026 GTO Coach — 本サイトは戦略学習ツールであり、賭博行為を推奨するものではありません。</span>
   </footer>

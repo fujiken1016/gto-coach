@@ -148,6 +148,10 @@ footer .links{margin:0 -8px}
   section{padding:56px 0}
   .band{padding:40px 32px}
 }
+/*J1153 K95：表見出し「Cベット合計」が最終行2字の孤立で折れる＝見出しは折り返さない（表は横スクロール）*/
+thead th{white-space:nowrap}
+/*J1153 K95：段落が margin:0 のまま連続し、4つの要点が詰まって1かたまりに見えた（design_sweep「段落間隔が狭い」0px）＝段落間 .8em・図の直後は12px*/
+.wrap>p+p{margin-top:.8em}.wrap>.stats+p{margin-top:12px}
 </style>
 <style id="j936-typo">
 /* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
