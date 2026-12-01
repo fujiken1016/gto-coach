@@ -538,6 +538,7 @@ td.hilite{box-shadow:none}
 .sisters2 a{border:0;background:var(--y-surface-2);border-radius:16px;min-height:56px}
 footer{font-size:.875rem;line-height:1.8}
 footer a{display:inline-block;padding:13px 8px;overflow-wrap:anywhere}
+footer>a{display:inline;padding:0}  /* J1160(K95): 出典注記の地の文の中のリンクまで 13px の余白つき inline-block にしていて、行が間延びし語の途中で行が割れていた。ナビのリンク（span 内）は従来どおり 44px 標的 */
 nav.sl-tools{overflow:visible}
 nav.sl-tools .sl-tools__list{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 nav.sl-tools a span,nav.sl-tools .sl-tools__cur span{min-width:0;overflow-wrap:anywhere}
