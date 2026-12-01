@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d1230">
-<title>ブラックジャックの控除率はルールで0.4%〜2.3%｜6:5・H17・DASを計算</title>
+<title>ブラックジャックの控除率はルールで0.4〜2.3%｜6:5・H17を計算</title>
 <meta name="description" content="ブラックジャックの控除率（ハウスエッジ）を、ルール別に厳密解と乱数で計算。基準0.40%、6:5だと1.76%、最も不利な組合せで2.30%。H17・DASなし・サレンダー・デッキ数の差と、100ハンド後の結果つき。現金は扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/blackjack-edge">
-<meta property="og:title" content="ブラックジャックの控除率はルールで0.4%〜2.3%｜6:5・H17・DASを計算">
+<meta property="og:title" content="ブラックジャックの控除率はルールで0.4〜2.3%｜6:5・H17を計算">
 <meta property="og:image" content="https://shoubu-lab.com/og_blackjack_edge.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ブラックジャックの控除率はルールで0.4%〜2.3%｜6:5・H17・DASを計算","description":"ブラックジャックの控除率（ハウスエッジ）を、ルール別に厳密解と乱数で計算。基準0.40%、6:5だと1.76%、最も不利な組合せで2.30%。H17・DASなし・サレンダー・デッキ数の差と、100ハンド後の結果つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/blackjack-edge","inLanguage":"ja","datePublished":"2026-12-01T20:00:00+09:00","dateModified":"2026-12-01T20:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ブラックジャックの控除率はルールで0.4〜2.3%｜6:5・H17を計算","description":"ブラックジャックの控除率（ハウスエッジ）を、ルール別に厳密解と乱数で計算。基準0.40%、6:5だと1.76%、最も不利な組合せで2.30%。H17・DASなし・サレンダー・デッキ数の差と、100ハンド後の結果つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/blackjack-edge","inLanguage":"ja","datePublished":"2026-12-01T20:00:00+09:00","dateModified":"2026-12-01T20:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ブラックジャックのルール別控除率","item":"https://shoubu-lab.com/betting/blackjack-edge"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -138,6 +138,14 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <h2 id="h-rule">基準にしたルールと、数えた条件</h2>
 <p><b>基準は、Wizard of Oddsの規則別の表（8デッキ・S17・DAS）に近い、6デッキ・S17・3:2・DASありの組合せです。</b>ここから1つずつ変えて、控除率の増減を数えます。</p>
 <div class="tablebox fit"><table><caption>基準にしたルール</caption><thead><tr><th scope="col">項目</th><th scope="col">基準</th></tr></thead><tbody><tr><th scope="row">デッキ数</th><td>6デッキ（ラウンドごとに新しく混ぜる）</td></tr><tr><th scope="row">BJの配当</th><td>3:2（賭け1に対し1.5）</td></tr><tr><th scope="row">ディーラーのソフト17</th><td>スタンド（S17）</td></tr><tr><th scope="row">ダブルダウン（最初の2枚）</th><td>制限なし</td></tr><tr><th scope="row">スプリット後のダブル（DAS）</th><td>可</td></tr><tr><th scope="row">スプリット</th><td>最大4手まで</td></tr><tr><th scope="row">Aのスプリット</th><td>1枚ずつ・再分割なし</td></tr><tr><th scope="row">ディーラーのBJの確認（ピーク）</th><td>先に確認</td></tr><tr><th scope="row">サレンダー</th><td>なし</td></tr></tbody></table></div>
+<div class="notice" style="margin:12px 0"><b>用語</b><br>
+<b>BJ</b>：最初の2枚がA＋10の札で、21になること（ブラックジャック）。<br>
+<b>ソフト17</b>：Aを11と数えた合計17の手。S17はディーラーがここでスタンド、H17はヒットするルールです。<br>
+<b>ホールカード</b>：ディーラーの伏せ札。ピークは、BJかどうかを先に確かめる方式です。<br>
+<b>DAS</b>：スプリット（同じ数字の2枚を2手に分けること）のあとにダブルダウンできるルール。<br>
+<b>レイトサレンダー</b>：ディーラーのBJを確かめたあとに、賭け金の半分を残して降りられるルール。
+</div>
+
 <ul>
 <li><b>ブラックジャックは、21を超えずに、ディーラーより21に近づけるゲームです。</b>最初の2枚がA＋10の札だと、ブラックジャックで、配当は賭け金の1.5倍（3:2）です（※カジノで使われる表記）。</li>
 <li>各ルールの控除率は、そのルールの基本戦略（ヒット・スタンド・ダブル・スプリット・サレンダーの最適な選び方）で打った前提です。ルールが変わるたびに、戦略も作り直しました。</li>
@@ -159,7 +167,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-65">6:5が大きく響く理由</h2>
 <p><b>6:5は、ブラックジャック1回の払戻を、1.5倍から1.2倍に減らします。</b>ブラックジャックが出る確率が高いので、差が積み重なります。</p>
-<figure class="tiles "><div class="tl"><p class="tn">4.75%</p><p class="tt">配られた最初の2枚がブラックジャックの確率（6デッキ・厳密）</p></div><div class="tl"><p class="tn">4.53%</p><p class="tt">そのうち、ディーラーが続かず配当が出る確率</p></div><div class="tl"><p class="tn">+1.36</p><p class="tt">3:2→6:5で増える控除率（ポイント。0.3×上の確率）</p></div><figcaption>6デッキの厳密値です。配られた最初の2枚で、A＋10の札になる確率を、山札から数えました。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">4.75%</p><p class="tt">配られた最初の2枚がブラックジャックの確率（6デッキ・厳密）</p></div><div class="tl"><p class="tn">4.53%</p><p class="tt">そのうち、ディーラーがBJにならず配当が出る確率</p></div><div class="tl"><p class="tn">+1.36</p><p class="tt">3:2→6:5で増える控除率（ポイント。0.3×4.53%）</p></div><figcaption>6デッキの厳密値です。配られた最初の2枚で、A＋10の札になる確率を、山札から数えました。</figcaption></figure>
 <ul>
 <li>最初の2枚がブラックジャックになるのは、6デッキで4.75%、約21ハンドに1回です。</li>
 <li>ディーラーも続くと引き分けなので、配当が出るのは4.53%です。</li>
@@ -175,7 +183,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <div class="tablebox fit"><table style="min-width:0"><caption>ルールの組合せごとの控除率（基本戦略。乱数＝6デッキの実測、厳密＝無限デッキ）</caption><thead><tr><th scope="col">卓の例</th><th scope="col">ルール</th><th scope="col">乱数</th><th scope="col">厳密</th></tr></thead><tbody><tr><th scope="row">好条件の卓</th><td>S17・DAS・レイトサレンダー・Aの再分割・3:2</td><td>0.26%</td><td>0.35%</td></tr><tr><th scope="row">基準</th><td>S17・DAS・3:2</td><td>0.40%</td><td>0.51%</td></tr><tr><th scope="row">H17の卓</th><td>H17・DAS・3:2</td><td>0.61%</td><td>0.73%</td></tr><tr><th scope="row">H17<br>DASなし</th><td>H17・3:2<br>DASなし</td><td>0.75%</td><td>0.87%</td></tr><tr><th scope="row">欧州式</th><td>ホールカードなし・ダブル10と11のみ・3:2</td><td>0.71%</td><td>0.80%</td></tr><tr><th scope="row">6:5（S17）</th><td>S17・DAS・6:5</td><td>1.76%</td><td>1.86%</td></tr><tr><th scope="row">6:5（H17）</th><td>H17・DAS・6:5</td><td>1.97%</td><td>2.08%</td></tr><tr><th scope="row">6:5・H17<br>DASなし</th><td>H17・6:5<br>DASなし</td><td>2.11%</td><td>2.23%</td></tr><tr><th scope="row">最も不利な組合せ</th><td>H17・DASなし・ダブル10と11のみ・6:5</td><td>2.30%</td><td>2.39%</td></tr></tbody></table></div>
 <figure class="fg"><div class="bg2"><p class="bn2">好条件の卓</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:9.95%"></i></span><span class="bv2">0.26%</span></div></div><div class="bg2"><p class="bn2">基準</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:15.42%"></i></span><span class="bv2">0.40%</span></div></div><div class="bg2"><p class="bn2">H17の卓</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:23.34%"></i></span><span class="bv2">0.61%</span></div></div><div class="bg2"><p class="bn2">H17・DASなし</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:28.93%"></i></span><span class="bv2">0.75%</span></div></div><div class="bg2"><p class="bn2">欧州式</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:27.30%"></i></span><span class="bv2">0.71%</span></div></div><div class="bg2"><p class="bn2">6:5（S17）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:67.71%"></i></span><span class="bv2">1.76%</span></div></div><div class="bg2"><p class="bn2">6:5（H17）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:75.64%"></i></span><span class="bv2">1.97%</span></div></div><div class="bg2"><p class="bn2">6:5・H17・DASなし</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:81.23%"></i></span><span class="bv2">2.11%</span></div></div><div class="bg2"><p class="bn2">最も不利な組合せ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:88.41%"></i></span><span class="bv2">2.30%</span></div></div><figcaption>※6デッキの乱数による控除率。棒は2.6%を満点とした長さです。</figcaption></figure>
 <ul>
-<li>好条件の卓（S17・DAS・サレンダー・Aの再分割）は0.26%で、基準より約0.14ポイント低くなります。</li>
+<li>好条件の卓（S17・DAS・サレンダー・Aの再分割）は0.26%で、基準より約0.14ポイント低くなります。そうした卓が実在するとは限りません。</li>
 <li>H17・DASなしの卓は0.75%で、基準の約1.9倍です。</li>
 <li>6:5の卓は、S17でも1.76%で、基準の約4.4倍です。</li>
 <li>ホールカードなしでダブルが10と11だけの欧州式は0.71%です。</li>
@@ -187,7 +195,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <div class="tablebox fit"><table style="min-width:0"><caption>デッキ数ごとの控除率（乱数の実測。無限デッキは厳密解。マイナスは客が有利）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">基準</th><th scope="col">6:5・S17</th><th scope="col">6:5・H17</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td>−0.09%</td><td>1.31%</td><td>1.49%</td></tr><tr><th scope="row">2デッキ</th><td>0.19%</td><td>1.57%</td><td>1.76%</td></tr><tr><th scope="row">4デッキ</th><td>0.37%</td><td>1.73%</td><td>1.93%</td></tr><tr><th scope="row">6デッキ</th><td>0.40%</td><td>1.76%</td><td>1.97%</td></tr><tr><th scope="row">8デッキ</th><td>0.43%</td><td>1.79%</td><td>2.01%</td></tr><tr><th scope="row">無限（厳密）</th><td>0.51%</td><td>1.86%</td><td>2.08%</td></tr></tbody></table></div>
 <figure class="fg"><div class="bg2"><p class="bn2">基準・1デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:12.59%"></i></span><span class="bv2">−0.09%</span></div></div><div class="bg2"><p class="bn2">基準・2デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:43.68%"></i></span><span class="bv2">0.19%</span></div></div><div class="bg2"><p class="bn2">基準・4デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:63.12%"></i></span><span class="bv2">0.37%</span></div></div><div class="bg2"><p class="bn2">基準・6デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:66.76%"></i></span><span class="bv2">0.40%</span></div></div><div class="bg2"><p class="bn2">基準・8デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:70.50%"></i></span><span class="bv2">0.43%</span></div></div><div class="bg2"><p class="bn2">6:5（H17）・1デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:56.21%"></i></span><span class="bv2">1.49%</span></div></div><div class="bg2"><p class="bn2">6:5（H17）・8デッキ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:73.51%"></i></span><span class="bv2">2.01%</span></div></div><figcaption>※デッキ数ごとの控除率。上の5本は基準で、−0.2%から0.7%の幅を満点とした長さです。下の2本は6:5・H17で、−0.2%から2.8%の幅です（別の目盛り）。</figcaption></figure>
 <ul>
-<li>基準で、1デッキは−0.09%（客に有利）、2デッキは0.19%、8デッキは0.43%です。デッキ数が増えるほど、控除率は上がります。マイナスは、客が有利という意味です。</li>
+<li>基準で、1デッキは−0.09%（客に有利）、2デッキは0.19%、8デッキは0.43%です。デッキ数が増えるほど、控除率は上がります。マイナスは、客が有利という意味です。このルールの組合せの卓が、実在するとは限りません。</li>
 <li>6:5・H17では、1デッキでも1.49%で、8デッキの基準より高くなります。</li>
 <li><b>デッキ数だけでは、卓の有利・不利は判断できません。</b>1デッキの卓に6:5が付くことがある、と説明する資料があります（Las Vegas Advisor）。3:2の6デッキと、6:5の1デッキを比べると、前者のほうが低い控除率です。</li>
 </ul>
@@ -220,8 +228,8 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <ul>
 <li>基本戦略は、手の合計とディーラーの札で決める表です。カードカウンティングのように、残りの札の中身で打ち方を変える戦略は含みません。</li>
 <li>6デッキなどの乱数は、毎ラウンド新しく混ぜた山札です。実際の卓は、途中で混ぜるので、カットカードの位置による違いは含みません。</li>
-<li>ルールが変わっても、スプリットのあとの再分割の判断は、最初の分割の表で決めました。厳密解は、その場で最良を選びます。この差は、0.01ポイント程度と見ています。</li>
-<li>1・2デッキの乱数は、無限デッキの戦略表で打っています。そのデッキ数に最適化した表なら、控除率はもう少し低くなります。Wizard of Oddsの差（8デッキとの差：1デッキ0.48・2デッキ0.19）と比べて、当方は1デッキで約0.04、2デッキで約0.05大きく出ました。</li>
+<li>ルールが変わっても、スプリットのあとの再分割の判断は、最初の分割の表で決めました。厳密解は、その場で最良を選ぶため、この違いが結果にどれだけ響くかは、確かめていません。</li>
+<li>1・2デッキの乱数は、無限デッキの戦略表で打っています。Wizard of Oddsの差（8デッキとの差：1デッキ0.48・2デッキ0.19）と比べて、当方は1デッキで約0.04、2デッキで約0.05大きく出ました。原因は確かめていません。</li>
 <li>サイドベット（保険のほかの賭け）や、フリーベット、スパニッシュ21などの変則ルールは含みません。</li>
 <li>日本国内で遊べるオンラインのゲームや、実際の店の卓のルールを紹介するものではありません。</li>
 <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>平均はマイナスで、勝てる打ち方や、賭け金の増やし方はありません。</li>
@@ -241,7 +249,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p><b>Wizard of Oddsのappendix 4の9組と、この記事の乱数を並べました。</b>2026年12月1日に開いた表の値です。</p>
 <figure class="tiles "><div class="tl"><p class="tn">9組</p><p class="tt">Wizard of Oddsの表と比べたルールの組</p></div><div class="tl"><p class="tn">0.007〜0.035</p><p class="tt">値そのものの差（ポイント。当方が低い）</p></div><div class="tl"><p class="tn">0.014</p><p class="tt">増減どうしの差の最大（ポイント）</p></div><figcaption>2026年12月1日に開いたWizard of Oddsのappendix 4の値との比較です。</figcaption></figure>
 <div class="tablebox fit"><table style="min-width:0"><caption>Wizard of Odds（WoO）の表と、この記事の乱数の比較（ポイント）</caption><thead><tr><th scope="col">ルール</th><th scope="col">WoO</th><th scope="col">乱数</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">6デッキ・S17・DASあり・サレンダーあり・Aの再分割あり</th><td>0.281%</td><td>0.259%</td><td>−0.022</td></tr><tr><th scope="row">6デッキ・S17・DASなし・サレンダーなし・Aの再分割なし</th><td>0.573%</td><td>0.543%</td><td>−0.030</td></tr><tr><th scope="row">6デッキ・H17・DASあり・サレンダーあり・Aの再分割あり</th><td>0.473%</td><td>0.452%</td><td>−0.021</td></tr><tr><th scope="row">6デッキ・H17・DASあり・サレンダーなし・Aの再分割なし</th><td>0.628%</td><td>0.607%</td><td>−0.021</td></tr><tr><th scope="row">6デッキ・H17・DASなし・サレンダーなし・Aの再分割なし</th><td>0.787%</td><td>0.752%</td><td>−0.035</td></tr><tr><th scope="row">6デッキ・H17・DASなし・サレンダーあり・Aの再分割なし</th><td>0.699%</td><td>0.666%</td><td>−0.033</td></tr><tr><th scope="row">6デッキ・H17・DASなし・サレンダーなし・Aの再分割あり</th><td>0.717%</td><td>0.684%</td><td>−0.033</td></tr><tr><th scope="row">8デッキ・H17・DASなし・サレンダーなし・Aの再分割なし</th><td>0.812%</td><td>0.795%</td><td>−0.017</td></tr><tr><th scope="row">2デッキ・H17・DASあり・サレンダーなし・Aの再分割なし</th><td>0.398%</td><td>0.391%</td><td>−0.007</td></tr></tbody></table></div>
-<p>表の値そのものは0.01〜0.035ポイントずれていますが、ルールを変えたときの増減は、よく重なります。</p>
+<p>表の値そのものは0.007〜0.035ポイントずれていますが、ルールを変えたときの増減は、よく重なります。</p>
 <div class="tablebox fit"><table style="min-width:0"><caption>Wizard of Odds（WoO）の表から計算した増減と、この記事の乱数の増減（ポイント）</caption><thead><tr><th scope="col">ルールの変更</th><th scope="col">WoO</th><th scope="col">乱数</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">S17→H17<br>（DASなし）</th><td>+0.214</td><td>+0.209</td><td>−0.005</td></tr><tr><th scope="row">S17→H17（DAS・サレンダー等あり）</th><td>+0.192</td><td>+0.193</td><td>+0.001</td></tr><tr><th scope="row">DASあり→なし（H17）</th><td>+0.159</td><td>+0.145</td><td>−0.014</td></tr><tr><th scope="row">サレンダー付き（H17・DASなし）</th><td>−0.088</td><td>−0.087</td><td>+0.001</td></tr><tr><th scope="row">Aの再分割付き（H17・DASなし）</th><td>−0.070</td><td>−0.068</td><td>+0.002</td></tr></tbody></table></div>
 <p>※Wizard of Oddsの値は、客の期待値の符号を逆にした控除率です。当方の値は、9組すべてで、0.007〜0.035ポイント低くなりました。</p>
 <p>Wizard of Oddsの表は「カットカードを使う卓」の値と書かれていて、当方は毎ラウンド全部を混ぜ直しています。差の一因の可能性はありますが、確かめていません。ルールを変えたときの増減は、最大0.014ポイントの差で重なりました（上の2つ目の表）。</p>
@@ -263,7 +271,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 </ul>
 <p>次の1アクションは、<a href="https://bj.shoubu-lab.com/articles/basic-strategy">ベーシックストラテジー表の解説</a>を開いて、ルールごとの表の違いを確かめることです。</p>
 <p>ほかの確率の記事は、<a href="/betting/baccarat">バカラの確率</a>、<a href="/betting/video-poker">ビデオポーカーの還元率</a>にあります。</p>
-<p>20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+<p>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
 
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
