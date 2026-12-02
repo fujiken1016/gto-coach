@@ -105,7 +105,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 赤黒（配当1:1）の控除率は、ヨーロピアンが2.70%、アメリカンが5.26%、ゼロが出たとき半分戻るフレンチのラ・パルタージュが1.35%です。<b>100回賭けた終わりに合計がプラスなのは、ヨーロピアンで35.5%、アメリカンで26.5%、ラ・パルタージュで43.7%</b>です。数字は、全部の場合を数えた厳密な値です。
 </div>
 
-<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<details class="toc" id="toc"><summary>目次（9項目）</summary><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-rule">ルールの違いと控除率</a></li>
 <li><a href="#h-prison">アン・プリゾンが1.35〜1.39%と書かれる理由</a></li>
@@ -115,7 +115,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li><a href="#h-how">計算方法と、確かめたこと</a></li>
 <li><a href="#h-src">参考にした資料</a></li>
 <li><a href="#h-end">まとめと次の一歩</a></li>
-</ol></nav>
+</ol></details>
 
 
 <h2 id="h-concl">先に結論です。</h2>
@@ -129,7 +129,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">ルールの違いと控除率</h2>
 <p><b>赤黒で負けるのは、ゼロ（アメリカンはゼロと00）が出たときの扱いが違うだけです。</b>ほかの数字の勝ち負けは、どのルールでも同じです。</p>
-<div class="tablebox"><table><caption>赤黒など配当1:1の賭けの控除率（1回あたり・厳密）</caption><thead><tr><th scope="col">ルール</th><th scope="col">ゼロ（00）が出たとき</th><th scope="col">勝つ確率</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">ヨーロピアン（ゼロ1つ）</th><td>賭け金は没収</td><td>18/37（48.65%）</td><td>2.70%</td></tr><tr><th scope="row">アメリカン（ゼロと00）</th><td>賭け金は没収</td><td>18/38（47.37%）</td><td>5.26%</td></tr><tr><th scope="row">フレンチ：ラ・パルタージュ</th><td>賭け金の半分が戻る</td><td>18/37（48.65%）</td><td>1.35%</td></tr><tr><th scope="row">フレンチ：アン・プリゾン</th><td>賭け金は牢屋に入り、次の1回で決まる</td><td>18/37（48.65%）</td><td>1.35〜1.39%（流儀による）</td></tr></tbody></table></div>
+<div class="tablebox kv"><table><caption>赤黒など配当1:1の賭けの控除率（1回あたり・厳密）</caption><thead><tr><th scope="col">ルール</th><th scope="col">ゼロ（00）が出たとき</th><th scope="col">勝つ確率</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">ヨーロピアン（ゼロ1つ）</th><td data-label="ゼロ（00）が出たとき">賭け金は没収</td><td data-label="勝つ確率">18/37（48.65%）</td><td data-label="控除率">2.70%</td></tr><tr><th scope="row">アメリカン（ゼロと00）</th><td data-label="ゼロ（00）が出たとき">賭け金は没収</td><td data-label="勝つ確率">18/38（47.37%）</td><td data-label="控除率">5.26%</td></tr><tr><th scope="row">フレンチ：ラ・パルタージュ</th><td data-label="ゼロ（00）が出たとき">賭け金の半分が戻る</td><td data-label="勝つ確率">18/37（48.65%）</td><td data-label="控除率">1.35%</td></tr><tr><th scope="row">フレンチ：アン・プリゾン</th><td data-label="ゼロ（00）が出たとき">賭け金は牢屋に入り、次の1回で決まる</td><td data-label="勝つ確率">18/37（48.65%）</td><td data-label="控除率">1.35〜1.39%（流儀による）</td></tr></tbody></table></div>
 <p>※控除率＝−（勝つ確率×1＋色が外れる確率×(−1)＋ゼロの確率×ゼロの収支）。ヨーロピアンは、18/37−18/37−1/37＝−1/37です（ゼロの収支は−1）。</p>
 <figure class="fg"><div class="bg2"><p class="bn2">アメリカン</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:87.72%"></i></span><span class="bv2">5.26%</span></div></div><div class="bg2"><p class="bn2">ヨーロピアン</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:45.05%"></i></span><span class="bv2">2.70%</span></div></div><div class="bg2"><p class="bn2">アン・プリゾン（流儀による）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:22.52%"></i></span><span class="bv2">1.35〜1.39%</span></div></div><div class="bg2"><p class="bn2">ラ・パルタージュ</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:22.52%"></i></span><span class="bv2">1.35%</span></div></div><figcaption>※バーは控除率6%を満点とした長さ。アメリカンは、ラ・パルタージュの約3.9倍です。</figcaption></figure>
 <ul>
@@ -140,7 +140,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-prison">アン・プリゾンが1.35〜1.39%と書かれる理由</h2>
 <p><b>アン・プリゾンは、牢屋に入った賭け金に、また「ゼロ」が出たときの決まりで、控除率が1.3514%か1.3879%になります。</b>解説によって「1.35〜1.39%」と幅のある数字が書かれるのは、この決まりの違いが理由です。</p>
-<div class="tablebox"><table><caption>アン・プリゾンの2つの流儀（賭け金が牢屋に入ったあとの次の1回で、ゼロがもう一度出たとき）</caption><thead><tr><th scope="col">流儀</th><th scope="col">牢屋で、またゼロが出たら</th><th scope="col">牢屋の賭け金の期待値</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">A：牢屋のまま続く</th><td>賭け金は牢屋にとどまり、次の回へ</td><td>−18/36＝−0.5単位</td><td>1.3514%</td></tr><tr><th scope="row">B：賭け金を失う</th><td>賭け金は没収</td><td>−19/37≒−0.5135単位</td><td>1.3879%</td></tr></tbody></table></div>
+<div class="tablebox kv"><table><caption>アン・プリゾンの2つの流儀（賭け金が牢屋に入ったあとの次の1回で、ゼロがもう一度出たとき）</caption><thead><tr><th scope="col">流儀</th><th scope="col">牢屋で、またゼロが出たら</th><th scope="col">牢屋の賭け金の期待値</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">A：牢屋のまま続く</th><td data-label="牢屋で、またゼロが出たら">賭け金は牢屋にとどまり、次の回へ</td><td data-label="牢屋の賭け金の期待値">−18/36＝−0.5単位</td><td data-label="控除率">1.3514%</td></tr><tr><th scope="row">B：賭け金を失う</th><td data-label="牢屋で、またゼロが出たら">賭け金は没収</td><td data-label="牢屋の賭け金の期待値">−19/37≒−0.5135単位</td><td data-label="控除率">1.3879%</td></tr></tbody></table></div>
 <ol>
 <li>ゼロが出ると、赤黒の賭け金は牢屋に入ります。賭け金は、次の1回まで動かしません。</li>
 <li>次の1回で、賭けた色が出れば賭け金が戻り（収支0）、別の色が出れば没収されます（収支−1）。</li>
@@ -164,7 +164,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <h2 id="h-zero">ゼロはどれくらい出るか</h2>
 <p><b>ヨーロピアンで、100回のうちゼロが出るのは平均2.7回で、1回も出ない確率は6.5%です。</b>控除率の正体は、このゼロです。</p>
 <figure class="tiles t2"><div class="tl"><p class="tn">2.7回</p><p class="tt">100回のうち、ゼロが出る平均の回数（ヨーロピアン）</p></div><div class="tl"><p class="tn">6.5%</p><p class="tt">100回で、ゼロが1回も出ない確率（ヨーロピアン）</p></div><figcaption>※ゼロは1/37の確率で出ます。100回に1回ではなく、約37回に1回です。</figcaption></figure>
-<div class="tablebox"><table><caption>ゼロ（アメリカンはゼロと00）が出る回数</caption><thead><tr><th scope="col">ルール</th><th scope="col">1回の確率</th><th scope="col">100回での平均</th><th scope="col">100回で1回も出ない確率</th><th scope="col">500回で1回も出ない確率</th></tr></thead><tbody><tr><th scope="row">ヨーロピアン</th><td>2.70%</td><td>2.7回</td><td>6.5%</td><td>0.000%</td></tr><tr><th scope="row">アメリカン</th><td>5.26%</td><td>5.3回</td><td>0.4%</td><td>0.0000%</td></tr></tbody></table></div>
+<div class="tablebox kv"><table><caption>ゼロ（アメリカンはゼロと00）が出る回数</caption><thead><tr><th scope="col">ルール</th><th scope="col">1回の確率</th><th scope="col">100回での平均</th><th scope="col">100回で1回も出ない確率</th><th scope="col">500回で1回も出ない確率</th></tr></thead><tbody><tr><th scope="row">ヨーロピアン</th><td data-label="1回の確率">2.70%</td><td data-label="100回での平均">2.7回</td><td data-label="100回で1回も出ない確率">6.5%</td><td data-label="500回で1回も出ない確率">0.000%</td></tr><tr><th scope="row">アメリカン</th><td data-label="1回の確率">5.26%</td><td data-label="100回での平均">5.3回</td><td data-label="100回で1回も出ない確率">0.4%</td><td data-label="500回で1回も出ない確率">0.0000%</td></tr></tbody></table></div>
 <p>※1回も出ない確率＝(36/37)の100乗など。アメリカンは、ゼロと00の2つを合わせて数えました。</p>
 <ul>
 <li>ゼロは、1/37＝2.70%の確率で出ます。約37回に1回です。</li>

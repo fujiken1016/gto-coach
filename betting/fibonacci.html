@@ -96,7 +96,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 その「粘れる」がどれくらいで、<b>資金が尽きる確率は何%なのか</b>を、ヨーロピアンルーレットの赤黒で厳密に計算して確かめます。
 </div>
 
-<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<details class="toc" id="toc"><summary>目次（14項目）</summary><ol>
 <li><a href="#h-concl">先に結論です。</a></li>
 <li><a href="#h-rule">ルールと1セッションの流れ</a></li>
 <li><a href="#h-streak">連敗時の賭け額と、取り返せる範囲</a></li>
@@ -111,7 +111,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li><a href="#h-limit">計算の限界</a></li>
 <li><a href="#h-faq">よくある質問</a></li>
 <li><a href="#h-end">まとめと次の一歩</a></li>
-</ol></nav>
+</ol></details>
 
 <h2 id="h-concl">先に結論です。</h2>
 <ul>
@@ -135,7 +135,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 </ul>
 <p>このルールは、海外の解説の1つ（casino.org、2026年11月23日に確認）の「負けたら1つ進む・勝ったら2つ戻る」と同じです。戻し方や終わり方を変えた別のルールもあるため、この記事の数字は、上のルールの場合だけです。</p>
 <p>流れの例です。収支は、その時点までの合計の利益です。</p>
-<div class="tablebox"><table><caption>例A：負け5回のあと、勝ち4回</caption><thead><tr><th scope="col">回</th><th scope="col">賭け額</th><th scope="col">結果</th><th scope="col">収支</th><th scope="col">次の賭け額</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>負け</td><td>−1</td><td>1</td></tr><tr><td>2</td><td>1</td><td>負け</td><td>−2</td><td>2</td></tr><tr><td>3</td><td>2</td><td>負け</td><td>−4</td><td>3</td></tr><tr><td>4</td><td>3</td><td>負け</td><td>−7</td><td>5</td></tr><tr><td>5</td><td>5</td><td>負け</td><td>−12</td><td>8</td></tr><tr><td>6</td><td>8</td><td>勝ち</td><td>−4</td><td>3</td></tr><tr><td>7</td><td>3</td><td>勝ち</td><td>−1</td><td>1</td></tr><tr><td>8</td><td>1</td><td>勝ち</td><td>0</td><td>1</td></tr><tr><td>9</td><td>1</td><td>勝ち</td><td>+1</td><td>1</td></tr></tbody></table></div><div class="tablebox"><table><caption>例B：負け・負け・勝ち・負け・勝ち・勝ち</caption><thead><tr><th scope="col">回</th><th scope="col">賭け額</th><th scope="col">結果</th><th scope="col">収支</th><th scope="col">次の賭け額</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>負け</td><td>−1</td><td>1</td></tr><tr><td>2</td><td>1</td><td>負け</td><td>−2</td><td>2</td></tr><tr><td>3</td><td>2</td><td>勝ち</td><td>0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>負け</td><td>−1</td><td>1</td></tr><tr><td>5</td><td>1</td><td>勝ち</td><td>0</td><td>1</td></tr><tr><td>6</td><td>1</td><td>勝ち</td><td>+1</td><td>1</td></tr></tbody></table></div>
+<div class="tablebox kv"><table><caption>例A：負け5回のあと、勝ち4回</caption><thead><tr><th scope="col">回</th><th scope="col">賭け額</th><th scope="col">結果</th><th scope="col">収支</th><th scope="col">次の賭け額</th></tr></thead><tbody><tr><td>1</td><td data-label="賭け額">1</td><td data-label="結果">負け</td><td data-label="収支">−1</td><td data-label="次の賭け額">1</td></tr><tr><td>2</td><td data-label="賭け額">1</td><td data-label="結果">負け</td><td data-label="収支">−2</td><td data-label="次の賭け額">2</td></tr><tr><td>3</td><td data-label="賭け額">2</td><td data-label="結果">負け</td><td data-label="収支">−4</td><td data-label="次の賭け額">3</td></tr><tr><td>4</td><td data-label="賭け額">3</td><td data-label="結果">負け</td><td data-label="収支">−7</td><td data-label="次の賭け額">5</td></tr><tr><td>5</td><td data-label="賭け額">5</td><td data-label="結果">負け</td><td data-label="収支">−12</td><td data-label="次の賭け額">8</td></tr><tr><td>6</td><td data-label="賭け額">8</td><td data-label="結果">勝ち</td><td data-label="収支">−4</td><td data-label="次の賭け額">3</td></tr><tr><td>7</td><td data-label="賭け額">3</td><td data-label="結果">勝ち</td><td data-label="収支">−1</td><td data-label="次の賭け額">1</td></tr><tr><td>8</td><td data-label="賭け額">1</td><td data-label="結果">勝ち</td><td data-label="収支">0</td><td data-label="次の賭け額">1</td></tr><tr><td>9</td><td data-label="賭け額">1</td><td data-label="結果">勝ち</td><td data-label="収支">+1</td><td data-label="次の賭け額">1</td></tr></tbody></table></div><div class="tablebox kv"><table><caption>例B：負け・負け・勝ち・負け・勝ち・勝ち</caption><thead><tr><th scope="col">回</th><th scope="col">賭け額</th><th scope="col">結果</th><th scope="col">収支</th><th scope="col">次の賭け額</th></tr></thead><tbody><tr><td>1</td><td data-label="賭け額">1</td><td data-label="結果">負け</td><td data-label="収支">−1</td><td data-label="次の賭け額">1</td></tr><tr><td>2</td><td data-label="賭け額">1</td><td data-label="結果">負け</td><td data-label="収支">−2</td><td data-label="次の賭け額">2</td></tr><tr><td>3</td><td data-label="賭け額">2</td><td data-label="結果">勝ち</td><td data-label="収支">0</td><td data-label="次の賭け額">1</td></tr><tr><td>4</td><td data-label="賭け額">1</td><td data-label="結果">負け</td><td data-label="収支">−1</td><td data-label="次の賭け額">1</td></tr><tr><td>5</td><td data-label="賭け額">1</td><td data-label="結果">勝ち</td><td data-label="収支">0</td><td data-label="次の賭け額">1</td></tr><tr><td>6</td><td data-label="賭け額">1</td><td data-label="結果">勝ち</td><td data-label="収支">+1</td><td data-label="次の賭け額">1</td></tr></tbody></table></div>
 <p>例Aは、負けが5回続いたあと、賭け額8の勝ちで−4まで戻し、3、1、1と勝って、+1になったところまでの流れです（目標が+10なら、ここからさらに続きます）。<b>負けが続いたあとは、1回勝っても元に戻りません。</b>数列を2つずつ戻りながら、4回勝ってようやく+1です。</p>
 <h2 id="h-streak">連敗時の賭け額と、取り返せる範囲</h2>
 <p>連敗が続いたときの賭け額と、その賭けに勝ったあとの収支です（数列の最初から連敗した場合）。</p>

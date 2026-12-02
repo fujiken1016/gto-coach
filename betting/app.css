@@ -206,3 +206,30 @@ p,li,.lead,.notice,.warn{overflow-wrap:break-word;word-break:auto-phrase;text-wr
 
 /* J921: 数字ボックスの孤立文字を防ぐ（文節で折り返し・行長を均等に） */
 .stat .l,.stat .v{word-break:auto-phrase;text-wrap:balance;}
+
+/* J1185(K96): 目次を畳んで置く（10〜14項目が常時展開で先頭を約700〜1000px占めていた。手本＝マイベスト/Wizard of Odds の「On this page」。J1177 の edge/koei/hall と同型）。HTML は <details class="toc"> に */
+details.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;margin:14px 0;padding:0}
+details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:700;font-size:16px;color:#fff}
+details.toc>summary::-webkit-details-marker{display:none}
+details.toc>summary::after{content:"＋";color:var(--cyan);font-size:20px;line-height:1}
+details.toc[open]>summary::after{content:"－"}
+details.toc ol{margin:0 14px 10px 34px}
+details.toc li{margin:0}
+details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;font-size:15px}
+/* J1185(K96): スマホ(≤560px)の3〜5列表は「行＝1枚のカード」（列見出しは data-label で各値の左に出す）。表のままだと右の列が枠からはみ出し、見出しが「1ハンドの期…」と切れていた（手本＝マイベスト/@cosme のランキング行は1行＝1カード） */
+@media(max-width:560px){
+  .bt2 .tablebox.kv::before{display:none}
+  .bt2 .tablebox.kv{overflow:hidden;background:var(--panel)}
+  .bt2 .tablebox.kv table{display:block;min-width:0}
+  .bt2 .tablebox.kv caption{display:block;text-align:left;padding:10px 14px 4px}
+  .bt2 .tablebox.kv thead{display:none}
+  .bt2 .tablebox.kv tbody{display:block}
+  .bt2 .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #202a52}
+  .bt2 .tablebox.kv tr:last-child{border-bottom:0}
+  .bt2 .tablebox.kv tbody tr>*{display:block;padding:0;border:0;background:transparent;text-align:left;white-space:normal}
+  .bt2 .tablebox.kv tbody tr>:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:6px}
+  .bt2 .tablebox.kv tbody td[data-label]{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:1.5}
+  .bt2 .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#8b96c9);font-size:14px;flex:0 1 55%}
+  .bt2 .tablebox.kv tbody td[data-label]{text-align:right}
+  .bt2 .tablebox.kv tbody td[data-label]::before{text-align:left}
+}
