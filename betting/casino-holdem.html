@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>カジノホールデムの控除率は2.16%：降りる18%の手まで全数で数えた</title>
+<meta name="description" content="カジノホールデム（アンティ・コール）の控除率を、配当表4種で全数計算。配当表3は2.1576%（賭けた金額あたり0.82%）。降りる18.0%の手、期待値が−1ちょうどの手、100・1,000ハンドの分布、出典の食い違いまで。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/casino-holdem">
+<meta property="og:title" content="カジノホールデムの控除率は2.16%：降りる18%の手まで全数で数えた">
+<meta property="og:image" content="https://shoubu-lab.com/og_casino_holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_casino_holdem.jpg">
+<meta property="og:description" content="カジノホールデム（アンティ・コール）の控除率を、配当表4種で全数計算。配当表3は2.1576%（賭けた金額あたり0.82%）。降りる18.0%の手、期待値が−1ちょうどの手、100・1,000ハンドの分布、出典の食い違いまで。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/casino-holdem">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カジノホールデムの控除率は2.16%：降りる18%の手まで全数で数えた","description":"カジノホールデム（アンティ・コール）の控除率を、配当表4種で全数計算。配当表3は2.1576%（賭けた金額あたり0.82%）。降りる18.0%の手、期待値が−1ちょうどの手、100・1,000ハンドの分布、出典の食い違いまで。","mainEntityOfPage":"https://shoubu-lab.com/betting/casino-holdem","inLanguage":"ja","datePublished":"2026-12-02T16:00:00+09:00","dateModified":"2026-12-02T16:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"カジノホールデムの控除率","item":"https://shoubu-lab.com/betting/casino-holdem"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/casino-holdem 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}.bt2 .hm{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;margin:10px 0 6px;font-size:14px;line-height:1;font-variant-numeric:tabular-nums}.bt2 .hm span{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:3px;color:#fff}.bt2 .hm .h{color:var(--sub);font-weight:700;background:none}.bt2 .hmk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--sub);margin:4px 0 8px}.bt2 .hmk i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}@media(max-width:420px){.bt2 .hm{gap:1px}.bt2 .hm span{min-height:24px}}.bt2 .dfs{margin:14px 0}.bt2 .df{background:var(--panel2);border-radius:14px;padding:12px 14px;margin:0 0 10px}.bt2 .df p{margin:0 0 6px;font-size:15px;line-height:1.7}.bt2 .df p.dfr{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:0 10px}.bt2 .df p:last-of-type{margin-bottom:0}.bt2 .dft{font-size:16px!important;font-weight:700;color:var(--cyan)}.bt2 .dfl{color:var(--sub);font-size:14px}.bt2 .dfs figcaption{color:var(--sub);font-size:14px;line-height:1.7}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ カジノホールデムの控除率</div>
+<h1>カジノホールデムの控除率は2.16%：降りる18%の手まで全数で数えた</h1>
+<figure class="eye"><img src="/betting/img/hold-1024.webp" srcset="/betting/img/hold-640.webp 640w, /betting/img/hold-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（緑のフェルトの卓に積まれた、無地の青緑色と赤茶色のチップ）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p>成人向けの確率の解説です。<b>Wizard of Oddsの配当表3（ロイヤル100・SF20・フォーカード10）で、最適に打つと控除率は2.1576%です。</b>これはアンティ1に対する損失で、アンティとコール（2倍）を合わせた賭け金に対しては0.8173%になります。</p>
+<p>配当表4種のそれぞれで、フロップ22,100通り×手札1,176通り×残りの全部1,070,190通りを数えました。結果15項目の組合せ数は、Wizard of Oddsの表と整数まで一致しました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2.1576%</p><p class="tt">アンティ1あたりの控除率（配当表3・最適）</p></div><div class="tl"><p class="tn">0.8173%</p><p class="tt">賭けた金額あたりの控除率（同じ損失・分母だけ違う）</p></div><div class="tl"><p class="tn">18.01%</p><p class="tt">フロップを見て降りる割合（最適）</p></div><figcaption>※全数計算（2026年12月2日時点）。降りる割合は期待値がちょうど等しい手をコール側に数えた値。</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（14項目）</summary><ol>
+<li><a href="#h-rule">ルールと配当表4種</a></li>
+<li><a href="#h-edge">控除率は2.16%</a></li>
+<li><a href="#h-res">結果の内訳</a></li>
+<li><a href="#h-fold">降りる18%の手</a></li>
+<li><a href="#h-fold2">5枚の形と手札の高さ</a></li>
+<li><a href="#h-simple">単純な打ち方との差</a></li>
+<li><a href="#h-den">分母の取り方</a></li>
+<li><a href="#h-ses">100・1,000ハンド後の分布</a></li>
+<li><a href="#h-diff">食い違いとルールの版</a></li>
+<li><a href="#h-aa">AAボーナスの控除率</a></li>
+<li><a href="#h-how">前提と計算方法</a></li>
+<li><a href="#h-chk">表・乱数との突合</a></li>
+<li><a href="#h-src">参考資料</a></li>
+<li><a href="#h-end">まとめ</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">ルールと、配当表4種の違い</h2>
+<p><b>カジノホールデムは、フロップを見てから降りるか決める、ディーラーとの1対1です。</b>賭けるのは、先に出すアンティと、フロップ後のコール（アンティの2倍）の2つです。</p>
+<ol>
+<li>アンティを賭け、プレイヤーとディーラーに2枚ずつ配る。共通札のフロップが3枚開く。</li>
+<li>降りる（アンティを失う）か、アンティの2倍のコールを足す。</li>
+<li>共通札が2枚開き、ディーラーの2枚も開く。それぞれ7枚から最強の5枚で比べる。</li>
+<li>ディーラーは、4のペア以上で成立。不成立なら、アンティは配当表どおり払われ、コールは戻る。</li>
+<li>成立して自分が勝てば、アンティは配当表どおり、コールは1倍。負ければ両方を失い、引き分けは両方戻る。</li>
+</ol>
+<div class="tablebox fit nokv"><table style="min-width:0"><caption>※アンティに対する倍率（Wizard of Oddsの4つの配当表）。コールは、勝てばどの表でも1倍。WoOは、表3が最もよく使われていると書いています</caption><thead><tr><th scope="col">役</th><th scope="col">表1</th><th scope="col">表2</th><th scope="col">表3</th><th scope="col">表4</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>20</td><td>25</td><td>100</td><td>100</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>20</td><td>25</td><td>20</td><td>49</td></tr><tr><th scope="row">フォーカード</th><td>10</td><td>12</td><td>10</td><td>17</td></tr><tr><th scope="row">フルハウス</th><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><th scope="row">フラッシュ</th><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope="row">ストレート以下</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>ここで使うのは、Wizard of Oddsの4つの配当表です。違いはロイヤル・SF・フォーカードの倍率だけで、フルハウス3・フラッシュ2・ストレート以下1は共通です。</p>
+
+<h2 id="h-edge">控除率は2.16%：配当表4種を数え直した</h2>
+<p><b>最適に打ったときの控除率は、表1が2.4039%、表2が1.9566%、表3が2.1576%、表4が0.3511%です。</b>Wikipediaの「2%を少し下回る〜2.5%前後」は、表1〜3の範囲に入ります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">配当表1</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:92.46%"></i></span><span class="bv2">2.40%</span></div></div><div class="bg2"><p class="bn2">配当表2</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:75.25%"></i></span><span class="bv2">1.96%</span></div></div><div class="bg2"><p class="bn2">配当表3</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:82.99%"></i></span><span class="bv2">2.16%</span></div></div><div class="bg2"><p class="bn2">配当表4</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:13.50%"></i></span><span class="bv2">0.35%</span></div></div><figcaption>※アンティあたりの控除率（最適に打つ）。棒は2.6%を満点とした長さです。表4は、アンティ1に対して0.35%まで下がります。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※アンティ1に対する損失と、賭けた金額（アンティ＋コール）に対する損失。どの表でも、各表で最適に打ち直した値</caption><thead><tr><th scope="col">配当表</th><th scope="col">控除率（アンティあたり）</th><th scope="col">賭けた金額あたり</th><th scope="col">降りる割合</th><th scope="col">WoOの記載</th></tr></thead><tbody><tr><th scope="row">表1</th><td data-label="控除率（アンティあたり）">2.4039%</td><td data-label="賭けた金額あたり">0.9106%</td><td data-label="降りる割合">18.01%</td><td data-label="WoOの記載">2.40%（表3の打ち方での概算）</td></tr><tr><th scope="row">表2</th><td data-label="控除率（アンティあたり）">1.9566%</td><td data-label="賭けた金額あたり">0.7411%</td><td data-label="降りる割合">17.99%</td><td data-label="WoOの記載">1.96%（同）</td></tr><tr><th scope="row">表3</th><td data-label="控除率（アンティあたり）">2.1576%</td><td data-label="賭けた金額あたり">0.8173%</td><td data-label="降りる割合">18.01%</td><td data-label="WoOの記載">2.16%</td></tr><tr><th scope="row">表4</th><td data-label="控除率（アンティあたり）">0.3511%</td><td data-label="賭けた金額あたり">0.1329%</td><td data-label="降りる割合">17.92%</td><td data-label="WoOの記載">0.35%</td></tr></tbody></table></div>
+<ul>
+<li>Wizard of Oddsは、全数の計算に約1か月かかるため、表3と表4だけを全数で数え、表1・表2は「表3の打ち方のまま」の概算にしています。この記事では、4表それぞれで、手ごとに打ち方を選び直しました。</li>
+<li>表4が0.35%まで低いのは、ロイヤルが100・SFが49・フォーカードが17と、まれな役が厚いためです。WoOは、この表を使うオンラインのゲームが、純勝ちに10%の手数料をかけると書いています。</li>
+<li>表3と表4の違いは、SFが20か49か、フォーカードが10か17かだけです。これだけで、控除率は1.81%ポイント動きます。</li>
+</ul>
+
+<h2 id="h-res">お金はどこで動くか：結果の内訳（表3）</h2>
+<p><b>全体の18.0%で降り、31.8%で3を失い、27.2%で勝ち、20.6%はディーラーが不成立で、アンティだけが払われます。</b>引き分けは2.4%です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">降りる（アンティを失う）</p><div class="br2"><span class="bl2">−1</span><span class="bt2x"><i style="width:45.02%"></i></span><span class="bv2">18.01%</span></div></div><div class="bg2"><p class="bn2">負け（アンティとコールを失う）</p><div class="br2"><span class="bl2">−3</span><span class="bt2x"><i style="width:79.45%"></i></span><span class="bv2">31.78%</span></div></div><div class="bg2"><p class="bn2">引き分け（全部戻る）</p><div class="br2"><span class="bl2">0</span><span class="bt2x"><i style="width:6.10%"></i></span><span class="bv2">2.44%</span></div></div><div class="bg2"><p class="bn2">ディーラー不成立（アンティだけ勝つ）</p><div class="br2"><span class="bl2">＋配当</span><span class="bt2x"><i style="width:51.39%"></i></span><span class="bv2">20.55%</span></div></div><div class="bg2"><p class="bn2">勝ち（アンティとコールが勝つ）</p><div class="br2"><span class="bl2">＋配当＋1</span><span class="bt2x"><i style="width:68.04%"></i></span><span class="bv2">27.21%</span></div></div><figcaption>※最適に打つ配当表3の、全27.8兆通りの結果の割合。棒は40%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit nokv"><table><caption>※結果ごとの、アンティ1に対する払戻・確率・平均への寄与（配当表3・最適）。合計は−0.0216（損失率2.1576%）</caption><thead><tr><th scope="col">結果</th><th scope="col">確率</th><th scope="col">寄与</th></tr></thead><tbody><tr><th scope="row">降りる（−1）</th><td>18.01%</td><td>−0.1801</td></tr><tr><th scope="row">負け（−3）</th><td>31.78%</td><td>−0.9535</td></tr><tr><th scope="row">引き分け（0）</th><td>2.44%</td><td>0</td></tr><tr><th scope="row">ディーラー不成立（アンティ配当のみ）</th><td>20.55%</td><td>+0.2149</td></tr><tr><th scope="row">勝ち（アンティ配当＋コール1倍）</th><td>27.21%</td><td>+0.8971</td></tr><tr><th scope="row">合計</th><td>100%</td><td>−0.0216</td></tr></tbody></table></div>
+<ul>
+<li>ディーラーが不成立になるのは、配った全部の24.2%です（降りるかどうかに関係しない、ディーラーだけの確率）。上の表の20.6%は、そのうちコールした手のぶんで、降りた手のぶんは「降りる」に入っています。不成立のとき、コールは戻ります。</li>
+<li>損失の大半は、負けの3（寄与−0.953）と、降りるときのアンティ（−0.180）から生まれます。勝ちの寄与（+0.897）と不成立の寄与（+0.215）が、それをほぼ打ち消し、差し引きの損失が2.16%になります。</li>
+</ul>
+
+<h2 id="h-fold">降りるのは18%：どの手を降りるか</h2>
+<p><b>手札2枚だけで見ると、Aを持つ手はほとんど降りません。</b>降りる割合が高いのは、低い数字の、違うスートの手です。</p>
+<figure class="fg"><div class="hm" role="img" aria-label="手札2枚の組み合わせ（13×13）ごとの、降りる割合（%）。Aを含む手はほとんど降りず、低い数字のオフスートほど降りる割合が高く、7と2のオフスートで約62%です"><span class="h"></span><span class="h">A</span><span class="h">K</span><span class="h">Q</span><span class="h">J</span><span class="h">10</span><span class="h">9</span><span class="h">8</span><span class="h">7</span><span class="h">6</span><span class="h">5</span><span class="h">4</span><span class="h">3</span><span class="h">2</span><span class="h">A</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(30,38,79)">1</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(33,38,78)">2</span><span class="h">K</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(30,38,79)">1</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(33,38,78)">2</span><span style="background:rgb(35,38,77)">3</span><span style="background:rgb(40,39,76)">4</span><span style="background:rgb(42,39,76)">5</span><span class="h">Q</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(33,38,78)">2</span><span style="background:rgb(34,38,78)">2</span><span style="background:rgb(34,38,78)">2</span><span style="background:rgb(36,39,77)">3</span><span style="background:rgb(40,39,76)">4</span><span style="background:rgb(51,40,73)">9</span><span style="background:rgb(58,40,71)">11</span><span class="h">J</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(34,38,77)">2</span><span style="background:rgb(35,38,77)">3</span><span style="background:rgb(34,38,77)">2</span><span style="background:rgb(34,38,78)">2</span><span style="background:rgb(36,39,77)">3</span><span style="background:rgb(38,39,76)">4</span><span style="background:rgb(49,39,74)">8</span><span style="background:rgb(72,41,68)">16</span><span style="background:rgb(79,41,66)">19</span><span class="h">10</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(35,38,77)">3</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(40,39,76)">5</span><span style="background:rgb(40,39,76)">4</span><span style="background:rgb(42,39,75)">5</span><span style="background:rgb(48,39,74)">7</span><span style="background:rgb(61,40,71)">12</span><span style="background:rgb(70,41,68)">16</span><span style="background:rgb(98,43,62)">26</span><span style="background:rgb(109,43,59)">30</span><span class="h">9</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(35,38,77)">3</span><span style="background:rgb(41,39,76)">5</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(57,40,72)">11</span><span style="background:rgb(64,40,70)">13</span><span style="background:rgb(75,41,67)">17</span><span style="background:rgb(86,42,64)">22</span><span style="background:rgb(111,44,58)">31</span><span style="background:rgb(139,45,51)">41</span><span style="background:rgb(146,46,49)">44</span><span class="h">8</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(33,38,78)">2</span><span style="background:rgb(41,39,76)">5</span><span style="background:rgb(65,41,70)">14</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(80,42,66)">19</span><span style="background:rgb(95,42,62)">25</span><span style="background:rgb(109,44,59)">30</span><span style="background:rgb(125,45,55)">36</span><span style="background:rgb(159,47,46)">49</span><span style="background:rgb(167,47,44)">52</span><span class="h">7</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(42,39,75)">5</span><span style="background:rgb(78,41,66)">19</span><span style="background:rgb(106,43,59)">29</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(109,43,59)">30</span><span style="background:rgb(120,44,56)">34</span><span style="background:rgb(134,45,52)">40</span><span style="background:rgb(160,47,46)">49</span><span style="background:rgb(172,48,43)">53</span><span class="h">6</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(30,38,79)">1</span><span style="background:rgb(32,38,78)">2</span><span style="background:rgb(33,38,78)">2</span><span style="background:rgb(49,39,74)">8</span><span style="background:rgb(95,43,62)">25</span><span style="background:rgb(125,45,55)">36</span><span style="background:rgb(133,45,53)">39</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(126,45,54)">36</span><span style="background:rgb(138,45,51)">41</span><span style="background:rgb(153,46,48)">46</span><span style="background:rgb(162,47,46)">50</span><span class="h">5</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(35,38,77)">2</span><span style="background:rgb(37,39,77)">3</span><span style="background:rgb(71,41,68)">16</span><span style="background:rgb(111,44,58)">31</span><span style="background:rgb(139,46,51)">41</span><span style="background:rgb(144,46,50)">43</span><span style="background:rgb(146,46,49)">44</span><span style="background:rgb(28,38,79)">0</span><span style="background:rgb(133,45,53)">39</span><span style="background:rgb(146,46,50)">44</span><span style="background:rgb(155,47,47)">47</span><span class="h">4</span><span style="background:rgb(29,38,79)">1</span><span style="background:rgb(34,38,77)">2</span><span style="background:rgb(40,39,76)">4</span><span style="background:rgb(50,40,73)">8</span><span style="background:rgb(83,42,65)">21</span><span style="background:rgb(145,46,50)">43</span><span style="background:rgb(156,47,47)">47</span><span style="background:rgb(159,47,46)">49</span><span style="background:rgb(157,47,47)">48</span><span style="background:rgb(151,46,48)">46</span><span style="background:rgb(29,38,79)">0</span><span style="background:rgb(150,46,48)">45</span><span style="background:rgb(158,47,46)">48</span><span class="h">3</span><span style="background:rgb(31,38,78)">1</span><span style="background:rgb(41,39,76)">5</span><span style="background:rgb(57,40,72)">11</span><span style="background:rgb(86,42,64)">22</span><span style="background:rgb(131,45,53)">38</span><span style="background:rgb(170,48,43)">53</span><span style="background:rgb(176,48,42)">60</span><span style="background:rgb(176,48,42)">57</span><span style="background:rgb(172,48,43)">54</span><span style="background:rgb(166,47,44)">51</span><span style="background:rgb(174,48,43)">54</span><span style="background:rgb(32,38,78)">1</span><span style="background:rgb(169,48,44)">52</span><span class="h">2</span><span style="background:rgb(32,38,78)">2</span><span style="background:rgb(45,39,75)">6</span><span style="background:rgb(67,41,69)">15</span><span style="background:rgb(97,43,62)">26</span><span style="background:rgb(140,46,51)">42</span><span style="background:rgb(176,48,42)">55</span><span style="background:rgb(176,48,42)">61</span><span style="background:rgb(176,48,42)">62</span><span style="background:rgb(176,48,42)">58</span><span style="background:rgb(176,48,42)">56</span><span style="background:rgb(176,48,42)">58</span><span style="background:rgb(176,48,42)">62</span><span style="background:rgb(34,38,77)">2</span></div><div class="hmk"><span><i style="background:rgb(28,38,79)"></i>0%</span><span><i style="background:rgb(95,43,62)"></i>25%</span><span><i style="background:rgb(176,48,42)"></i>55%以上</span></div><figcaption>※手札2枚のとき、降りる割合（％、配当表3・最適）。行が高いほうの札、列が低いほうの札。右上は同じスート、左下は違うスート、対角線はペアです。全フロップを平均した値です。</figcaption></figure>
+<div class="tablebox fit nokv"><table><caption>※手札2枚ごとの、降りる割合と、フロップを見て最適に打ったときの1回の平均損益（アンティ1に対する倍率、配当表3）</caption><thead><tr><th scope="col">手札</th><th scope="col">降りる割合</th><th scope="col">平均損益</th></tr></thead><tbody><tr><th scope="row">A♠A♥（ポケットエース）</th><td>0.0%</td><td>+1.898</td></tr><tr><th scope="row">A♠K♠（同スート）</th><td>0.1%</td><td>+0.795</td></tr><tr><th scope="row">K♠Q♥（違うスート）</th><td>0.2%</td><td>+0.450</td></tr><tr><th scope="row">7♠7♥（ポケット7）</th><td>0.0%</td><td>+0.737</td></tr><tr><th scope="row">9♠8♠（同スート）</th><td>10.6%</td><td>+0.085</td></tr><tr><th scope="row">2♠2♥（ポケット2）</th><td>2.4%</td><td>−0.080</td></tr><tr><th scope="row">7♠2♥（違うスート）</th><td>62.3%</td><td>−0.557</td></tr></tbody></table></div>
+<ul>
+<li>ポケットエース（A♠A♥）は、フロップを見て最適に打つと、平均で+1.90です。ポケット2（2♠2♥）でも、2.4%は降ります。</li>
+<li>同スート4枚（フラッシュまであと1枚）の手は、全数で1通りも降りません。連続4枚の見込みがある手は、降りる手の4.7%にとどまります。</li>
+</ul>
+
+<h2 id="h-fold2">降りる手は、5枚の形と手札の高さで決まる</h2>
+<p><b>降りる手の80%は、フロップを足しても5枚に何もない手で、20%は、低いペアの手です。</b>スリーカード以上で降りるのは、降りる手の0.1%未満です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">5枚に何もない手（50.1%）</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:95.57%"></i></span><span class="bv2">28.7%</span></div></div><div class="bg2"><p class="bn2">1ペアの手（42.3%）</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:28.58%"></i></span><span class="bv2">8.6%</span></div></div><div class="bg2"><p class="bn2">2ペア以上の手（7.6%）</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:0.71%"></i></span><span class="bv2">0.21%</span></div></div><figcaption>※手札2枚とフロップ3枚の5枚の形ごとの、降りる割合（配当表3・最適）。棒は30%を満点とした長さです。2ペア以上は、ほとんど降りません。</figcaption></figure>
+<p>5枚に何もない手に限ると、手札の高いほうの札で、降りる割合は大きく変わります。</p>
+<div class="tablebox fit nokv"><table><caption>※5枚（手札＋フロップ）に何もない手（全体の50.1%）だけを、手札の高いほうの札で分けた。「手の割合」は、その役なしの手の中での割合、「降りる割合」は配当表3・最適で降りる割合</caption><thead><tr><th scope="col">高いほうの札</th><th scope="col">手の割合</th><th scope="col">降りる割合</th></tr></thead><tbody><tr><th scope="row">A</th><td>7.7%</td><td>0.6%</td></tr><tr><th scope="row">K</th><td>7.1%</td><td>2.9%</td></tr><tr><th scope="row">Q</th><td>6.4%</td><td>7.3%</td></tr><tr><th scope="row">J</th><td>5.8%</td><td>13.4%</td></tr><tr><th scope="row">10</th><td>5.1%</td><td>25.8%</td></tr><tr><th scope="row">9</th><td>4.5%</td><td>48.1%</td></tr><tr><th scope="row">8</th><td>3.8%</td><td>62.3%</td></tr><tr><th scope="row">7以下</th><td>9.6%</td><td>72.9%</td></tr></tbody></table></div>
+<p>この表の「9」の行で、降りる割合が約48%と、ほぼ半々になります。1つの境目で線を引ける手はなく、フロップの3枚との組合せで決まります。</p>
+<p><b>期待値がちょうど−1の手が、2種類だけありました。</b>1つは、手札7♥9♠でフロップ2♣Q♦A♥のとき。もう1つは、手札が3のペアでフロップ9♣J♣A♣のときです。コールしても降りても、アンティ1に対する期待値が−1と、整数で同じです。</p>
+
+<h2 id="h-simple">ふつうの打ち方でどれだけ損か</h2>
+<p><b>いつもコールすると、控除率は7.90%です。</b>降りる手を12%ほど絞る単純な規則を足すと、4.27%まで下がりました。最適は2.16%です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">いつもコール</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:98.75%"></i></span><span class="bv2">7.90%</span></div></div><div class="bg2"><p class="bn2">単純な規則</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:53.41%"></i></span><span class="bv2">4.27%</span></div></div><div class="bg2"><p class="bn2">最適</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:26.97%"></i></span><span class="bv2">2.16%</span></div></div><figcaption>※アンティあたりの控除率。棒は8%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※フロップを見て、降りるかコールするかを決める規則ごとの控除率（配当表3・アンティあたり）。2番目は、筆者が決めた規則を39通り試した中で最小の値</caption><thead><tr><th scope="col">規則</th><th scope="col">降りる割合</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">いつもコールする</th><td data-label="降りる割合">0%</td><td data-label="控除率">7.90%</td></tr><tr><th scope="row">5枚に役がなく、手札の高いほうが9以下で、同スート4枚・連続4枚の見込みもなければ降りる</th><td data-label="降りる割合">12.5%</td><td data-label="控除率">4.27%</td></tr><tr><th scope="row">期待値が最大になる選択（最適）</th><td data-label="降りる割合">18.0%</td><td data-label="控除率">2.16%</td></tr></tbody></table></div>
+<ul>
+<li>手札の高いほうの札の線を2〜Aまで、同スート4枚・連続4枚の扱いを3通りで、計39通りの規則を試しました。表の2番目が、その中の最小です。</li>
+<li>最適との差は約2.1%ポイントで、最適に近づけるには、5枚の形の細かい違いを見分ける必要があります。</li>
+<li>この表は、確率の仕組みを確かめるための比較で、損を減らす打ち方を勧めるものではありません。</li>
+</ul>
+
+<h2 id="h-den">分母の取り方：アンティあたりか、賭けた金額あたりか</h2>
+<p><b>同じ損失でも、分母がアンティなら2.16%、賭けた金額なら0.82%です。</b>降りるときはアンティ1だけ、コールを足すときは3を賭けるため、平均の賭け金は2.6398になります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2.1576%</p><p class="tt">アンティ1あたり（WoOの2.16%はこの分母）</p></div><div class="tl"><p class="tn">0.8173%</p><p class="tt">賭けた金額あたり（アンティ＋コールの平均は2.6398）</p></div><div class="tl"><p class="tn">81.99%</p><p class="tt">コールを足す割合（足さないとアンティ1だけ）</p></div><figcaption>損失は同じ（アンティ1に対して−0.0216）で、割る分母が違うだけです。</figcaption></figure>
+<p>Wizard of Oddsが示す2.16%は、アンティあたりです。Wikipediaは「賭け1回あたり」と書いているため、そのまま読むと、賭けた金額あたりの値と取り違えます。分母が書かれていない控除率は、ほかのゲームの数字と並べられません。</p>
+
+<h2 id="h-ses">100・1,000ハンド後の分布</h2>
+<p><b>1ハンドの標準偏差は2.61（アンティ1が単位）で、平均の−0.0216より、はるかに大きい値です。</b>だから、100ハンドや1,000ハンドの結果は、控除率ではなく、揺れでほぼ決まります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">45.3%</p><p class="tt">100ハンドで、損益が0を超える確率（0ちょうどを含めると46.8%）</p></div><div class="tl"><p class="tn">39.0%</p><p class="tt">1,000ハンドで、損益が0を超える確率</p></div><div class="tl"><p class="tn">−22</p><p class="tt">1,000ハンドの損益の中央値（平均は−21.6）</p></div><figcaption>単位はアンティ1です。平均が−21.6でも、中央値が−22に近く、標準偏差の82.6が大きいため、1,000ハンドでも4割近くは0を超えます。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※回数ごとの合計損益の分布（アンティ1を単位・配当表3・最適・厳密な畳み込み）。1ハンドの標準偏差は2.61</caption><thead><tr><th scope="col">回数</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">0を超える確率</th><th scope="col">25%〜75%の範囲</th><th scope="col">5%〜95%の範囲</th></tr></thead><tbody><tr><th scope="row">10ハンド</th><td data-label="平均">−0.2</td><td data-label="標準偏差">8.3</td><td data-label="0を超える確率">44.8%</td><td data-label="25%〜75%の範囲">−6〜5</td><td data-label="5%〜95%の範囲">−14〜13</td></tr><tr><th scope="row">100ハンド</th><td data-label="平均">−2.2</td><td data-label="標準偏差">26.1</td><td data-label="0を超える確率">45.3%</td><td data-label="25%〜75%の範囲">−20〜15</td><td data-label="5%〜95%の範囲">−44〜41</td></tr><tr><th scope="row">1,000ハンド</th><td data-label="平均">−21.6</td><td data-label="標準偏差">82.6</td><td data-label="0を超える確率">39.0%</td><td data-label="25%〜75%の範囲">−77〜33</td><td data-label="5%〜95%の範囲">−156〜116</td></tr></tbody></table></div>
+<ul>
+<li>10ハンドでは、0を超える確率が44.8%、0ちょうどを含めると51.4%です。0ちょうどで終わる確率が6.6%あるためです。</li>
+<li>1,000ハンドでも、5%〜95%の範囲は−156〜116と、平均の−21.6より広く揺れます。</li>
+</ul>
+<p>確率は、1ハンドの結果の分布（払戻14通り）を、倍精度のFFTで畳み込んだ値です。2ハンドの分布は、整数の直積と、差が10の−16乗の桁で一致しました。乱数のセッションは作っていません。</p>
+
+<h2 id="h-diff">公開数字との食い違いと、ルールの版の差</h2>
+<p><b>食い違い・版の差が6件ありました。</b>多くは、分母や、不成立のときのコールの扱いの書き方の違いです。</p>
+<figure class="dfs"><div class="df"><p class="dft">PokerNewsの同じページ</p><p class="dfr"><span class="dfl">食い違い</span>本文は「ディーラーが不成立ならコールは戻る」。一覧表の1つのセルは「不成立でも自分が負けていればコールを失う」</p><p class="dfr"><span class="dfl">この記事</span>表の通りに数えて最適に打ち直すと、控除率は7.25%（コールは73.7%）。本文の書き方（コールは戻る）が、WoO・Wikipedia・Pagatと同じなので、これを採用</p></div><div class="df"><p class="dft">Wikipedia</p><p class="dfr"><span class="dfl">食い違い</span>2.16%を「賭け1回あたり」と定義するが、この数字はアンティあたり</p><p class="dfr"><span class="dfl">この記事</span>賭けた金額あたりでは0.82%。分母を書かない控除率は比べられない</p></div><div class="df"><p class="dft">Wizard of Odds：表1・表2</p><p class="dfr"><span class="dfl">食い違い</span>表3の打ち方のままの概算（2.40%・1.96%）で、実際は「それ以下か同じ」と書く</p><p class="dfr"><span class="dfl">この記事</span>各表で打ち直した値は2.4039%・1.9566%。表3の打ち方のままだと1.9567%（表2）で、概算の丸めは正しい</p></div><div class="df"><p class="dft">Wizard of Odds：表3と表4の組合せ数</p><p class="dfr"><span class="dfl">食い違い</span>表3は期待値がちょうど−1の手をコール、表4は降りる側に数えた整数と、すべての行が一致する</p><p class="dfr"><span class="dfl">この記事</span>期待値が同じ手なので、控除率は動かない（フロップと手札の組が、表3で36通りぶん・表4で24通りぶん）。降りる割合は18.0093%と18.0094%の違い</p></div><div class="df"><p class="dft">Realtimeの「Caribbean Hold'Em」（WoOの注意書き）</p><p class="dfr"><span class="dfl">食い違い</span>ディーラー不成立のとき、アンティが配当表でなく1倍</p><p class="dfr"><span class="dfl">この記事</span>配当表3のまま、不成立でアンティ1倍にすると3.09%（打ち直し）。出典側の規則は未確認</p></div><div class="df"><p class="dft">ネバダ州ゲーミング委員会の規則書（ライブ版）</p><p class="dfr"><span class="dfl">食い違い</span>ディーラーの成立条件が書かれていない。AAボーナスはコールしないと払われない</p><p class="dfr"><span class="dfl">この記事</span>この記事の数字が、そのライブ版に当てはまるかは未確認（成立条件が書かれていないため）。AAの「コール必須」は計算していない</p></div><figcaption>※数字・ルールの食い違いと、この記事での扱い（出典はこの記事の末尾）</figcaption></figure>
+<p>この記事の方法で数えて確かめたものと、出典の記述を確かめきれなかったものを分けて書きました。2026年12月2日に検索した範囲では、日本語で、配当表別の控除率と、降りる手の全数まで数えたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-aa">AAボーナス（サイドベット）の控除率</h2>
+<p><b>AAボーナスは、手札2枚とフロップ3枚の5枚が、Aのペア以上なら払われる追加の賭けです。</b>配当表3種の控除率は、6.40%・6.26%・2.97%でした。</p>
+<figure class="tiles "><div class="tl"><p class="tn">3.25%</p><p class="tt">Aのペア（84,480通り）</p></div><div class="tl"><p class="tn">4.75%</p><p class="tt">ツーペア（123,552通り）</p></div><div class="tl"><p class="tn">2.11%</p><p class="tt">スリーカード（54,912通り）</p></div><figcaption>※手札2枚とフロップ3枚の5枚の全2,598,960通りを数えた値。組合せ数はWizard of Oddsの表と同じです。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※AAボーナス（手札2枚とフロップの5枚が、Aのペア以上なら払われる追加の賭け）。2,598,960通りを全部数えた控除率。上位4役は、ロイヤル・SF・フォーカード・フルハウスの倍率。スリーカードは表3だけ8、ほかは7。ツーペアとAのペアは7。Wizard of Oddsの記載は6.40%・6.26%・2.97%</caption><thead><tr><th scope="col">配当表</th><th scope="col">上位4役</th><th scope="col">フラッシュ</th><th scope="col">ストレート</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">表1</th><td data-label="上位4役">25・25・25・25</td><td data-label="フラッシュ">25</td><td data-label="ストレート">7</td><td data-label="控除率">6.4023%</td></tr><tr><th scope="row">表2</th><td data-label="上位4役">100・50・40・30</td><td data-label="フラッシュ">20</td><td data-label="ストレート">7</td><td data-label="控除率">6.2583%</td></tr><tr><th scope="row">表3</th><td data-label="上位4役">100・50・40・30</td><td data-label="フラッシュ">20</td><td data-label="ストレート">10</td><td data-label="控除率">2.9681%</td></tr></tbody></table></div>
+<ul>
+<li>表1・表2のAAボーナスの控除率（6%台）は、メインの賭け（2%台）の約3倍です。表3は、ストレート10・スリーカード8と厚く、2.97%です。</li>
+</ul>
+
+<h2 id="h-how">前提と計算方法</h2>
+<p><b>この記事は、Wizard of Oddsの版のルールと配当表で、最適に打つ、という条件の計算です。</b>実在する店の営業を保証するものではありません。</p>
+<div class="tablebox fit txt"><table><caption>※この計算に含めたものと、含めないもの</caption><thead><tr><th scope="col">項目</th><th scope="col">この記事での扱い</th></tr></thead><tbody><tr><th scope="row">ルール</th><td>Wizard of Oddsの版（2枚ずつ・フロップ後に降りるか2倍のコール・ディーラーは4のペア以上で成立・不成立ならコールは戻る）</td></tr><tr><th scope="row">配当表</th><td>WoOの4種。店ごとの違いは含めない</td></tr><tr><th scope="row">打ち方</th><td>各手（フロップ22,100×手札1,176通り）で、期待値が最大の選択を取る。同値の選び方は2通りで確認</td></tr><tr><th scope="row">カード</th><td>52枚を毎回シャッフル。他のプレイヤーの札は見えない前提で、1人対ディーラーで数える</td></tr><tr><th scope="row">サイドベット</th><td>AAボーナスだけ。プログレッシブ・Casino Razzは含めない</td></tr><tr><th scope="row">実在の店</th><td>営業や配当を保証しない。ライブ版の規則（ネバダ州の規則書）は成立条件が未確認</td></tr></tbody></table></div>
+<ul>
+<li>人間の打ち方が最適とずれるほど、控除率は上がります（単純な規則で4.27%）。</li>
+<li>控除率がプラスである以上、続けるほど、平均では損失が積み上がります。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>損をなくす打ち方も、勝てる配当表も、案内しません。</li>
+</ul>
+
+<p>方法Aは、全数計算です。フロップ22,100通りを、スートの入れ替えで同じになる1,755クラスにまとめ、それぞれで、手札1,176通り×ターン・リバー1,081通り×ディーラー990通りを数えました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">214組</p><p class="tt">別実装で、1,070,190通りずつ直接数え直した（手札＋フロップ）の数。不一致0</p></div><div class="tl"><p class="tn">15項目</p><p class="tt">Wizard of Oddsの配当表3の結果の組合せ数と、整数まで一致</p></div><div class="tl"><p class="tn">2.3倍</p><p class="tt">乱数2.2億ハンドで、厳密な確率からのずれの最大（標準誤差の倍数）</p></div><figcaption>3つの確認（全数A・別実装B・乱数）はそれぞれ独立に作っています。</figcaption></figure>
+<ol>
+<li>共通札5枚ごとに、残り47枚から作れる2枚の手1,081通りの順位を並べ替え、二分探索で「自分より弱い・同じ・強い」ディーラーの数を、札が重なる手を除いて数えました（包除原理）。1つの（手札・フロップ）で、1,070,190通りになります。</li>
+<li>7枚の評価器は、全133,784,560通りの7枚で、役の数が既知の値（ロイヤル4,324・SF37,260・フォーカード224,848・フルハウス3,473,184・フラッシュ4,047,644・ストレート6,180,020・スリーカード6,461,620・ツーペア31,433,400・ペア58,627,800・役なし23,294,460）と一致するのを確かめました。</li>
+<li>方法Bは、評価器も数え方も別に作りました。5枚の並べ替え方式で、7枚から5枚を取る21通りを全部試し、ターン・リバーとディーラーを素朴な4重ループで直接数えます。（手札・フロップ）214組（無作為150、同値・降りる境目・各役の最多を含む）で、15個の数が全部一致しました。</li>
+<li>Wizard of Oddsの配当表3と4の結果の組合せ数15項目は、整数まで一致しました。表3は、期待値が同じ手をコール側、表4は降りる側に数えたときです。</li>
+<li>乱数は、実際に9枚を配り、決断は全数Aの表から引き、勝敗は方法Bの評価器で決めました。2.25億ハンドで、平均の損益のずれは標準誤差の1.8倍でした。</li>
+</ol>
+
+<h2 id="h-chk">Wizard of Oddsの表・乱数との突合の結果</h2>
+<p><b>結果15項目の組合せ数は、Wizard of Oddsの表と差0で一致し、乱数の割合は、厳密な確率から標準誤差の2.3倍以内でした。</b></p>
+<div class="tablebox fit nokv cmp"><table><caption>※結果15項目の組合せ数（配当表3・最適。期待値が同じ手はコール側）。「勝ち」はディーラーが成立して勝ち（アンティ配当＋コール1倍）、「不成立」はディーラーが不成立（アンティ配当のみ）。Wizard of Oddsの表と、15項目とも整数まで一致（差0）。全体は27,813,810,024,000通り</caption><thead><tr><th scope="col">結果</th><th scope="col">払戻</th><th scope="col">組合せ数</th></tr></thead><tbody><tr><th scope="row">ロイヤル・勝ち</th><td>102</td><td>736,259,040</td></tr><tr><th scope="row">ロイヤル・不成立</th><td>100</td><td>119,892,960</td></tr><tr><th scope="row">SF・勝ち</th><td>22</td><td>6,001,122,284</td></tr><tr><th scope="row">SF・不成立</th><td>20</td><td>1,089,672,828</td></tr><tr><th scope="row">フォーカード・勝ち</th><td>12</td><td>41,419,896,552</td></tr><tr><th scope="row">フォーカード・不成立</th><td>10</td><td>909,499,320</td></tr><tr><th scope="row">フルハウス・勝ち</th><td>5</td><td>589,505,037,660</td></tr><tr><th scope="row">フルハウス・不成立</th><td>3</td><td>24,601,676,832</td></tr><tr><th scope="row">フラッシュ・勝ち</th><td>4</td><td>505,131,419,580</td></tr><tr><th scope="row">フラッシュ・不成立</th><td>2</td><td>168,883,536,432</td></tr><tr><th scope="row">ストレート以下・勝ち</th><td>3</td><td>6,426,670,016,572</td></tr><tr><th scope="row">ストレート以下・不成立</th><td>1</td><td>5,521,376,219,148</td></tr><tr><th scope="row">引き分け</th><td>0</td><td>678,596,916,580</td></tr><tr><th scope="row">降りる</th><td>−1</td><td>5,009,067,102,600</td></tr><tr><th scope="row">負け</th><td>−3</td><td>8,839,701,755,612</td></tr></tbody></table></div>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※乱数（2.25億ハンド）と厳密な確率の比較（配当表3・最適）。標準誤差に対するずれ（z値）</caption><thead><tr><th scope="col">結果（払戻）</th><th scope="col">厳密な確率</th><th scope="col">乱数の割合</th><th scope="col">z値</th></tr></thead><tbody><tr><th scope="row">+3（ストレート以下で勝ち）</th><td data-label="厳密な確率">23.1945%</td><td data-label="乱数の割合">23.1954%</td><td data-label="z値">0.32</td></tr><tr><th scope="row">−3（負け）</th><td data-label="厳密な確率">31.7817%</td><td data-label="乱数の割合">31.7777%</td><td data-label="z値">−1.28</td></tr><tr><th scope="row">−1（降りる）</th><td data-label="厳密な確率">18.0093%</td><td data-label="乱数の割合">18.0071%</td><td data-label="z値">−0.84</td></tr><tr><th scope="row">+1（不成立・ストレート以下）</th><td data-label="厳密な確率">19.8512%</td><td data-label="乱数の割合">19.8534%</td><td data-label="z値">0.81</td></tr><tr><th scope="row">0（引き分け）</th><td data-label="厳密な確率">2.4398%</td><td data-label="乱数の割合">2.4413%</td><td data-label="z値">1.51</td></tr><tr><th scope="row">+5（フルハウスで勝ち）</th><td data-label="厳密な確率">2.1195%</td><td data-label="乱数の割合">2.1217%</td><td data-label="z値">2.34</td></tr></tbody></table></div>
+<p>※乱数と厳密値の比較は、表にない結果を含む全部（払戻の値が14通り）で、最大でも標準誤差の2.3倍でした。2倍を超えたのは1件（表の＋5）です。14個を同時に見れば、1個くらいは2倍を超えるのが普通の範囲です。ロイヤルで勝つ結果は、2.25億ハンドで5956回ほど出るはずのところ、5992回でした。</p>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Casino Hold 'em」<a href="https://wizardofodds.com/games/casino-hold-em/">https://wizardofodds.com/games/casino-hold-em/</a> （ルール・配当表4種・表3と表4の結果の組合せ数・AAボーナスの3表。最終更新2026年8月3日。2026年12月2日に確認）</li>
+<li>Wikipedia「Casino hold 'em」<a href="https://en.wikipedia.org/wiki/Casino_hold_%27em">https://en.wikipedia.org/wiki/Casino_hold_%27em</a> （ルール・2.16%・降りる割合18%。2026年12月2日に確認）</li>
+<li>Pagat「Casino games based on Texas Hold'em」<a href="https://pagat.com/banking/holdem.html">https://pagat.com/banking/holdem.html</a> （ルールと、考案者の紹介。2026年12月2日に確認）</li>
+<li>PokerNews「Casino Hold'em」<a href="https://www.pokernews.com/casino/casino-holdem.htm">https://www.pokernews.com/casino/casino-holdem.htm</a> （ルールと、コールの扱いの食い違い。2026年12月2日に確認）</li>
+<li>ネバダ州ゲーミング委員会「Casino Hold'em Rules of Play」<a href="https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/divisions/enforcement/Rules-of-Play/Casino%20Hold%27em%20Rules%20of%20Play.pdf">https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/divisions/enforcement/Rules-of-Play/Casino%20Hold%27em%20Rules%20of%20Play.pdf</a> （ライブ版の規則書。配当表3と、AAボーナスの表。2026年12月2日に確認）</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.1576%</p><p class="tt">表3の控除率（アンティあたり）</p></div><div class="tl"><p class="tn">0.8173%</p><p class="tt">賭けた金額あたり</p></div><div class="tl"><p class="tn">18.01%</p><p class="tt">降りる割合</p></div><figcaption>※まとめの数字も、全数計算（2026年12月2日時点）の値です。</figcaption></figure>
+<ul>
+<li>配当表4種の控除率は、2.40%・1.96%・2.16%・0.35%で、どれも1つの数字ではなく、配当表で決まります。</li>
+<li>2.16%はアンティあたりで、賭けた金額あたりでは0.82%です。分母を書かない数字は比べられません。</li>
+<li>降りる手は18.0%で、Aを持つ手はほとんど降りません。</li>
+<li>100ハンドの損益は、控除率でなく揺れで決まり、0を超えるのは45%です。</li>
+</ul>
+<p>次の1アクションは、ほかの決断のあるポーカー系と並べることです。<a href="/betting/three-card-poker">スリーカードポーカー</a>・<a href="/betting/let-it-ride">レットイットライド</a>・<a href="/betting/caribbean-stud">カリビアンスタッド</a>と見比べると、決断で控除率がどう変わるかが分かります。連敗の長さは<a href="/betting/renpai">連敗確率の計算機</a>、仮想の資金が尽きるまでの回数は<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。サイドベットの数え方は<a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>にもあります。</p>
+<p>日本国内からのオンラインカジノ等での賭博は、年齢にかかわらず賭博罪に問われ得ます。20歳未満の方に向けたページでもありません。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">カジノホールデムの控除率は？</span><br>配当表で決まります。Wizard of Oddsの表3（ロイヤル100・SF20・フォーカード10）で最適に打つと、アンティあたり2.1576%です。表1は2.40%、表2は1.96%、表4は0.35%です（※全数計算、2026年12月2日時点）。</li>
+<li><span class="fq">2.16%は、賭けた金額に対する割合ですか？</span><br>いいえ、アンティ1に対する割合です。アンティとコールを合わせた賭け金に対しては0.82%です。詳しくは「分母の取り方」の節にあります。</li>
+<li><span class="fq">最適に打つと、何%の手で降りますか？</span><br>配当表3で18.0%です。手札にAがあれば、ほとんど降りません。</li>
+<li><span class="fq">ディーラーが不成立になったら、どうなりますか？</span><br>アンティは配当表どおり払われ、コールは戻ります（Wizard of Odds・Wikipedia・Pagat）。配った全部の24.2%で、ディーラーは不成立です。</li>
+<li><span class="fq">100ハンド続けると、損益はどうなりますか？</span><br>平均は−2.2（アンティ1が単位）で、標準偏差は26.1です。0を超える確率は45.3%あります。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
