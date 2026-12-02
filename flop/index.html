@@ -119,6 +119,8 @@ a.card:hover{border-color:var(--primary)}
 .band{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 20px;text-align:center}
 .band h2{margin-bottom:8px}
 .band p{color:var(--muted);margin:0 auto 20px;max-width:32em}
+/* J1187(K96): 末尾CTAの主ボタンが243pxで、ヒーローの343pxと幅が揃っていなかった＝同じ全幅（最大360px）に */
+.band .btn{width:100%;max-width:360px}
 
 /* 前提の明示（うちが手本から離れる所＝条件を隠さない） */
 .cond{display:grid;gap:8px;list-style:none}
@@ -136,6 +138,8 @@ a.card:hover{border-color:var(--primary)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--muted);line-height:1.8}
 footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:48px;padding:0 8px}
 footer .links{margin:0 -8px}
+/* J1187(K96): 4リンクが 155+72+86+100px で、375pxでは「お問い合わせ」だけ2行目に孤立していた＝2列×2行に揃える */
+@media(max-width:559px){footer .links{display:grid;grid-template-columns:1fr 1fr}}
 
 @media(min-width:720px){
   .nav a.lnk{display:inline-flex}
@@ -151,7 +155,7 @@ footer .links{margin:0 -8px}
 /*J1153 K95：表見出し「Cベット合計」が最終行2字の孤立で折れる＝見出しは折り返さない（表は横スクロール）*/
 thead th{white-space:nowrap}
 /*J1153 K95：段落が margin:0 のまま連続し、4つの要点が詰まって1かたまりに見えた（design_sweep「段落間隔が狭い」0px）＝段落間 .8em・図の直後は12px*/
-.wrap>p+p{margin-top:.8em}.wrap>.stats+p{margin-top:12px}
+.wrap>p+p{margin-top:1em}.wrap>.stats+p{margin-top:12px}
 </style>
 <style id="j936-typo">
 /* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
@@ -319,8 +323,7 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
   <div class="wrap">
     <div class="band">
       <h2>まず1問、解いてみる</h2>
-      <p>どれも無料・登録不要。現金・賭け金は一切扱いません。</p><div class="stats"><div class="stat"><div class="v">無料・登録不要</div><div class="l">どのツールも</div></div><div class="stat"><div class="v">現金・賭け金は一切扱わない</div><div class="l">画面の数字はすべて学習用</div></div></div>
-      <a class="btn btn-primary btn-lg" href="/?from=flop-end">GTO Coachで練習する</a>
+      <p>どれも無料・登録不要。現金・賭け金は一切扱いません。</p>      <a class="btn btn-primary btn-lg" href="/?from=flop-end">GTO Coachで練習する</a>
     </div>
   </div>
 </section>

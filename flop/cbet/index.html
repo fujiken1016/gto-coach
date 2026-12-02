@@ -112,6 +112,8 @@ a.card:hover{border-color:var(--primary)}
 .band{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 20px;text-align:center}
 .band h2{margin-bottom:8px}
 .band p{color:var(--muted);margin:0 auto 20px;max-width:32em}
+/* J1187(K96): 末尾CTAの主ボタンが243pxで、ヒーローの343pxと幅が揃っていなかった＝同じ全幅（最大360px）に */
+.band .btn{width:100%;max-width:360px}
 
 /* 前提の明示（うちが手本から離れる所＝条件を隠さない） */
 .cond{display:grid;gap:8px;list-style:none}
@@ -129,6 +131,8 @@ a.card:hover{border-color:var(--primary)}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--muted);line-height:1.8}
 footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:48px;padding:0 8px}
 footer .links{margin:0 -8px}
+/* J1187(K96): 4リンクが 155+72+86+100px で、375pxでは「お問い合わせ」だけ2行目に孤立していた＝2列×2行に揃える */
+@media(max-width:559px){footer .links{display:grid;grid-template-columns:1fr 1fr}}
 
 @media(min-width:720px){
   .nav a.lnk{display:inline-flex}
@@ -163,6 +167,14 @@ footer .links{margin:0 -8px}
 .key b{color:var(--gold)}
 .art .tbl th[scope=row].l,.art .tbl td.l{text-align:left;white-space:normal}
 .toc ol a{display:flex;align-items:center;min-height:48px;color:var(--primary)}
+/* J1187(K96): 10項目の目次が先頭の約480pxを占めていた＝畳む（手本：マイベスト・Wizard of Odds の「目次」は畳んで48px級の1行。betting/koei と同じ型） */
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 24px}
+details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;font-size:16px;color:var(--text)}
+details.toc>summary::-webkit-details-marker{display:none}
+details.toc>summary::after{content:"＋";color:var(--primary);font-size:20px;line-height:1}
+details.toc[open]>summary::after{content:"－"}
+details.toc ol{padding:0 16px 8px!important;margin:0!important}
+
 .band .bt{font-size:1.5rem;line-height:1.4;font-weight:700;margin:0 0 8px;color:var(--text)}
 .related{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:720px){.related{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -213,7 +225,7 @@ h1,h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.
     <p class="lead">BTN対BB（100bb）の代表7枚をソルバーで解き、cベットの頻度とサイズが板でどう変わるかを整理しました。数字の前提は先に書いています。</p>
   </div>
 </div>
-<div class="wrap"><nav class="toc" aria-label="目次"><p class="shot-h">目次</p><ol style="list-style:none;padding:0;margin:0 0 24px"><li><a href="#s1">先に結論：頻度もサイズも板で動く</a></li><li><a href="#s2">cベットとは：フロップ最初のベット</a></li><li><a href="#cond">この数字の前提：先に条件を書いておく</a></li><li><a href="#s4">3枚の数字：K72・QJ4・T97</a></li><li><a href="#s5">板の名前で読む：なぜ違うのか</a></li><li><a href="#s6">7枚を並べると：差は28ポイント</a></li><li><a href="#s7">ほかの板でも向きは同じか：96板で確かめる</a></li><li><a href="#s8">よくある読み違い：3つの注意</a></li><li><a href="#s9">次に確かめる：自分の板で引く</a></li><li><a href="#s10">まとめ：cベットは「板の型」で読む</a></li></ol></nav></div>
+<div class="wrap"><nav aria-label="目次"><details class="toc" id="toc"><summary>目次（10項目）</summary><ol style="list-style:none;padding:0;margin:0 0 24px"><li><a href="#s1">先に結論：頻度もサイズも板で動く</a></li><li><a href="#s2">cベットとは：フロップ最初のベット</a></li><li><a href="#cond">この数字の前提：先に条件を書いておく</a></li><li><a href="#s4">3枚の数字：K72・QJ4・T97</a></li><li><a href="#s5">板の名前で読む：なぜ違うのか</a></li><li><a href="#s6">7枚を並べると：差は28ポイント</a></li><li><a href="#s7">ほかの板でも向きは同じか：96板で確かめる</a></li><li><a href="#s8">よくある読み違い：3つの注意</a></li><li><a href="#s9">次に確かめる：自分の板で引く</a></li><li><a href="#s10">まとめ：cベットは「板の型」で読む</a></li></ol></details></nav></div>
 <section id="s1">
   <div class="wrap">
     <h2>先に結論：頻度もサイズも板で動く</h2>

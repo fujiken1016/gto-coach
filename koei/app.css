@@ -33,3 +33,22 @@ details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;}
 .fl a{white-space:nowrap;}
 /* J1177: 奇数個の要点ボックスは最後の1枚を全幅にする */
 @media(max-width:559px){.stats .stat:last-child:nth-child(odd){grid-column:1/-1;}}
+
+/* J1187(K96): 大手と並べて直した（手本＝マイベスト1商品1カード・Wizard of Odds の表）。
+   ①7列の表は先頭列「複勝1.5倍（的中53.3%）」が約80pxに潰れて3〜4行に割れていた＝先頭列に最小幅 ②3〜6列で行数が少ない表は375pxで「1行＝1枚のカード」（右の列が枠からはみ出していた） */
+.tablebox:not(.kv) tbody td:first-child{min-width:9em}
+@media(max-width:560px){
+  .tablebox.kv::before{display:none}
+  .tablebox.kv{overflow:hidden;background:var(--panel)}
+  .tablebox.kv table{display:block;min-width:0}
+  .tablebox.kv caption{display:block;text-align:left;padding:10px 14px 4px}
+  .tablebox.kv thead{display:none}
+  .tablebox.kv tbody{display:block}
+  .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #202a52}
+  .tablebox.kv tr:last-child{border-bottom:0}
+  .tablebox.kv tbody tr>*{display:block;padding:0;border:0;background:transparent;text-align:left;white-space:normal}
+  .tablebox.kv tbody tr>:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:6px}
+  .tablebox.kv tbody td[data-label]{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:1.5;text-align:right}
+  .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#8b96c9);font-size:14px;flex:0 1 55%;text-align:left}
+  .tablebox.kv+.scrollhint .sh{display:none}
+}

@@ -121,21 +121,21 @@ E[トータルの収支] ＝ −（控除率）×（賭けた総額）
 <div class="eq">
 1回ごとの賭け金の増え方 ＝ o ÷（o − 1）
 </div>
-<div class="tablebox">
+<div class="tablebox kv">
 <table>
 <thead><tr><th scope="col">オッズ</th><th scope="col">賭け金の増え方</th><th scope="col">5回目の賭け金（4連敗後）</th><th scope="col">5回目までの累計投入</th><th scope="col">8回目の賭け金（7連敗後）</th></tr></thead>
 <tbody>
-<tr><td>1.2倍（堅い複勝）</td><td class="bad">6.00倍</td><td class="bad">6,609,600</td><td class="bad">7,930,500</td><td class="bad">1,427,673,600</td></tr>
-<tr><td>1.5倍（複勝）</td><td class="bad">3.00倍</td><td class="bad">162,000</td><td>242,000</td><td class="bad">4,374,000</td></tr>
-<tr><td>2.0倍（カジノの赤/黒と同じ）</td><td>2.00倍</td><td>16,000</td><td>31,000</td><td>128,000</td></tr>
-<tr><td>2.5倍</td><td>1.67倍</td><td>5,500</td><td>12,700</td><td>25,500</td></tr>
-<tr><td>3.0倍（単勝の中心）</td><td>1.50倍</td><td>2,700</td><td>7,000</td><td>9,000</td></tr>
-<tr><td>5.0倍</td><td>1.25倍</td><td>700</td><td>2,500</td><td>1,400</td></tr>
-<tr><td>10.0倍</td><td class="good">1.11倍</td><td class="good">200</td><td class="good">1,000</td><td class="good">300</td></tr>
+<tr><td>1.2倍（堅い複勝）</td><td data-label="賭け金の増え方" class="bad">6.00倍</td><td data-label="5回目の賭け金（4連敗後）" class="bad">6,609,600</td><td data-label="5回目までの累計投入" class="bad">7,930,500</td><td data-label="8回目の賭け金（7連敗後）" class="bad">1,427,673,600</td></tr>
+<tr><td>1.5倍（複勝）</td><td data-label="賭け金の増え方" class="bad">3.00倍</td><td data-label="5回目の賭け金（4連敗後）" class="bad">162,000</td><td data-label="5回目までの累計投入">242,000</td><td data-label="8回目の賭け金（7連敗後）" class="bad">4,374,000</td></tr>
+<tr><td>2.0倍（カジノの赤/黒と同じ）</td><td data-label="賭け金の増え方">2.00倍</td><td data-label="5回目の賭け金（4連敗後）">16,000</td><td data-label="5回目までの累計投入">31,000</td><td data-label="8回目の賭け金（7連敗後）">128,000</td></tr>
+<tr><td>2.5倍</td><td data-label="賭け金の増え方">1.67倍</td><td data-label="5回目の賭け金（4連敗後）">5,500</td><td data-label="5回目までの累計投入">12,700</td><td data-label="8回目の賭け金（7連敗後）">25,500</td></tr>
+<tr><td>3.0倍（単勝の中心）</td><td data-label="賭け金の増え方">1.50倍</td><td data-label="5回目の賭け金（4連敗後）">2,700</td><td data-label="5回目までの累計投入">7,000</td><td data-label="8回目の賭け金（7連敗後）">9,000</td></tr>
+<tr><td>5.0倍</td><td data-label="賭け金の増え方">1.25倍</td><td data-label="5回目の賭け金（4連敗後）">700</td><td data-label="5回目までの累計投入">2,500</td><td data-label="8回目の賭け金（7連敗後）">1,400</td></tr>
+<tr><td>10.0倍</td><td data-label="賭け金の増え方" class="good">1.11倍</td><td data-label="5回目の賭け金（4連敗後）" class="good">200</td><td data-label="5回目までの累計投入" class="good">1,000</td><td data-label="8回目の賭け金（7連敗後）" class="good">300</td></tr>
 </tbody>
 </table>
 </div>
-<div class="scrollhint">※ 表は横にスクロールできます。基準額（的中したときに残したい利益）は1,000円。1回目の賭け金は「基準額 ÷（オッズ − 1）」（オッズ1.5倍なら2,000円）で、2回目以降は「それまでの累計損失＋基準額」を（オッズ − 1）で割った額です。賭け金は毎回100円単位に切り上げているため、増え方が速い行ほど理論値より大きく出ます（1.2倍の5回目は、切り上げなしなら6,480,000円）。</div>
+<div class="scrollhint">※ <span class="sh">表は横にスクロールできます。</span>基準額（的中したときに残したい利益）は1,000円。1回目の賭け金は「基準額 ÷（オッズ − 1）」（オッズ1.5倍なら2,000円）で、2回目以降は「それまでの累計損失＋基準額」を（オッズ − 1）で割った額です。賭け金は毎回100円単位に切り上げているため、増え方が速い行ほど理論値より大きく出ます（1.2倍の5回目は、切り上げなしなら6,480,000円）。</div>
 
 <p><b>ここが直感と正反対のところです。</b>
 「複勝は当たりやすいから安全」と言われますが、
@@ -151,15 +151,15 @@ n連敗のあとに的中したときの純益はこうなります。</p>
 純益 ＝ b ×（2<sup>n</sup>（o − 2）＋ 1）
 <span class="small">o が 2.0 より小さいと、連敗が深いほどマイナスが膨らむ</span>
 </div>
-<div class="tablebox">
+<div class="tablebox kv">
 <table>
 <thead><tr><th scope="col">オッズ</th><th scope="col">連敗なし</th><th scope="col">1連敗後</th><th scope="col">2連敗後</th><th scope="col">4連敗後</th><th scope="col">6連敗後</th></tr></thead>
 <tbody>
-<tr><td>1.1倍</td><td class="good">+100</td><td class="bad">−800</td><td class="bad">−2,600</td><td class="bad">−13,400</td><td class="bad">−56,600</td></tr>
-<tr><td>1.5倍</td><td class="good">+500</td><td>±0</td><td class="bad">−1,000</td><td class="bad">−7,000</td><td class="bad">−31,000</td></tr>
-<tr><td>1.8倍</td><td class="good">+800</td><td class="good">+600</td><td class="good">+200</td><td class="bad">−2,200</td><td class="bad">−11,800</td></tr>
-<tr><td>2.0倍</td><td class="good">+1,000</td><td class="good">+1,000</td><td class="good">+1,000</td><td class="good">+1,000</td><td class="good">+1,000</td></tr>
-<tr><td>3.0倍</td><td class="good">+2,000</td><td class="good">+3,000</td><td class="good">+5,000</td><td class="good">+17,000</td><td class="good">+65,000</td></tr>
+<tr><td>1.1倍</td><td data-label="連敗なし" class="good">+100</td><td data-label="1連敗後" class="bad">−800</td><td data-label="2連敗後" class="bad">−2,600</td><td data-label="4連敗後" class="bad">−13,400</td><td data-label="6連敗後" class="bad">−56,600</td></tr>
+<tr><td>1.5倍</td><td data-label="連敗なし" class="good">+500</td><td data-label="1連敗後">±0</td><td data-label="2連敗後" class="bad">−1,000</td><td data-label="4連敗後" class="bad">−7,000</td><td data-label="6連敗後" class="bad">−31,000</td></tr>
+<tr><td>1.8倍</td><td data-label="連敗なし" class="good">+800</td><td data-label="1連敗後" class="good">+600</td><td data-label="2連敗後" class="good">+200</td><td data-label="4連敗後" class="bad">−2,200</td><td data-label="6連敗後" class="bad">−11,800</td></tr>
+<tr><td>2.0倍</td><td data-label="連敗なし" class="good">+1,000</td><td data-label="1連敗後" class="good">+1,000</td><td data-label="2連敗後" class="good">+1,000</td><td data-label="4連敗後" class="good">+1,000</td><td data-label="6連敗後" class="good">+1,000</td></tr>
+<tr><td>3.0倍</td><td data-label="連敗なし" class="good">+2,000</td><td data-label="1連敗後" class="good">+3,000</td><td data-label="2連敗後" class="good">+5,000</td><td data-label="4連敗後" class="good">+17,000</td><td data-label="6連敗後" class="good">+65,000</td></tr>
 </tbody>
 </table>
 </div>
@@ -221,7 +221,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
 </tbody>
 </table>
 </div>
-<div class="scrollhint">※ 表は横にスクロールできます。金額はすべて仮想の円。</div>
+<div class="scrollhint">※ <span class="sh">表は横にスクロールできます。</span>金額はすべて仮想の円。</div>
 
 <p>この表の読みどころは3つあります。</p>
 <ul>
