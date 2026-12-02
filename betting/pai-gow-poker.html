@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>パイゴウポーカーの控除率は2.73%：引き分けが41%になる理由まで全数で数えた</title>
+<meta name="description" content="パイゴウポーカー（7枚を5枚と2枚に分ける）のハウスウェイ同士を、8.25兆組すべて数えた。勝ち28.6%・引き分け41.5%・負け29.9%、手数料5%込みの控除率2.73%（ディーラーがバンカー）。控除率の内訳、自分がバンカーのとき、WoOの表との差まで。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/pai-gow-poker">
+<meta property="og:title" content="パイゴウポーカーの控除率は2.73%：引き分けが41%になる理由まで全数で数えた">
+<meta property="og:image" content="https://shoubu-lab.com/og_pai_gow_poker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_pai_gow_poker.jpg">
+<meta property="og:description" content="パイゴウポーカー（7枚を5枚と2枚に分ける）のハウスウェイ同士を、8.25兆組すべて数えた。勝ち28.6%・引き分け41.5%・負け29.9%、手数料5%込みの控除率2.73%（ディーラーがバンカー）。控除率の内訳、自分がバンカーのとき、WoOの表との差まで。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/pai-gow-poker">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"パイゴウポーカーの控除率は2.73%：引き分けが41%になる理由まで全数で数えた","description":"パイゴウポーカー（7枚を5枚と2枚に分ける）のハウスウェイ同士を、8.25兆組すべて数えた。勝ち28.6%・引き分け41.5%・負け29.9%、手数料5%込みの控除率2.73%（ディーラーがバンカー）。控除率の内訳、自分がバンカーのとき、WoOの表との差まで。","mainEntityOfPage":"https://shoubu-lab.com/betting/pai-gow-poker","inLanguage":"ja","datePublished":"2026-12-03T05:00:00+09:00","dateModified":"2026-12-03T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"パイゴウポーカーの控除率","item":"https://shoubu-lab.com/betting/pai-gow-poker"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/pai-gow-poker 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}.bt2 .dfs{margin:14px 0}.bt2 .df{background:var(--panel2);border-radius:14px;padding:12px 14px;margin:0 0 10px}.bt2 .df p{margin:0 0 6px;font-size:15px;line-height:1.7}.bt2 .df p.dfr{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:0 10px}.bt2 .df p:last-of-type{margin-bottom:0}.bt2 .dft{font-size:16px!important;font-weight:700;color:var(--cyan)}.bt2 .dfl{color:var(--sub);font-size:14px}.bt2 .dfs figcaption{color:var(--sub);font-size:14px;line-height:1.7}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ パイゴウポーカーの控除率</div>
+<h1>パイゴウポーカーの控除率は2.73%：引き分けが41%になる理由まで全数で数えた</h1>
+<figure class="eye"><img src="/betting/img/pgp-1024.webp" srcset="/betting/img/pgp-640.webp 640w, /betting/img/pgp-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（緑のフェルトの卓に積まれた、無地の緑色のチップの束と、背の高い赤いチップの束。手前に赤と白のチップが1枚ずつ）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>ハウスウェイ同士で比べると、1回の勝負は、28.6%で勝ち、41.5%で引き分け（プッシュ）、29.9%で負けます。</b>1を賭けたときの払戻は、勝ち+0.95（手数料5%を引いたあと）・引き分け0・負け−1で、平均は−0.0273、控除率は2.73%です（ディーラーがバンカー＝親のとき）。</p>
+<p>2人の7枚の組は、8,250,459,031,214,400組（約8.25兆）あります。乱数でなく、包除原理で、整数のまま数えました。ハウスウェイは、Wizard of Oddsが文章で公開するTrump Plaza（アトランティックシティ）のものを、筆者が実装しました。</p>
+<p>Wizard of Oddsの結果の表（勝ち29.12%・引き分け40.50%・負け30.38%）とは、数字が合いません。理由は未確認です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">28.61%</p><p class="tt">勝ち（後ろも前も強い）</p></div><div class="tl"><p class="tn">41.48%</p><p class="tt">引き分け（片方だけ勝つ）</p></div><div class="tl"><p class="tn">29.91%</p><p class="tt">負け（それ以外）</p></div><figcaption>※ハウスウェイ同士の割合（全数計算）</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（17項目）</summary><ol>
+<li><a href="#h-rule">ルール：7枚を5枚と2枚に分ける</a></li>
+<li><a href="#h-hw">ハウスウェイとその実装</a></li>
+<li><a href="#h-count">8.25兆組の数え方</a></li>
+<li><a href="#h-res">結果：勝ち・引き分け・負け</a></li>
+<li><a href="#h-edge">控除率2.73%の内訳</a></li>
+<li><a href="#h-33">後ろと前の勝敗の組合せ</a></li>
+<li><a href="#h-cls">後ろの役ごとの勝率</a></li>
+<li><a href="#h-ex">具体例</a></li>
+<li><a href="#h-bank">自分がバンカーのとき</a></li>
+<li><a href="#h-strat">ハウスウェイ以外の打ち方</a></li>
+<li><a href="#h-ses">100・1,000回後の分布</a></li>
+<li><a href="#h-diff">WoOの表との差</a></li>
+<li><a href="#h-diff2">書き方の差と、調べた範囲</a></li>
+<li><a href="#h-how">前提と確認のしかた</a></li>
+<li><a href="#h-src">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめ</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">ルール：7枚を、後ろの5枚と前の2枚に分ける</h2>
+<p><b>パイゴウポーカー（パイガオポーカー）は、配られた7枚を、5枚の手（後ろ）と2枚の手（前）に分けて、ディーラーの後ろと前、それぞれと比べるゲームです。</b>賭けるのは1つだけで、2つの比べ方の組合せで、勝ち・引き分け・負けが決まります。</p>
+<ol>
+<li>52枚にジョーカー1枚を足した53枚から、7枚ずつ配る。ジョーカーは、Aとして使うか、ストレート・フラッシュ・ストレートフラッシュを完成させるときだけ使える（Wizard of Odds・Pagat）。</li>
+<li>7枚を、5枚の手と2枚の手に分ける。2枚の手は、ペアかハイカードだけ。後ろは、前より強くなければならない（前がAのペアなら、後ろはツーペア以上）。</li>
+<li>ディーラーも同じ7枚を、決まった規則（ハウスウェイ）で分ける。後ろ同士・前同士を比べる。</li>
+<li>A-2-3-4-5のストレートは、A-K-Q-J-10の次に強い（K-Q-J-10-9より強い）。ファイブエースは、ストレートフラッシュより強い。</li>
+</ol>
+<div class="tablebox fit txt"><table><caption>※ディーラーがバンカー（普通の遊び方）のときの、1回に賭ける額を1とした払戻。後ろ＝5枚の手、前＝2枚の手。同じ強さの手は、そのつどバンカー（ディーラー）の勝ち</caption><thead><tr><th scope="col">結果</th><th scope="col">払戻</th><th scope="col">中身</th></tr></thead><tbody><tr><th scope="row">勝ち</th><td>+0.95</td><td>後ろも前も、ディーラーより強い（勝ち分の1から手数料5%を引く）</td></tr><tr><th scope="row">引き分け（プッシュ）</th><td>0</td><td>片方に勝ち、もう片方は負けか同じ手。賭け金が戻る</td></tr><tr><th scope="row">負け</th><td>−1</td><td>両方負け。または、負けと同じ手、同じ手が2つ</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">53枚</p><p class="tt">52枚とジョーカー1枚</p></div><div class="tl"><p class="tn">7枚</p><p class="tt">配られる枚数（5枚＋2枚に分ける）</p></div><div class="tl"><p class="tn">1つ</p><p class="tt">賭けるのは1つだけ</p></div><figcaption>※ルールの要点です（Wizard of Odds・Pagat）。</figcaption></figure>
+<p>同じ強さの手は、バンカーの勝ちです。「後ろが同じ」「前が同じ」は、ディーラーの勝ちとして数えます（Pagat・Wizard of Odds）。片方に勝って、もう片方が同じなら、引き分けです。5%の手数料は、勝ったときの配当にだけ、かかります。</p>
+
+<h2 id="h-hw">ハウスウェイと、この記事での実装</h2>
+<p><b>この記事のハウスウェイは、Wizard of Oddsが文章で載せている、Trump Plaza（アトランティックシティ）の規則です。</b>ディーラーは、この規則で自分の7枚を分けます。この記事では、自分も同じ規則で分ける場合を数えます。</p>
+<div class="tablebox fit txt"><table><caption>※Wizard of Oddsが文章で公開している、アトランティックシティのTrump Plazaのハウスウェイの要約（筆者が言い換えた）。実装は、この文章に筆者の判断を足したもの</caption><thead><tr><th scope="col">手の形</th><th scope="col">置き方</th></tr></thead><tbody><tr><th scope="row">役なし</th><td>一番高い札を後ろ、次の高い2枚を前</td></tr><tr><th scope="row">ワンペア</th><td>ペアを後ろ、残りの高い2枚を前（ストレート・フラッシュがあるときは、下の行）</td></tr><tr><th scope="row">ツーペア</th><td>ペアを、低（2〜6）・中（7〜10）・高（J〜K）に分けて決める。Aのペアがあるとき、中＋高・高＋高のときは、常に分けて小さいペアを前。低＋低・低＋中は、K以上が余れば2組とも後ろ。低＋高・中＋中は、Aが余れば2組とも後ろ。それ以外は分ける</td></tr><tr><th scope="row">スリーペア</th><td>一番高いペアを前</td></tr><tr><th scope="row">スリーカード</th><td>3枚を後ろ。Aだけは、Aのペアを後ろ、残りのAを前</td></tr><tr><th scope="row">ストレート・フラッシュ</th><td>ペアなしなら、前に一番高い2枚が置ける完成形を後ろに。ワンペアは、後ろに完成形が置けるときだけペアを前。スリーカードはペアを前。ツーペア・スリーペア・フルハウスは、それぞれの規則</td></tr><tr><th scope="row">フルハウス</th><td>ふつうは分けて、ペアを前。2のペアでAとKが余るときだけ、フルハウスを後ろ、A・Kを前</td></tr><tr><th scope="row">フォーカード</th><td>2〜6は分けない。7〜10はK以上が前に置けなければ分ける。J〜Kは、Aが前に置けるとき以外は分ける。Aは常に分ける</td></tr><tr><th scope="row">ファイブエース</th><td>Aを3枚後ろ・2枚前に分ける。Kのペアがあれば、5枚のAを後ろ、Kのペアを前</td></tr></tbody></table></div>
+<p>文章のままでは決まらない箇所が3つあり、筆者が判断しました。いずれも、WoOの付録（Trump Plazaのハウスウェイで、ディーラーが作る手の組合せ数の表）に近づく方を選んでいます。</p>
+<ul>
+<li><b>ワンペアにストレート・フラッシュがあるとき。</b>文章は「ペアを前に置くのは、後ろに完成形が置けるときだけ」とだけ書きます。この記事では、ペアを崩してもよいことにして、前に一番高い2枚が置ける完成形を後ろに置きます。ペアを崩さない読み方だと、後ろのストレート・フラッシュ類は937万通りで、付録の1,587万通りに合わず（この記事の読み方は1,595万通り）、控除率は2.9102%と、この記事の2.7263%より0.18ポイント高くなります。</li>
+<li><b>ジョーカーでストレートを作るとき。</b>A-2-3-4-5と6ハイの両方が作れる手は、6ハイを選ぶ。付録のA-5と6ハイの組合せ数に近づく読み方です。</li>
+<li><b>ストレートフラッシュとフラッシュが同じ前になるとき。</b>後ろの組合せ数が付録に近い方を選んだが、ストレートフラッシュは付録の75,914通りに対して、この記事は95,076通りと、差が残った（未確認）。</li>
+</ul>
+<figure class="tiles "><div class="tl"><p class="tn">64/80</p><p class="tt">付録と整数まで一致した、後ろの行</p></div><div class="tl"><p class="tn">17/91</p><p class="tt">付録と整数まで一致した、前の行</p></div><div class="tl"><p class="tn">0.06%</p><p class="tt">残りの行の、差の大きさ（手の割合）</p></div><figcaption>※WoOの付録との突き合わせです（2026年12月3日に確認）。</figcaption></figure>
+<p>確認の結果は、「前提と確認のしかた」の節にあります。先に言うと、付録の組合せ数とは、後ろ80行のうち64行、前91行のうち17行が整数まで一致し、残りも手の0.06%以内の差でした。</p>
+
+<h2 id="h-count">8.25兆組の数え方</h2>
+<p><b>2人の7枚が重ならない組は、8,250,459,031,214,400組あり、これは154,143,080×53,524,680です。</b>1組ずつ比べると8.25兆回の比較が要るので、重なる組を引く数え方（包除原理）で、整数のまま数えました。</p>
+<ol>
+<li>7枚の全部（154,143,080通り）に、ハウスウェイの分け方を決めて、（後ろの強さ7,463段階×前の強さ91段階）を表にした。</li>
+<li>自分とディーラーが同じ札の集合Sを持つ組を、Sごとに数える。Sが0枚から7枚までの合計を、符号をつけて足すと、重ならない組だけが残る。</li>
+<li>各Sで、自分側・ディーラー側の（後ろ、前）の強さの度数を作り、後ろ・前それぞれで「強い・同じ・弱い」の9通りの組数を、順位の累計（Fenwick木）で数える。</li>
+<li>スートの入れ替え（24通り）で同じになるSは、1つにまとめて重みをかけた。この近道を使わない計算とも、結果は全部同じだった。</li>
+</ol>
+<p>9通りの組数の合計は、8,250,459,031,214,400に、ぴったり一致しました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">154,143,080</p><p class="tt">自分の7枚の通り数</p></div><div class="tl"><p class="tn">53,524,680</p><p class="tt">相手の7枚（残り46枚から）</p></div><div class="tl"><p class="tn">8.25兆</p><p class="tt">2人の手の組（積）</p></div><figcaption>※整数の積と、全数計算の合計が一致しました。</figcaption></figure>
+
+<h2 id="h-res">結果：勝ち・引き分け・負け</h2>
+<p><b>勝つのは28.6%で、負ける29.9%より少なく、引き分けが41.5%で最も多くなります。</b>勝つには、後ろと前の両方で、ディーラーに勝つ必要があるためです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">勝ち（+0.95）</p><div class="br2"><span class="bl2">勝ち</span><span class="bt2x"><i style="width:63.59%"></i></span><span class="bv2">28.61%</span></div></div><div class="bg2"><p class="bn2">引き分け（0）</p><div class="br2"><span class="bl2">引き分け</span><span class="bt2x"><i style="width:92.17%"></i></span><span class="bv2">41.48%</span></div></div><div class="bg2"><p class="bn2">負け（−1）</p><div class="br2"><span class="bl2">負け</span><span class="bt2x"><i style="width:66.46%"></i></span><span class="bv2">29.91%</span></div></div><figcaption>※ハウスウェイ同士・全8.25兆組の割合。棒は45%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※結果ごとの組合せ数・割合・平均への寄与（ハウスウェイ同士・ディーラーがバンカー）。合計は−0.0273（控除率2.73%）</caption><thead><tr><th scope="col">結果</th><th scope="col">組合せ数</th><th scope="col">割合</th><th scope="col">寄与</th></tr></thead><tbody><tr><th scope="row">勝ち（+0.95）</th><td data-label="組合せ数">2,360,751,315,256,720</td><td data-label="割合">28.6136%</td><td data-label="寄与">+0.2718</td></tr><tr><th scope="row">引き分け（0）</th><td data-label="組合せ数">3,422,060,030,224,800</td><td data-label="割合">41.4772%</td><td data-label="寄与">0</td></tr><tr><th scope="row">負け（−1）</th><td data-label="組合せ数">2,467,647,685,732,880</td><td data-label="割合">29.9092%</td><td data-label="寄与">−0.2991</td></tr><tr><th scope="row">合計</th><td data-label="組合せ数">8,250,459,031,214,400</td><td data-label="割合">100%</td><td data-label="寄与">−0.0273</td></tr></tbody></table></div>
+<ul>
+<li>後ろで勝つ確率は49.98%、前で勝つ確率は48.72%です。それぞれ半分近くですが、両方で勝つのは、その約6割（57.2%）しかありません。</li>
+<li>前が同じ強さになる確率は2.55%、後ろが同じ強さになる確率は0.038%です。</li>
+<li>勝ちの組合せ数は2,360,751,315,256,720、負けは2,467,647,685,732,880で、差は106,896,370,476,160組です。</li>
+</ul>
+
+<h2 id="h-edge">控除率2.73%の内訳：手数料と、同じ手のバンカー勝ち</h2>
+<p><b>控除率2.73%の約半分（1.43%）は5%の手数料で、残り（1.30%）は、同じ強さの手をバンカーの勝ちにする規則から生まれます。</b>手数料なしでも、ディーラーがバンカーなら1.30%の不利です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">1.43%</p><p class="tt">5%の手数料ぶん（勝ちの28.61%×5%）</p></div><div class="tl"><p class="tn">1.30%</p><p class="tt">同じ手をバンカーの勝ちにするぶん</p></div><div class="tl"><p class="tn">2.73%</p><p class="tt">合計＝控除率</p></div><figcaption>※1を賭けた1回あたり。単位は「ポイント」でなく、賭け金に対する%です。</figcaption></figure>
+<ul>
+<li>同じ手の損は、ほぼ全部が「後ろで負け、前が同じ」の1.28%です。前の2枚が同じ強さになる2.55%のうち、後ろで勝つ場合は引き分け、負ける場合は丸ごと負けになります。</li>
+<li>後ろが同じ強さで、前でも同じ・負けになる場合（0.020%）は、ごくわずかです。</li>
+</ul>
+<p>同じ損失でも、分母の取り方で数字が変わります。</p>
+<div class="tablebox fit"><table><caption>※同じ損失（1を賭けた平均で−0.0273）を、分母を変えて書いたもの</caption><thead><tr><th scope="col">分母</th><th scope="col">値</th></tr></thead><tbody><tr><th scope="row">賭けた金額（毎回1）</th><td>2.7263%</td></tr><tr><th scope="row">決着がついた勝負（勝ち＋負けの58.5%）</th><td>4.6586%</td></tr><tr><th scope="row">手数料なしの場合（賭けた金額）</th><td>1.2956%</td></tr></tbody></table></div>
+<p>決着がついた勝負に対する損失（4.66%）は、引き分けの41%を除いた値です。分母が書かれていない控除率は、ほかのゲームの数字と並べられません。5%の手数料は、<a href="/betting/baccarat">バカラ</a>のバンカーと同じ方式（勝ち分から引く）ですが、バカラのバンカーの控除率は1.06%で、パイゴウポーカーより低くなります。</p>
+
+<h2 id="h-33">後ろと前の勝敗の組合せ</h2>
+<p><b>後ろで勝つ手の57%は前でも勝ち、片方だけ勝つ引き分けは、後ろだけ・前だけがそれぞれ約20%です。</b>後ろと前の強さは、同じ7枚から作るので、同じ向きに動きやすくなります。</p>
+<div class="tablebox fit nokv cmp"><table style="min-width:0"><caption>※後ろと前の勝敗の組合せ（ハウスウェイ同士・全8.25兆組）。「勝つ」は自分が強い、「同じ」は同じ強さ、「負ける」は相手が強い</caption><thead><tr><th scope="col">後ろ＼前</th><th scope="col">前で勝つ</th><th scope="col">前が同じ</th><th scope="col">前で負ける</th></tr></thead><tbody><tr><th scope="row">後ろで勝つ</th><td>28.61%</td><td>1.28%</td><td>20.09%</td></tr><tr><th scope="row">後ろが同じ</th><td>0.02%</td><td>0.00%</td><td>0.02%</td></tr><tr><th scope="row">後ろで負ける</th><td>20.09%</td><td>1.28%</td><td>28.61%</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">57.2%</p><p class="tt">後ろで勝つ手のうち、前でも勝つ</p></div><div class="tl"><p class="tn">20.09%</p><p class="tt">後ろだけ勝つ</p></div><div class="tl"><p class="tn">20.09%</p><p class="tt">前だけ勝つ</p></div><figcaption>※全8.25兆組に対する割合です（ハウスウェイ同士）。</figcaption></figure>
+<ul>
+<li>後ろだけ勝つ（前は負け）は20.09%、前だけ勝つ（後ろは負け）は20.09%で、ほぼ同じです。ハウスウェイ同士なので、左右対称になります。</li>
+<li>前が同じで、後ろで勝つ組（1.28%）は引き分け、後ろで負ける組（1.28%）は負けです。ここが、同じ手をバンカーの勝ちにする規則で、最も効く場所です。</li>
+</ul>
+
+<h2 id="h-cls">後ろの役ごとの勝率</h2>
+<p><b>ハイカードで終わる手（全体の16.08%）は、勝つのが6.1%で、負けが72.9%です。</b>1回の平均は−0.671（1を賭けたとき）で、全体の平均−0.027より、はるかに悪くなります。</p>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※自分の後ろの5枚の役（ハウスウェイで分けたあと）ごとの、勝ち・引き分け・負けの割合と、1回の平均損益（1を賭けたとき・手数料込み）。「割合」は全ハンドに対する割合</caption><thead><tr><th scope="col">後ろの役</th><th scope="col">割合</th><th scope="col">勝ち</th><th scope="col">引き分け</th><th scope="col">負け</th><th scope="col">平均</th></tr></thead><tbody><tr><th scope="row">ハイカード</th><td data-label="割合">16.08%</td><td data-label="勝ち">6.1%</td><td data-label="引き分け">21.1%</td><td data-label="負け">72.9%</td><td data-label="平均">−0.671</td></tr><tr><th scope="row">ワンペア</th><td data-label="割合">58.80%</td><td data-label="勝ち">29.7%</td><td data-label="引き分け">41.4%</td><td data-label="負け">29.0%</td><td data-label="平均">−0.008</td></tr><tr><th scope="row">ツーペア</th><td data-label="割合">7.78%</td><td data-label="勝ち">49.9%</td><td data-label="引き分け">42.6%</td><td data-label="負け">7.5%</td><td data-label="平均">0.399</td></tr><tr><th scope="row">スリーカード</th><td data-label="割合">6.78%</td><td data-label="勝ち">47.8%</td><td data-label="引き分け">47.4%</td><td data-label="負け">4.9%</td><td data-label="平均">0.405</td></tr><tr><th scope="row">ストレート</th><td data-label="割合">7.15%</td><td data-label="勝ち">28.3%</td><td data-label="引き分け">68.7%</td><td data-label="負け">3.1%</td><td data-label="平均">0.238</td></tr><tr><th scope="row">フラッシュ</th><td data-label="割合">3.13%</td><td data-label="勝ち">28.2%</td><td data-label="引き分け">70.7%</td><td data-label="負け">1.1%</td><td data-label="平均">0.257</td></tr><tr><th scope="row">フルハウス</th><td data-label="割合">0.10%</td><td data-label="勝ち">92.6%</td><td data-label="引き分け">7.4%</td><td data-label="負け">0.1%</td><td data-label="平均">0.879</td></tr><tr><th scope="row">フォーカード</th><td data-label="割合">0.11%</td><td data-label="勝ち">53.4%</td><td data-label="引き分け">46.6%</td><td data-label="負け">0.1%</td><td data-label="平均">0.506</td></tr><tr><th scope="row">ストレートフラッシュ・ファイブエース</th><td data-label="割合">0.06%</td><td data-label="勝ち">32.8%</td><td data-label="引き分け">67.1%</td><td data-label="負け">0.0%</td><td data-label="平均">0.312</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">6.1%</p><p class="tt">ハイカードの後ろが勝つ割合</p></div><div class="tl"><p class="tn">−0.671</p><p class="tt">その1回の平均（1を賭けたとき）</p></div><div class="tl"><p class="tn">0.400</p><p class="tt">後ろワンペアで前もペアのときの平均</p></div><figcaption>※下の表と同じ、全数計算の値です。</figcaption></figure>
+<ul>
+<li>フルハウス・フォーカード・ストレートフラッシュは、全体のわずか0.28%です。</li>
+<li>ストレート・フラッシュは、後ろが強いのに、勝ちが28%前後（スリーカードは48%）で、引き分けが約70%です。前がペアでない場合の勝ちは、ストレートで21.6%、前がペアの場合は84.7%で、前の2枚が弱いと、後ろが強くても、引き分けになります。</li>
+</ul>
+<p>後ろがワンペアの手（全体の58.80%）は、前がペアかどうかで、結果が大きく分かれます。</p>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※後ろがワンペアの手を、前の形で分けた</caption><thead><tr><th scope="col">後ろがワンペアのとき</th><th scope="col">割合</th><th scope="col">勝ち</th><th scope="col">引き分け</th><th scope="col">負け</th><th scope="col">平均</th></tr></thead><tbody><tr><th scope="row">後ろがワンペア・前はペアでない</th><td data-label="割合">42.40%</td><td data-label="勝ち">20.9%</td><td data-label="引き分け">42.7%</td><td data-label="負け">36.4%</td><td data-label="平均">−0.165</td></tr><tr><th scope="row">後ろがワンペア・前がペア（ツーペアを割った手など）</th><td data-label="割合">16.40%</td><td data-label="勝ち">52.2%</td><td data-label="引き分け">38.1%</td><td data-label="負け">9.7%</td><td data-label="平均">0.400</td></tr></tbody></table></div>
+<p>前にペアが置ける手は、平均がプラスで、置けない手はマイナスです。ハウスウェイが、ツーペアを分けて、小さいペアを前に置く規則を持つのは、このためです。</p>
+
+<h2 id="h-ex">具体例：7枚の手をハウスウェイで分ける</h2>
+<p><b>同じ7枚でも、分け方で、前に置く2枚が決まり、勝ち・引き分け・負けの割合が変わります。</b>下の7つは、ハウスウェイで分けた結果を、残りの全ディーラー手（53,524,680通り）と比べたものです。</p>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※7枚の手をハウスウェイで分け、残りの全46枚から作れるディーラーの7枚（53,524,680通り）と1つずつ比べた結果（ハウスウェイ同士・平均は1を賭けたとき・手数料込み）</caption><thead><tr><th scope="col">7枚</th><th scope="col">後ろ</th><th scope="col">前</th><th scope="col">勝ち</th><th scope="col">引き分け</th><th scope="col">負け</th><th scope="col">平均</th></tr></thead><tbody><tr><th scope="row">A♠ K♥ 9♦ 7♣ 5♠ 3♥ 2♦</th><td data-label="後ろ">ハイカード（A・7・5・3・2）</td><td data-label="前">K・9</td><td data-label="勝ち">8.0%</td><td data-label="引き分け">30.0%</td><td data-label="負け">62.0%</td><td data-label="平均">−0.545</td></tr><tr><th scope="row">K♠ K♥ 9♦ 7♣ 5♠ 3♥ 2♦</th><td data-label="後ろ">Kのワンペア（残り5・3・2）</td><td data-label="前">9・7</td><td data-label="勝ち">0.6%</td><td data-label="引き分け">63.4%</td><td data-label="負け">36.0%</td><td data-label="平均">−0.354</td></tr><tr><th scope="row">9♠ 9♥ 5♦ 5♣ K♥ Q♠ 2♦</th><td data-label="後ろ">9と5のツーペア（残り2）</td><td data-label="前">K・Q</td><td data-label="勝ち">34.3%</td><td data-label="引き分け">54.2%</td><td data-label="負け">11.5%</td><td data-label="平均">0.211</td></tr><tr><th scope="row">A♥ A♦ A♣ 7♠ 6♦ 4♥ 2♣</th><td data-label="後ろ">Aのワンペア（残り6・4・2）</td><td data-label="前">A・7</td><td data-label="勝ち">45.8%</td><td data-label="引き分け">43.8%</td><td data-label="負け">10.4%</td><td data-label="平均">0.332</td></tr><tr><th scope="row">A♠ K♠ Q♦ J♣ 10♠ 2♥ 8♦</th><td data-label="後ろ">ストレート（Aハイ）</td><td data-label="前">8・2</td><td data-label="勝ち">1.1%</td><td data-label="引き分け">96.0%</td><td data-label="負け">2.9%</td><td data-label="平均">−0.019</td></tr><tr><th scope="row">ジョーカー 9♠ 8♦ 7♣ 6♥ K♦ 2♣</th><td data-label="後ろ">ストレート（10ハイ）</td><td data-label="前">K・2</td><td data-label="勝ち">31.4%</td><td data-label="引き分け">66.4%</td><td data-label="負け">2.2%</td><td data-label="平均">0.277</td></tr><tr><th scope="row">7♠ 7♥ 7♦ K♣ K♥ 4♠ 2♦</th><td data-label="後ろ">7のスリーカード（残り4・2）</td><td data-label="前">Kのペア</td><td data-label="勝ち">83.6%</td><td data-label="引き分け">15.9%</td><td data-label="負け">0.5%</td><td data-label="平均">0.790</td></tr></tbody></table></div>
+<ul>
+<li>ワンペアのKでも、残りの前が9・7だと、勝ちは1%未満で、引き分けが約63%です。</li>
+<li>A-K-Q-J-10のストレートが完成する手は、前が8・2と弱く、引き分けが約96%になります。後ろが強いので、負けが3%と少なく、勝ちも1%です。</li>
+<li>7が3枚とKが2枚のフルハウスは、前にKのペアを置き、勝ちが84%です。</li>
+</ul>
+<p>これらは、1つの手が、どの組合せになるかを示した例で、勝てる手の探し方ではありません。</p>
+
+<h2 id="h-bank">自分がバンカーのとき</h2>
+<p><b>自分がバンカーになると、同じ手が自分の勝ちになり、平均損益は−0.20%まで上がります。</b>ディーラーがバンカーのときより、2.53ポイントよい値です。</p>
+<div class="tablebox fit nokv"><table><caption>※1を賭けたときの平均損益（ハウスウェイ同士）。「ディーラーがバンカー」は普通の遊び方、「自分がバンカー」は自分が親になって、相手（ディーラー）の手と比べる場合</caption><thead><tr><th scope="col"></th><th scope="col">手数料5%</th><th scope="col">手数料なし</th></tr></thead><tbody><tr><th scope="row">ディーラーがバンカー</th><td>−2.726%</td><td>−1.296%</td></tr><tr><th scope="row">自分がバンカー</th><td>−0.200%</td><td>+1.296%</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">2.73%</p><p class="tt">ディーラーがバンカー</p></div><div class="tl"><p class="tn">0.20%</p><p class="tt">自分がバンカー</p></div><div class="tl"><p class="tn">2.53pt</p><p class="tt">差（自分がバンカーのほうが有利）</p></div><figcaption>※1を賭けたときの損失です（手数料5%込み）。</figcaption></figure>
+<ul>
+<li>手数料なしなら、バンカーの損得は、符号が逆になるだけです（1.2956%と+1.2956%）。手数料があると、バンカーでも、控除率が0.20%残ります。</li>
+<li>Wizard of Oddsによると、バンカーになると、ディーラーだけでなく、他のプレイヤーとも勝負します。この記事は、ディーラー1人との勝負の数え方で、他のプレイヤーが加わったときの資金の動きは数えていません。</li>
+</ul>
+
+<h2 id="h-strat">ハウスウェイ以外の打ち方：計算できた範囲</h2>
+<p><b>自分の分け方を変えても、ディーラーがハウスウェイなら、数えられます。</b>「勝つ確率の積」で選ぶ打ち方（PR式）は、控除率が2.47%と、ハウスウェイより0.25ポイント低くなりました。</p>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※自分の打ち方を変え、ディーラーはハウスウェイのまま（ディーラーがバンカー）。全8.25兆組を、打ち方ごとに数えた。Foxwoodsの行だけ、自分もディーラーもその版</caption><thead><tr><th scope="col">自分の打ち方</th><th scope="col">勝ち</th><th scope="col">引き分け</th><th scope="col">負け</th><th scope="col">控除率</th></tr></thead><tbody><tr><th scope="row">ハウスウェイ（Trump Plaza）</th><td data-label="勝ち">28.61%</td><td data-label="引き分け">41.48%</td><td data-label="負け">29.91%</td><td data-label="控除率">2.7263%</td></tr><tr><th scope="row">「勝つ確率の積」で選ぶ（PR式）</th><td data-label="勝ち">29.05%</td><td data-label="引き分け">40.89%</td><td data-label="負け">30.07%</td><td data-label="控除率">2.4724%</td></tr><tr><th scope="row">前を一番強くする</th><td data-label="勝ち">28.28%</td><td data-label="引き分け">36.50%</td><td data-label="負け">35.21%</td><td data-label="控除率">8.3422%</td></tr><tr><th scope="row">後ろを一番強くする</th><td data-label="勝ち">4.85%</td><td data-label="引き分け">52.41%</td><td data-label="負け">42.75%</td><td data-label="控除率">38.1420%</td></tr><tr><th scope="row">Foxwoodsの文章に沿った版（例外1つを除く）</th><td data-label="勝ち">28.93%</td><td data-label="引き分け">40.90%</td><td data-label="負け">30.17%</td><td data-label="控除率">2.6898%</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">2.73%</p><p class="tt">ハウスウェイ</p></div><div class="tl"><p class="tn">2.47%</p><p class="tt">PR式（勝つ確率の積で選ぶ）</p></div><div class="tl"><p class="tn">38.1%</p><p class="tt">後ろだけを一番強くする</p></div><figcaption>※ディーラーがバンカー・控除率です。真の最適は未確認です。</figcaption></figure>
+<ul>
+<li>PR式は、ディーラーのハウスウェイの手を、強さの順に並べ、自分の前の手がディーラーの前に勝つ確率a2と、後ろの手が後ろに勝つ確率a5を出し、0.95×a2×a5−(1−a2)(1−a5)が最大になる分け方を選びます。前と後ろが独立と仮定した近似で、WoOが付録で勧める「パワーレーティングの足し算」とは別の式です。</li>
+<li>前だけを強くする打ち方は8.3%、後ろだけを強くする打ち方は38.1%と、大きく損します。後ろだけを強くすると、前が弱すぎて、勝ちが4.8%まで下がります。</li>
+<li>Foxwoodsの行は、WoOが文章で載せているFoxwoodsのハウスウェイから、「Aと、K・Q・J・10のペアのとき、前が良くなるならAを前に」という条件のあいまいな例外を除いたものです。自分もディーラーもその版で、控除率は2.69%と、ハウスウェイの版で0.04ポイント変わります。</li>
+<li><b>真の最適な打ち方は未確認です。</b>PR式より良い打ち方が、ある可能性があります。WoOも、最適は誰も知らないだろうと書いています。</li>
+</ul>
+<p>この比較は、確率の仕組みを確かめるためのもので、損を減らす打ち方を勧めるものではありません。</p>
+
+<h2 id="h-ses">100・1,000回後の分布</h2>
+<p><b>1回の標準偏差は0.75で、1回の平均（−0.027）より、はるかに大きい値です。</b>引き分けが多く、1回の変動が小さいため、100回なら、合計が0を超える確率は35.7%あります。1,000回になると、平均の損失が積み上がり、12.4%になります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">35.7%</p><p class="tt">100回で、合計が0を超える確率</p></div><div class="tl"><p class="tn">12.4%</p><p class="tt">1,000回で、合計が0を超える確率</p></div><div class="tl"><p class="tn">−27.2</p><p class="tt">1,000回の合計の中央値（平均は−27.3）</p></div><figcaption>単位は、1回に賭ける額です。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※回数ごとの合計損益の分布（1回1を賭ける・ディーラーがバンカー・手数料込み・ハウスウェイ同士）。多項分布の厳密な和。1回の標準偏差は0.746</caption><thead><tr><th scope="col">回数</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">0を超える確率</th><th scope="col">25%〜75%の範囲</th><th scope="col">5%〜95%の範囲</th></tr></thead><tbody><tr><th scope="row">10回</th><td data-label="平均">−0.27</td><td data-label="標準偏差">2.36</td><td data-label="0を超える確率">39.8%</td><td data-label="25%〜75%の範囲">−2.10〜1.75</td><td data-label="5%〜95%の範囲">−4.05〜3.75</td></tr><tr><th scope="row">100回</th><td data-label="平均">−2.73</td><td data-label="標準偏差">7.46</td><td data-label="0を超える確率">35.7%</td><td data-label="25%〜75%の範囲">−7.55〜2.40</td><td data-label="5%〜95%の範囲">−15.10〜9.35</td></tr><tr><th scope="row">1000回</th><td data-label="平均">−27.26</td><td data-label="標準偏差">23.59</td><td data-label="0を超える確率">12.4%</td><td data-label="25%〜75%の範囲">−43.15〜−11.35</td><td data-label="5%〜95%の範囲">−66.10〜11.55</td></tr></tbody></table></div>
+<ul>
+<li>100回では、合計が−10を下回る確率が17.3%あります。1,000回では、平均が−27で、標準偏差が23.6です。</li>
+<li>同じ「1回1を賭け、100回」でも、<a href="/betting/baccarat">バカラ</a>のバンカーで合計がプラスになる確率は44.7%で、パイゴウポーカーは35.7%です。控除率は、バカラのバンカーが1.06%、パイゴウポーカーが2.73%です。</li>
+</ul>
+<p>この確率は、勝ち28.61%・引き分け41.48%・負け29.91%の、各回が独立と仮定した、多項分布の厳密な和です。乱数のセッションは作っていません。</p>
+
+<h2 id="h-diff">WoOの表との差</h2>
+<p><b>Wizard of Oddsの結果の表とは、勝ちが0.5ポイント、引き分けが1.0ポイント違いました。</b>平均損益は0.005ポイントしか違いません。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※Wizard of Oddsの表（ディーラーがバンカー・ハウスウェイ・名前の書かれていないハウスウェイ）と、この記事の全数の比較</caption><thead><tr><th scope="col">項目</th><th scope="col">WoOの表</th><th scope="col">この記事</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">勝ち</th><td data-label="WoOの表">29.1195%</td><td data-label="この記事">28.6136%</td><td data-label="差">−0.51pt</td></tr><tr><th scope="row">引き分け</th><td data-label="WoOの表">40.4958%</td><td data-label="この記事">41.4772%</td><td data-label="差">+0.98pt</td></tr><tr><th scope="row">負け</th><td data-label="WoOの表">30.3847%</td><td data-label="この記事">29.9092%</td><td data-label="差">−0.48pt</td></tr><tr><th scope="row">平均損益（手数料込み）</th><td data-label="WoOの表">−2.7212%</td><td data-label="この記事">−2.7263%</td><td data-label="差">−0.0051pt</td></tr><tr><th scope="row">自分がバンカー</th><td data-label="WoOの表">−0.2540%</td><td data-label="この記事">−0.1998%</td><td data-label="差">0.0542pt</td></tr></tbody></table></div>
+<figure class="tiles "><div class="tl"><p class="tn">0.5pt</p><p class="tt">勝ちの差（WoOの表との）</p></div><div class="tl"><p class="tn">1.0pt</p><p class="tt">引き分けの差</p></div><div class="tl"><p class="tn">0.005pt</p><p class="tt">平均損益の差</p></div><figcaption>※この記事の全数計算と、WoOの結果の表との差です。</figcaption></figure>
+<p>付録（Trump Plazaのハウスウェイ）の組合せ数とは、ほぼ一致します。なので、この記事のハウスウェイが大きく間違っているとは考えにくいです。ただ、WoOの結果の表が、付録と同じハウスウェイで数えられたかは分かりません。Foxwoodsの文章に沿った版（勝ち28.9%・引き分け40.9%）は、WoOの表に近づく向きに動きます。ハウスウェイの細部の違いで、勝ちと引き分けは、この程度は動きます。</p>
+<h2 id="h-diff2">書き方の差と、調べた範囲</h2>
+<p><b>数字だけでなく、ルールの書き方や、手数料の扱いも、資料ごとに違います。</b>この記事での扱いを、並べました。</p>
+<figure class="dfs"><div class="df"><p class="dft">Wizard of Oddsの結果の表と、この記事の全数</p><p class="dfr"><span class="dfl">書き方</span>ハウスウェイ・ディーラーがバンカーで、勝ち29.1195%・引き分け40.4958%・負け30.3847%（平均−2.7212%）。どのハウスウェイで数えたかは、本表に書かれていない</p><p class="dfr"><span class="dfl">この記事</span>勝ち28.61%・引き分け41.48%・負け29.91%（平均−2.726%）。勝ちで0.5ポイント、引き分けで1.0ポイントずれた。平均は0.005ポイントしか違わないが、これは偶然の近さで、一致とは言えない。差の理由は未確認</p></div><div class="df"><p class="dft">WoOの付録（Trump Plazaのハウスウェイ）</p><p class="dfr"><span class="dfl">書き方</span>ハウスウェイを後ろの80種・前の91種に分けた組合せ数が載っている（付録の説明に、Trump Plazaのハウスウェイと書かれている）</p><p class="dfr"><span class="dfl">この記事</span>後ろ64／80行・前17／91行が整数まで一致。残りの差は、手の0.06%以内（前で94,660通り・後ろで92,092通り）。ただし、本表とは合わないので、付録と本表は別のハウスウェイかもしれない（未確認）</p></div><div class="df"><p class="dft">WoOの結果の表の「合計」</p><p class="dfr"><span class="dfl">書き方</span>8,250,459,031,214,390</p><p class="dfr"><span class="dfl">この記事</span>3つの結果の組合せ数の和は、WoO自身の表で8,250,459,031,214,400（154,143,080×53,524,680）で、合計欄だけ10少ない。印字の誤りと読んだ</p></div><div class="df"><p class="dft">WoO：手数料なし</p><p class="dfr"><span class="dfl">書き方</span>バンカーの有利は1.30%</p><p class="dfr"><span class="dfl">この記事</span>手数料なしの控除率は1.2956%で、1.30%に合う（自分がバンカーなら1.2956%の有利）</p></div><div class="df"><p class="dft">WoO：バンカーになる効果</p><p class="dfr"><span class="dfl">書き方</span>2.47%（バンカーになると期待値が上がる）</p><p class="dfr"><span class="dfl">この記事</span>2.53ポイント（−2.726%から−0.200%）</p></div><div class="df"><p class="dft">WoO：ハウスウェイと最適の差</p><p class="dfr"><span class="dfl">書き方</span>最適との差は0.21%。ただし最適は誰も知らないと思う、とも書く</p><p class="dfr"><span class="dfl">この記事</span>「勝つ確率の積」で選ぶ簡単な打ち方でも、ハウスウェイから0.25ポイント下がった。最適は未確認（この記事の方法では、最適を数える方法が分からない）</p></div><div class="df"><p class="dft">Pagat</p><p class="dfr"><span class="dfl">書き方</span>同じ手は、その手がディーラーの勝ち。片方に勝ち、片方が同じなら引き分け。5%の手数料の記載はない</p><p class="dfr"><span class="dfl">この記事</span>手数料は、WoO・Wikipediaの記述で、ルールの出所が分かれる。同じ手の扱いは、この記事の数え方と同じ</p></div><div class="df"><p class="dft">Wikipedia</p><p class="dfr"><span class="dfl">書き方</span>フェイスアップ（札を開いて分ける版）の控除率1.8%など。標準のゲームの控除率・確率は書かれていない</p><p class="dfr"><span class="dfl">この記事</span>フェイスアップは別のゲームで、この記事では扱わない</p></div><figcaption>※数字・ルールの書き方の差と、この記事での扱い（出典はこの記事の末尾）</figcaption></figure>
+<p>この記事の方法で数えて確かめたものと、出典の記述を確かめきれなかったものを、分けて書きました。2026年12月3日に検索した範囲では、日本語で、ハウスウェイ同士の結果を整数の組合せ数まで数えたページは、見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-how">前提と確認のしかた</h2>
+<p><b>この記事は、ハウスウェイ同士で、1対1・1回に1を賭ける場合の計算です。</b>実在する店の営業を保証するものではありません。</p>
+<figure class="tiles "><div class="tl"><p class="tn">20億組</p><p class="tt">乱数で組んだ（自分・ディーラー）の勝敗。3つの割合とも標準誤差の1.0倍以内。9つの細かい結果でも最大2.3倍</p></div><div class="tl"><p class="tn">12,000手</p><p class="tt">別実装のハウスウェイ（Python）と、表の分け方が全部一致（不一致0）</p></div><div class="tl"><p class="tn">21枚</p><p class="tt">小さい山札（5ランク×4スート＋ジョーカー）で、総当たりと全数計算の結果が整数まで一致</p></div><figcaption>3つの確認は、それぞれ別の誤りを見つけるためのものです（下の本文）。</figcaption></figure>
+<ol>
+<li>全数計算（方法A）は、小さい山札（5ランク×4スート＋ジョーカーの21枚）で、全ての組を総当たりした結果と、整数まで一致しました。大きい列挙を、並べ替えずに個数表で数える近道も、同じ山札で確かめました。</li>
+<li>ハウスウェイの別実装（方法B）は、21通りの分け方を全部作り、性質で選ぶ書き方にして、手の分け方が表と同じかを、12,000手（無作為・ジョーカー入り・同じスートが多い手・連続した数字が多い手を3,000手ずつ）で確かめ、不一致は0でした。</li>
+<li>乱数は、20億組を実際に配り、表から分け方を引いて、勝敗を数えました。3つの割合とも標準誤差の1.0倍以内で、全数と一致しました。</li>
+<li>7枚の組合せ数154,143,080通りと、7枚の重ならない組8.25兆は、整数の積に一致しました。</li>
+</ol>
+<div class="tablebox fit kv"><table style="min-width:0"><caption>※乱数（20億組）と、全数の割合の比較（ハウスウェイ同士）。標準誤差に対するずれ（z値）</caption><thead><tr><th scope="col">結果</th><th scope="col">全数の割合</th><th scope="col">乱数の割合</th><th scope="col">z値</th></tr></thead><tbody><tr><th scope="row">勝ち</th><td data-label="全数の割合">28.6136%</td><td data-label="乱数の割合">28.6136%</td><td data-label="z値">0.05</td></tr><tr><th scope="row">引き分け</th><td data-label="全数の割合">41.4772%</td><td data-label="乱数の割合">41.4782%</td><td data-label="z値">0.91</td></tr><tr><th scope="row">負け</th><td data-label="全数の割合">29.9092%</td><td data-label="乱数の割合">29.9082%</td><td data-label="z値">−1.02</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>ハウスウェイの実装は、文章を筆者が読んだものです。WoOの付録とは、全部は一致していません（前91行のうち17行、後ろ80行のうち64行が一致）。</li>
+<li>他の店のハウスウェイ、手数料のない版、フェイスアップ、サイドベット（Fortune・Emperor's Challenge など）は、数えていません。</li>
+<li>5%の手数料を、勝ち分から引く計算で数えています。現金のやり取りがある実店舗・オンラインの運営は、この記事の対象外です。</li>
+</ul>
+
+<h2 id="h-src">参考にした資料</h2>
+<ul class="src">
+<li>Wizard of Odds「Pai Gow Poker」<a href="https://wizardofodds.com/games/pai-gow-poker/" rel="nofollow noopener">https://wizardofodds.com/games/pai-gow-poker/</a> （ルール・結果の表・手の確率。最終更新2026年8月3日。2026年12月3日に確認）</li>
+<li>Wizard of Odds「The House Way for Pai Gow Poker at the Trump Plaza」<a href="https://wizardofodds.com/games/pai-gow-poker/house-way/trump-plaza-atlantic-city/" rel="nofollow noopener">https://wizardofodds.com/games/pai-gow-poker/house-way/trump-plaza-atlantic-city/</a> （この記事のハウスウェイ。最終更新2026年10月30日。2026年12月3日に確認）</li>
+<li>Wizard of Odds「Foxwoods Pai Gow Poker House Way」<a href="https://wizardofodds.com/games/pai-gow-poker/house-way/foxwoods/" rel="nofollow noopener">https://wizardofodds.com/games/pai-gow-poker/house-way/foxwoods/</a> （比較用。2026年12月3日に確認）</li>
+<li>Wizard of Odds「Pai Gow Poker Power Ratings」<a href="https://wizardofodds.com/games/pai-gow-poker/appendix/1/" rel="nofollow noopener">https://wizardofodds.com/games/pai-gow-poker/appendix/1/</a> （Trump Plazaのハウスウェイでディーラーが作る手の組合せ数。2026年12月3日に確認）</li>
+<li>Pagat「Pai Gow Poker」<a href="https://www.pagat.com/partition/paigowp.html">https://www.pagat.com/partition/paigowp.html</a> （ルール・同じ手の扱い。2026年12月3日に確認）</li>
+<li>Wikipedia「Pai gow poker」<a href="https://en.wikipedia.org/wiki/Pai_gow_poker">https://en.wikipedia.org/wiki/Pai_gow_poker</a> （ルールの概要・フェイスアップ。2026年12月3日に確認）</li>
+<li>Wizard of Odds（日本語）「パイガオポーカー」<a href="https://jp.wizardofodds.com/games/pai-gow-poker/" rel="nofollow noopener">https://jp.wizardofodds.com/games/pai-gow-poker/</a> （構成の確認のみ。2026年12月3日に確認）</li>
+</ul>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">パイゴウポーカーの控除率は？</span><br>ハウスウェイ同士で、ディーラーがバンカーのとき、手数料5%込みで2.73%です（全数計算）。手数料なしなら1.30%、自分がバンカーなら0.20%です。WoOの表は2.72%で、数え方の細部が違う可能性があります。</li>
+<li><span class="fq">引き分け（プッシュ）はどれくらい？</span><br>ハウスウェイ同士で41.5%です。勝ちは28.6%、負けは29.9%です。後ろだけ勝つ、前だけ勝つ、が、それぞれ約20%あります。</li>
+<li><span class="fq">5%の手数料は、控除率に入っていますか？</span><br>はい。2.73%のうち1.43%が手数料、1.30%が、同じ手をバンカーの勝ちにする規則です。</li>
+<li><span class="fq">自分がバンカーだと、どうなりますか？</span><br>手数料5%込みで、損失が0.20%まで減ります（ハウスウェイ同士・1対1の数え方）。手数料がなければ、1.30%の有利になります。</li>
+<li><span class="fq">ハウスウェイは最適な打ち方ですか？</span><br>いいえ。「勝つ確率の積」で選ぶ簡単な打ち方でも、控除率は2.47%と、0.25ポイント下がりました。真の最適な打ち方は未確認です。</li>
+<li><span class="fq">ジョーカーは、どう使いますか？</span><br>Aとして使うか、ストレート・フラッシュ・ストレートフラッシュを完成させるときだけ使えます（Wizard of Odds・Pagat）。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.73%</p><p class="tt">控除率（ディーラーがバンカー・手数料5%込み）</p></div><div class="tl"><p class="tn">41.5%</p><p class="tt">引き分けの割合</p></div><div class="tl"><p class="tn">0.20%</p><p class="tt">自分がバンカーのときの損失</p></div><figcaption>※まとめの数字も、全数計算（ハウスウェイ同士）の値です。</figcaption></figure>
+<ul>
+<li>ハウスウェイ同士は、勝ち28.6%・引き分け41.5%・負け29.9%で、控除率は2.73%です。</li>
+<li>控除率の約半分は5%の手数料、残りは、同じ強さの手をバンカーの勝ちにする規則です。</li>
+<li>WoOの結果の表とは、勝ちで0.5ポイント違い、理由は未確認です。</li>
+<li>自分の分け方を変えるだけで、控除率は2.47%まで動きますが、最適は未確認です。</li>
+<li>100回の合計が0を超える確率は36%です。</li>
+</ul>
+<p>次の1アクションは、手数料のある別のゲームと並べることです。<a href="/betting/baccarat">バカラの確率と控除率</a>は、バンカーの勝ち分から5%を引く方式で、控除率は1.06%です。ディーラーとの1対1のポーカー系なら、<a href="/betting/casino-holdem">カジノホールデムの控除率</a>・<a href="/betting/three-card-poker">スリーカードポーカー</a>があります。連敗の長さは<a href="/betting/renpai">連敗確率の計算機</a>、仮想の資金が尽きるまでの回数は<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
