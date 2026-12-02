@@ -24,6 +24,7 @@
   .date{color:var(--sub);font-size:14px;margin-top:24px;}
   footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--sub);}
   footer a{margin-right:12px;}
+  .fl{display:flex;flex-wrap:wrap;gap:0 18px}.fl a{margin:0;white-space:nowrap;padding:12px 0}
 </style><!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
 <script src="/oc.js" defer></script>
@@ -87,4 +88,4 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<footer><a href="./">GTO Coach</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
+<footer><nav class="fl"><a href="./">GTO Coach</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></nav></footer></div></body></html>

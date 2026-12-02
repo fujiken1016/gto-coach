@@ -79,7 +79,9 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 ここでは一次情報の数字だけを並べ、そのうえで「同じ資金を回し続けると何が残るのか」を計算します。
 </div>
 
-<h2>券種別の払戻率と控除率（JRA・一次情報）</h2>
+<details class="toc" id="toc"><summary>目次（7項目）</summary><ol><li><a href="#t1">券種別の払戻率と控除率（JRA・一次情報）</a></li><li><a href="#t2">競艇（ボートレース）の払戻率</a></li><li><a href="#t3">カジノのゲームと比べると</a></li><li><a href="#t4">控除率の壁：1回20%でも、回し続けると指数で消える</a></li><li><a href="#t5">回収率100%に必要な的中率</a></li><li><a href="#t6">この数字を使ってできること</a></li><li><a href="#t7">出典（一次情報）</a></li></ol></details>
+
+<h2 id="t1">券種別の払戻率と控除率（JRA・一次情報）</h2>
 <p>JRA公式「馬券のルール」に掲載されている<b>勝馬投票法ごとの設定払戻率【平成26年6月7日以降】</b>です。</p>
 <div class="tablebox">
 <table>
@@ -102,7 +104,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 「百分の七十以上農林水産大臣が定める率以下の範囲内で日本中央競馬会が定める率」を乗じた額と規定しています。
 つまり<b>法律上の下限は払戻率70%（控除率30%）</b>で、その範囲内でJRAが券種ごとに決めています。</small></p>
 
-<h2>競艇（ボートレース）の払戻率</h2>
+<h2 id="t2">競艇（ボートレース）の払戻率</h2>
 <div class="stats"><div class="stat"><div class="v">75%</div><div class="l">払戻金の下限（売上金の100分の75）</div></div><div class="stat"><div class="v">25%</div><div class="l">控除率</div></div><div class="stat"><div class="v">昭和26年</div><div class="l">モーターボート競走法の制定（第15条が払戻率を規定）</div></div></div>
 <p>BOAT RACE公式の用語辞典「払戻金」の記述です。</p>
 <div class="eq">
@@ -112,7 +114,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 <p>モーターボート競走法（第15条）は、払戻金を売上金の「百分の七十五以上国土交通大臣が定める率以下の範囲内で施行者が定める率」と規定しています。
 <b>競馬と違い、法律上の下限が75%</b>である点が形式的な違いです。</p>
 
-<h2>カジノのゲームと比べると</h2>
+<h2 id="t3">カジノのゲームと比べると</h2>
 <p>控除率は、同じ「1円賭けたときにいくら失うか」という物差しで比較できます。</p>
 <div class="tablebox">
 <table>
@@ -136,7 +138,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 ここで比較しているのは<b>控除率という数字の大きさだけ</b>です。
 </div>
 
-<h2>控除率の壁：1回20%でも、回し続けると指数で消える</h2>
+<h2 id="t4">控除率の壁：1回20%でも、回し続けると指数で消える</h2>
 <p>控除率20%を「5回に1回ぶん減る」と受け取ると、実際より軽く見えます。
 的中したお金をまた次のレースに入れる（＝資金を回転させる）と、残る額は掛け算で減っていきます。</p>
 <div class="eq">
@@ -167,7 +169,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
   <div id="wall"></div>
 </div>
 
-<h2>回収率100%に必要な的中率</h2>
+<h2 id="t5">回収率100%に必要な的中率</h2>
 <p>期待値がプラスマイナスゼロになる的中率は <code>1 ÷ オッズ</code> です。
 一方で平均的な購入者の的中率は <code>払戻率 ÷ オッズ</code>。この差が控除率のぶんです。</p>
 <div class="tablebox">
@@ -186,7 +188,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 控除率は予想の巧拙に関係なくかかるので、<b>予想が平均どおりに上手いだけでは足りません</b>。
 これが「回収率100%の壁」の中身です。</p>
 
-<h2>この数字を使ってできること</h2>
+<h2 id="t6">この数字を使ってできること</h2>
 <p>控除率は「必ず負ける」という意味ではなく、<b>期待値の基準線がどこにあるか</b>を示す数字です。
 資金管理法のシミュレーターと合わせて読むと、次のことが確かめられます。</p>
 <ul>
@@ -205,7 +207,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
   <a href="/edge/takarakuji">宝くじの還元率が50%を超えられない理由</a>
 </div>
 
-<h2>出典（一次情報）</h2>
+<h2 id="t7">出典（一次情報）</h2>
 <ul>
   <li>JRA公式「馬券のルール」＞勝馬投票法ごとの払戻率について【平成26年6月7日以降】 — <a href="https://www.jra.go.jp/kouza/baken/" target="_blank" rel="noopener">jra.go.jp/kouza/baken/</a></li>
   <li>競馬法（昭和23年法律第158号）第8条 — 払戻対象総額は売得金の「百分の七十以上農林水産大臣が定める率以下の範囲内」</li>
@@ -238,8 +240,8 @@ document.addEventListener('click',function(e){
 <footer>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
-  <div>
-    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  <div class="fl">
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
   </div>
 </footer>
 

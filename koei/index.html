@@ -90,7 +90,9 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 <b>資金管理の方法を変えると何が変わって、何が変わらないのか</b>を、数式と実測で切り分ける場所です。
 </div>
 
-<h2>先に結論：資金管理は期待値を1円も動かさない</h2>
+<details class="toc" id="toc"><summary>目次（8項目）</summary><ol><li><a href="#t1">先に結論：資金管理は期待値を1円も動かさない</a></li><li><a href="#t2">公営競技がカジノと決定的に違う3点</a></li><li><a href="#sim-heading">公営競技 資金管理法シミュレーター</a></li><li><a href="#t3">試してほしい4つの設定</a></li><li><a href="#t4">実測：資金管理の方法を変えると何が変わるか</a></li><li><a href="#t5">手法別・競技別のくわしい解説</a></li><li><a href="#t6">この話をもっと深く知るための本</a></li><li><a href="#t7">出典（一次情報）</a></li></ol></details>
+
+<h2 id="t1">先に結論：資金管理は期待値を1円も動かさない</h2>
 <p>賭け金 <code>b</code>、オッズ <code>o</code>倍（元返し込み）、的中率 <code>p</code> とすると、1回の賭けの期待収支はこうなります。</p>
 <div class="eq">
 E[1回の収支] ＝ b ×（p × o − 1）＝ − b ×（1 − p×o）
@@ -110,7 +112,7 @@ E[トータルの収支] ＝ −（控除率）×（賭けた総額）
 同じ画面の「合計収支」と「回収率」を必ずセットで見てください。
 </div>
 
-<h2>公営競技がカジノと決定的に違う3点</h2>
+<h2 id="t2">公営競技がカジノと決定的に違う3点</h2>
 
 <h3>1｜オッズが固定ではない</h3>
 <p>カジノの赤／黒は常に2.0倍です。公営競技はレースごとにオッズが変わります。
@@ -181,7 +183,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
   <div id="sim" data-ticket="win"></div>
 </div>
 
-<h2>試してほしい4つの設定</h2>
+<h2 id="t3">試してほしい4つの設定</h2>
 <div class="stats"><div class="stat"><div class="v">53%</div><div class="l">複勝（オッズ1.5）の的中率。それでも破綻はむしろ増える</div></div><div class="stat"><div class="v">1.03倍</div><div class="l">3連単（オッズ40）で賭け金が増える倍率</div></div><div class="stat"><div class="v">1.8%</div><div class="l">3連単の的中率</div></div><div class="stat"><div class="v neg">69%</div><div class="l">3連単で20連敗が起きる確率</div></div></div>
 
 <h3>1｜「プラスで終わる割合」と「勝てる」は別物</h3>
@@ -202,7 +204,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
 <b>負ける原因は資金管理の方法ではなく控除率です。</b>
 そのうえで破綻率は0になりません。資金が有限である限り、賭け金を増やし続ける方法はいつか止まります。</p>
 
-<h2>実測：資金管理の方法を変えると何が変わるか</h2>
+<h2 id="t4">実測：資金管理の方法を変えると何が変わるか</h2>
 <p>下のシミュレーターで実際に回した結果です。<b>券種＝JRA単勝／オッズ3.0倍（的中率26.67%）／初期資金10万円／
 基準1,000円／1レース上限50,000円／100レース／5,000セッション／乱数シード <code>20260902</code></b>。
 同じ数字を入れれば、この表はそのまま再現できます。</p>
@@ -235,7 +237,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
 損失回収型はプラス率38.6%と最も「勝てているように見える」のに、平均収支は定額の1.8倍のマイナスです。
 <b>勝った回数は、勝っているかどうかの証拠になりません。</b></p>
 
-<h2>手法別・競技別のくわしい解説</h2>
+<h2 id="t5">手法別・競技別のくわしい解説</h2>
 <div class="cards">
   <a class="card" href="/koei/martingale-keiba">
     <b>マーチンゲール法 × 競馬</b>
@@ -252,7 +254,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
 </div>
 
 <section class="books" id="books">
-  <div class="books-head"><h2>この話をもっと深く知るための本</h2><span class="pr-badge">広告・PR</span></div>
+  <div class="books-head"><h2 id="t6">この話をもっと深く知るための本</h2><span class="pr-badge">広告・PR</span></div>
 <div class="stats"><div class="stat"><div class="v">3冊</div><div class="l">紹介するのは書籍だけ</div></div><div class="stat"><div class="v">0件</div><div class="l">賭博への誘導</div></div></div>
   <p class="books-lead">当サイトは<b>書籍・学習コンテンツのみ</b>を紹介します。オンラインカジノ等の賭博サービスへの誘導は一切行いません。<br>
   ここで扱っているのは「確率と期待値」の話なので、その背景を扱った定番書を挙げます。</p>
@@ -292,7 +294,7 @@ n連敗のあとに的中したときの純益はこうなります。</p>
   <a href="/betting/cocomo">ココモ法（カジノ）</a>
 </div>
 
-<h2>出典（一次情報）</h2>
+<h2 id="t7">出典（一次情報）</h2>
 <ul>
   <li>払戻率（競馬）：JRA公式「馬券のルール」内の<b>勝馬投票法ごとの払戻率について【平成26年6月7日以降】</b> — <a href="https://www.jra.go.jp/kouza/baken/" target="_blank" rel="noopener">jra.go.jp/kouza/baken/</a></li>
   <li>払戻率の法定範囲（競馬）：<b>競馬法</b>（昭和23年法律第158号）— 売得金の「百分の七十以上農林水産大臣が定める率以下の範囲内」</li>
@@ -326,8 +328,8 @@ document.addEventListener('click',function(e){
 <footer>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
-  <div>
-    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  <div class="fl">
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
   </div>
 </footer>
 

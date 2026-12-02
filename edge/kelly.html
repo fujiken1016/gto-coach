@@ -84,16 +84,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 自分で入れた数字で「増える速さ」がどこでゼロになるかまで数値計算します。
 </div>
 
-<div class="lead toc" id="toc">
-<b>目次</b>
-<ol style="margin-bottom:0">
-<li><a href="#s1">なぜ「平均」ではなく「対数」で考えるのか</a></li>
-<li><a href="#s2">計算機</a></li>
-<li><a href="#s3">この式が言っている、3つのこと</a></li>
-<li><a href="#s4">前提にしていること（当てはまらない場合）</a></li>
-<li><a href="#s5">まとめと、次の1アクション</a></li>
-</ol>
-</div>
+<details class="toc" id="toc"><summary>目次（5項目）</summary><ol><li><a href="#s1">なぜ「平均」ではなく「対数」で考えるのか</a></li><li><a href="#s2">計算機</a></li><li><a href="#s3">この式が言っている、3つのこと</a></li><li><a href="#s4">前提にしていること（当てはまらない場合）</a></li><li><a href="#s5">まとめと、次の1アクション</a></li></ol></details>
 
 <h2 id="s1">1. なぜ「平均」ではなく「対数」で考えるのか</h2>
 <div class="stats"><div class="stat"><div class="v"><span style="white-space:nowrap">f* ＝</span><br><span style="white-space:nowrap">(b·p − q) / b</span></div><div class="l">ケリー基準の答え（g(f) を最大にする賭け金比率）</div></div><div class="stat"><div class="v neg">0以下</div><div class="l">b·p − q が0以下なら f* も0以下＝「賭けるな」と数式が答えている</div></div><div class="stat"><div class="v">≒ 2f*</div><div class="l">g(f) が再び0に戻る比率。その先はマイナス＝張りすぎ</div></div></div>
@@ -332,7 +323,7 @@ document.addEventListener('click',function(e){
 },true);
 </script>
 <footer>
-<a href="/">勝負ラボ</a> ／ <a href="/about">運営者情報</a> ／ <a href="/disclaimer">免責事項</a> ／ <a href="/privacy">プライバシーポリシー</a><br>
+<nav class="fl"><a href="/">勝負ラボ</a><a href="/about">運営者情報</a><a href="/disclaimer">免責事項</a><a href="/privacy">プライバシーポリシー</a></nav>
 本ページは確率・期待値の学習を目的としたもので、賭博行為の勧誘を目的としたものではありません。
 </footer>
 

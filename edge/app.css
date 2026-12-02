@@ -116,3 +116,36 @@ footer a{color:var(--d-text-muted);display:inline-block;min-height:48px;padding:
 .stat .l,.stat .v{text-wrap:balance;}
 
 sup,sub{font-size:14px;line-height:0}
+
+/* J1177: 目次（長い面の先頭に畳んで置く。手本＝Wizard of Odds の「On this page」・マイベストの目次） */
+details.toc{background:var(--d-surface);border:1px solid var(--d-line);border-left:4px solid var(--ok);border-radius:12px;margin:16px 0;padding:0;}
+details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 16px;font-weight:700;font-size:16px;}
+details.toc>summary::-webkit-details-marker{display:none;}
+details.toc>summary::after{content:"＋";color:var(--accent);font-size:20px;line-height:1;}
+details.toc[open]>summary::after{content:"－";}
+details.toc ol{margin:0 16px 10px 38px;}
+details.toc li{margin:0;}
+details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;}
+.fl{display:flex;flex-wrap:wrap;gap:0 18px;}
+.fl a{white-space:nowrap;}
+footer .fl a{padding:11px 0;}
+/* J1177: 先頭の飾り画像は中央が空の額縁＝高さを3:1に詰めて、空白を減らす（手本＝マイベスト/Wizard of Odds は中身のあるヒーロー画像） */
+.eye img{aspect-ratio:3/1;object-position:50% 6%;}
+/* J1177: 奇数個の要点ボックスは最後の1枚を全幅にして、片側だけ空く状態を作らない */
+@media(max-width:520px){.stats .stat:last-child:nth-child(odd){grid-column:1/-1;}}
+/* J1177: スマホ(≤560px)の比較表は「行＝1枚のカード」にする。表のままだと右端の根拠列が枠からはみ出して切れる（J540 の畳み込みでも解消せず） */
+@media(max-width:560px){
+  .tablebox{overflow:hidden;background:var(--d-surface);}
+  .tablebox table{display:block;min-width:0;}
+  .tablebox thead{display:none;}
+  .tablebox tbody{display:block;}
+  .tablebox tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding:12px 14px;border-bottom:1px solid var(--d-line);}
+  .tablebox tr:last-child{border-bottom:0;}
+  .tablebox td{display:block;padding:0;border:0;min-width:0;width:auto;text-align:left;white-space:normal;}
+  .tablebox td:first-child{grid-column:1;font-size:16px;line-height:1.5;}
+  .tablebox td:nth-child(2){display:contents;font-size:16px;white-space:nowrap;font-weight:700;text-align:right;}
+  .tablebox td:nth-child(2) .src{grid-column:1/-1;text-align:left;margin-top:-2px;white-space:normal;font-weight:400;font-size:14px;line-height:1.5;}
+  .tablebox td:nth-child(3){display:none;}
+  .tablebox td:nth-child(4){grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--d-text-muted);min-width:0;}
+  .tablebox td:nth-child(4)::before{content:"根拠：";}
+}

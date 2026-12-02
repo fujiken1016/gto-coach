@@ -19,3 +19,17 @@ body .eq .small,body .field label,body .field .hint,body .scrollhint,body code,b
 body .books-lead,body .books-lead b,body .ba,body .bd,body .bl,body .pr-badge{font-size:14px;}
 body .book .ba,body .book .bd,body .book .bl{font-size:14px;}
 body .books-disc,body footer,body footer *{font-size:14px;}
+
+/* J1177: 目次（長い面の先頭に畳んで置く。手本＝Wizard of Odds の「On this page」・マイベストの目次） */
+details.toc{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--mint);border-radius:12px;margin:14px 0;padding:0;}
+details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:700;font-size:16px;color:#d6ddfa;}
+details.toc>summary::-webkit-details-marker{display:none;}
+details.toc>summary::after{content:"＋";color:var(--cyan);font-size:20px;line-height:1;}
+details.toc[open]>summary::after{content:"－";}
+details.toc ol{margin:0 14px 10px 38px;}
+details.toc li{margin:0;}
+details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;}
+.fl{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;}
+.fl a{white-space:nowrap;}
+/* J1177: 奇数個の要点ボックスは最後の1枚を全幅にする */
+@media(max-width:559px){.stats .stat:last-child:nth-child(odd){grid-column:1/-1;}}
