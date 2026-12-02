@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>21+3・パーフェクトペアの控除率｜ブラックジャックのサイドベットをデッキ数別に全数で計算</title>
+<meta name="description" content="ブラックジャックのサイドベット21+3とパーフェクトペアの控除率を、デッキ数1〜8組で全数計算。表①の21+3は6組4.62%・8組3.70%、表Aのパーフェクトペアは6組6.11%。公開数字との食い違いの原因も。現金は扱いません。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/blackjack-side-bets">
+<meta property="og:title" content="21+3・パーフェクトペアの控除率｜ブラックジャックのサイドベットをデッキ数別に全数で計算">
+<meta property="og:image" content="https://shoubu-lab.com/og_blackjack_side_bets.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_blackjack_side_bets.jpg">
+<meta property="og:description" content="ブラックジャックのサイドベット21+3とパーフェクトペアの控除率を、デッキ数1〜8組で全数計算。表①の21+3は6組4.62%・8組3.70%、表Aのパーフェクトペアは6組6.11%。公開数字との食い違いの原因も。現金は扱いません。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/blackjack-side-bets">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"21+3・パーフェクトペアの控除率｜ブラックジャックのサイドベットをデッキ数別に全数で計算","description":"ブラックジャックのサイドベット21+3とパーフェクトペアの控除率を、デッキ数1〜8組で全数計算。表①の21+3は6組4.62%・8組3.70%、表Aのパーフェクトペアは6組6.11%。公開数字との食い違いの原因も。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/blackjack-side-bets","inLanguage":"ja","datePublished":"2026-12-02T12:00:00+09:00","dateModified":"2026-12-02T12:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"21+3・パーフェクトペアの控除率","item":"https://shoubu-lab.com/betting/blackjack-side-bets"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<style>
+/* /betting/blackjack-side-bets 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ 21+3・パーフェクトペアの控除率</div>
+<h1>21+3とパーフェクトペアの控除率は？デッキ数1〜8組で全数を数えた（6組で4.62%と6.11%）</h1>
+<figure class="eye"><img src="/betting/img/sb-1024.webp" srcset="/betting/img/sb-640.webp 640w, /betting/img/sb-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（卓に積まれた無地の青と白のチップ）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+ブラックジャックのサイドベットは、本体の勝ち負けとは別に、最初の札の形に払戻が出る賭けです。<b>21+3の控除率は、よくある配当表（100/40/30/10/5）で、6組なら4.62%、8組なら3.70%です。</b>パーフェクトペア（25/12/6）は、6組で6.11%、8組で4.10%。どちらも、デッキ数で大きく動きます。山札の全数を数えて、公開数字との食い違いの原因も確かめました（数字は、2026年12月2日時点の計算値です）。
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-concl">結論：デッキ数で、控除率はこう動く</a></li>
+<li><a href="#h-rule">2つの賭けのルールと、配当表</a></li>
+<li><a href="#h-p3">21+3の役が出る確率（デッキ数別）</a></li>
+<li><a href="#h-e3">21+3の控除率：デッキ数×配当表</a></li>
+<li><a href="#h-why">デッキ数が増えると、なぜ下がるのか</a></li>
+<li><a href="#h-pp">パーフェクトペアの確率と控除率</a></li>
+<li><a href="#h-run">100回・1,000回続けた結果</a></li>
+<li><a href="#h-shoe">山札の途中では、期待値はどう動くか</a></li>
+<li><a href="#h-diff">公開数字との食い違いと、その原因</a></li>
+<li><a href="#h-limit">この計算の前提と限界</a></li>
+<li><a href="#h-how">計算方法と突合</a></li>
+<li><a href="#h-ref">出典と照合</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-concl">結論：デッキ数で、控除率はこう動く</h2>
+<figure class="tiles "><div class="tl"><p class="tn">4.62%</p><p class="tt">表①・6組の21+3の控除率</p></div><div class="tl"><p class="tn">3.70%</p><p class="tt">表①・8組の21+3の控除率</p></div><div class="tl"><p class="tn">18.21%</p><p class="tt">表①・1組の21+3の控除率</p></div><figcaption>同じ配当表でも、デッキ数で約14.5ポイントの差が出ます。</figcaption></figure>
+<p>※数字は、この記事の全数計算（2026年12月2日時点）の値です。賭け金は仮想の単位で、現金は扱いません。</p>
+<ul>
+<li><b>21+3（表①）は、1組で18.21%、2組で11.17%、4組で6.39%、6組で4.62%、8組で3.70%です。</b>デッキが増えるほど、下がります。</li>
+<li><b>パーフェクトペア（表A）は、1組で47.06%、2組で22.33%、4組で10.14%、6組で6.11%、8組で4.10%です。</b>1組では、完全ペアが出ません。</li>
+<li>配当表の違いも大きく、同じ6組の21+3でも、表①は4.62%、表②は7.14%です。25対1を30対1にするだけで、約2.5ポイント動きます。</li>
+<li>どちらも、ブラックジャック本体（6デッキ・基本戦略で0.40%、乱数の実測）より、大きな損です。本体の控除率は、<a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>にまとめています。</li>
+</ul>
+<p>※賭け金は仮想で、この記事は賭けを勧めるものではありません。配当表と組数は店ごとに違い、ここの表は、公開資料にある例の計算値です。</p>
+
+<h2 id="h-rule">2つの賭けのルールと、配当表</h2>
+<p>どちらも、ブラックジャックの最初の札が配られた時点で決まる、別の賭けです。使う札は、次の図のとおりです。</p>
+<figure class="fg"><svg viewBox="0 0 320 196" role="img" aria-label="21+3は、あなたの最初の2枚とディーラーのアップカードの3枚で、パーフェクトペアは、あなたの最初の2枚だけで判定する" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="16" font-weight="700">21+3</text><rect x="16" y="42" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="60" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="42" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="156" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="42" width="96" height="36" rx="8" fill="#0d1230" stroke="#ffd23e"/><text x="256" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">ディーラー表</text><rect x="4" y="100" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="124" fill="#eef2ff" font-size="16" font-weight="700">パーフェクトペア</text><rect x="16" y="136" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="60" y="159" fill="#eef2ff" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="136" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="156" y="159" fill="#eef2ff" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="132" width="96" height="46" rx="8" fill="none" stroke="#2b3770" stroke-dasharray="4 3"/><text x="256" y="152" fill="#aab3e6" font-size="14" text-anchor="middle">ディーラー</text><text x="256" y="170" fill="#aab3e6" font-size="14" text-anchor="middle">札は不使用</text></svg><figcaption>※判定に使う札。どちらも、ブラックジャック本体の勝ち負けとは関係なく、最初の札が配られた時点で決まります。</figcaption></figure>
+<ul>
+<li><b>21+3：</b>あなたの最初の2枚と、ディーラーのアップカード（表向きの1枚）の3枚を、ポーカーの役に見立てます。同スートの同じ札3枚・ストレートフラッシュ・スリーカード・ストレート・フラッシュに払戻が出ます。エースは、A-2-3でもQ-K-Aでもストレートに使え、K-A-2は使えません。</li>
+<li><b>パーフェクトペア：</b>あなたの最初の2枚が、同じランクのペアなら払戻です。同じ札2枚（同スート）が完全ペア、同色の別スートが同色ペア、色が違えば異色ペアです。</li>
+</ul>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※21+3の配当表の例（対1。Wizard of Oddsが紹介している版から選んだ4つ）</caption><thead><tr><th scope="col">役</th><th scope="col">表①</th><th scope="col">表②</th><th scope="col">表③</th><th scope="col">表④</th></tr></thead><tbody><tr><th scope="row">同スートの同じ札3枚</th><td>100</td><td>100</td><td>100</td><td>9</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>40</td><td>40</td><td>35</td><td>9</td></tr><tr><th scope="row">スリーカード</th><td>30</td><td>25</td><td>33</td><td>9</td></tr><tr><th scope="row">ストレート</th><td>10</td><td>10</td><td>10</td><td>9</td></tr><tr><th scope="row">フラッシュ</th><td>5</td><td>5</td><td>5</td><td>9</td></tr></tbody></table></div>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※パーフェクトペアの配当表の例（対1。Wizard of Oddsの版1の4つ）</caption><thead><tr><th scope="col">ペアの種類</th><th scope="col">表A</th><th scope="col">表B</th><th scope="col">表C</th><th scope="col">表D</th></tr></thead><tbody><tr><th scope="row">完全ペア（同ランク・同スート）</th><td>25</td><td>30</td><td>25</td><td>25</td></tr><tr><th scope="row">同色ペア（同ランク・同色の別スート）</th><td>12</td><td>10</td><td>12</td><td>15</td></tr><tr><th scope="row">異色ペア（同ランク・色が違う）</th><td>6</td><td>5</td><td>5</td><td>5</td></tr></tbody></table></div>
+<p>表の配当は、Wizard of Oddsが紹介している版から選びました。21+3の表④は、ストレート以上が全部9対1という版で、casino.orgは、これを最初の21+3の配当と書いています。店で出ている配当は、これらと違うことがあります。</p>
+
+<h2 id="h-p3">21+3の役が出る確率（デッキ数別）</h2>
+<figure class="tiles "><div class="tl"><p class="tn">9.68%</p><p class="tt">6組で、何か払戻になる確率（フラッシュ以上）</p></div><div class="tl"><p class="tn">4,820回に1回</p><p class="tt">6組で、同スートの同じ札3枚（最高配当）が出る頻度</p></div><div class="tl"><p class="tn">3.26%</p><p class="tt">1組のストレートの確率（8組は3.09%）</p></div><figcaption>米国式で、あなたの2枚＋ディーラーの1枚の、3枚の全部（6組なら30,079,920通り）を数えました。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">フラッシュ</p><div class="br2"><span class="bl2">1,000回で</span><span class="bt2x"><i style="width:97.37%"></i></span><span class="bv2">58.42回</span></div></div><div class="bg2"><p class="bn2">ストレート</p><div class="br2"><span class="bl2">1,000回で</span><span class="bt2x"><i style="width:51.70%"></i></span><span class="bv2">31.02回</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">1,000回で</span><span class="bt2x"><i style="width:8.40%"></i></span><span class="bv2">5.04回</span></div></div><div class="bg2"><p class="bn2">ストレートフラッシュ</p><div class="br2"><span class="bl2">1,000回で</span><span class="bt2x"><i style="width:3.45%"></i></span><span class="bv2">2.07回</span></div></div><div class="bg2"><p class="bn2">同スート3枚</p><div class="br2"><span class="bl2">1,000回で</span><span class="bt2x"><i style="width:0.35%"></i></span><span class="bv2">0.21回</span></div></div><figcaption>※6組の21+3で、1,000回に何回その役が出るか。棒は60回を満点とした長さです。最高配当の同スート3枚は、1,000回で0.2回です。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※21+3の、まれな役の確率（全数計算。スリーカードとストレートフラッシュ・同スートの同じ札3枚）。「1/N」は、N回に1回の意味</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">同スート3枚</th><th scope="col">ストレート<br>フラッシュ</th><th scope="col">スリーカード</th></tr></thead><tbody><tr><th scope="row">1組</th><td>出ない</td><td>0.2172%<br>1/460</td><td>0.2353%<br>1/425</td></tr><tr><th scope="row">2組</th><td>出ない</td><td>0.2109%<br>1/474</td><td>0.3998%<br>1/250</td></tr><tr><th scope="row">4組</th><td>0.0141%<br>1/7,107</td><td>0.2078%<br>1/481</td><td>0.4784%<br>1/209</td></tr><tr><th scope="row">6組</th><td>0.0207%<br>1/4,820</td><td>0.2068%<br>1/484</td><td>0.5041%<br>1/198</td></tr><tr><th scope="row">8組</th><td>0.0244%<br>1/4,091</td><td>0.2063%<br>1/485</td><td>0.5169%<br>1/193</td></tr></tbody></table></div>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※21+3の、よく出る役の確率（全数計算）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">ストレート</th><th scope="col">フラッシュ</th><th scope="col">役なし</th></tr></thead><tbody><tr><th scope="row">1組</th><td>3.26%</td><td>4.96%</td><td>91.33%</td></tr><tr><th scope="row">2組</th><td>3.16%</td><td>5.50%</td><td>90.73%</td></tr><tr><th scope="row">4組</th><td>3.12%</td><td>5.76%</td><td>90.42%</td></tr><tr><th scope="row">6組</th><td>3.10%</td><td>5.84%</td><td>90.32%</td></tr><tr><th scope="row">8組</th><td>3.09%</td><td>5.88%</td><td>90.27%</td></tr></tbody></table></div>
+<p>※全数計算の値です。ストレートとフラッシュで、払戻になる回の大半を占めます。まれな役は、デッキ数で大きく変わります。</p>
+<ul>
+<li>同スートの同じ札3枚は、同じ札が3枚そろう必要があり、1組と2組では出ません。3組で11,935回に1回、6組で4,820回に1回、8組で4,091回に1回です。</li>
+<li>スリーカードは、1組の0.235%から、8組の0.517%に増えます。同じ札が、複数組あるぶん、そろいやすいためです。</li>
+<li>ストレートは、組が増えるとわずかに減ります（1組3.26%、8組3.09%）。フラッシュは逆に、1組4.96%から8組5.88%に増えます。</li>
+</ul>
+
+<h2 id="h-e3">21+3の控除率：デッキ数×配当表</h2>
+<figure class="fg"><div class="bg2"><p class="bn2">1組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:91.04%"></i></span><span class="bv2">18.21%</span></div></div><div class="bg2"><p class="bn2">2組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:55.84%"></i></span><span class="bv2">11.17%</span></div></div><div class="bg2"><p class="bn2">3組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:40.36%"></i></span><span class="bv2">8.07%</span></div></div><div class="bg2"><p class="bn2">4組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:31.95%"></i></span><span class="bv2">6.39%</span></div></div><div class="bg2"><p class="bn2">5組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:26.70%"></i></span><span class="bv2">5.34%</span></div></div><div class="bg2"><p class="bn2">6組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:23.10%"></i></span><span class="bv2">4.62%</span></div></div><div class="bg2"><p class="bn2">7組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:20.50%"></i></span><span class="bv2">4.10%</span></div></div><div class="bg2"><p class="bn2">8組</p><div class="br2"><span class="bl2">表①</span><span class="bt2x"><i style="width:18.52%"></i></span><span class="bv2">3.70%</span></div></div><figcaption>※21+3の控除率（表①）の、デッキ数別。棒は20%を満点とした長さです。1組から2組で約7ポイント、4組から8組で約2.7ポイント下がります。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※21+3の控除率（賭け金あたりの平均の損）。デッキ数×配当表。全数計算で、整数の分数から出した値</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">表①</th><th scope="col">表②</th><th scope="col">表③</th><th scope="col">表④</th></tr></thead><tbody><tr><th scope="row">1組</th><td>18.21%</td><td>19.38%</td><td>18.59%</td><td>13.30%</td></tr><tr><th scope="row">2組</th><td>11.17%</td><td>13.17%</td><td>11.02%</td><td>7.26%</td></tr><tr><th scope="row">3組</th><td>8.07%</td><td>10.33%</td><td>7.76%</td><td>5.25%</td></tr><tr><th scope="row">4組</th><td>6.39%</td><td>8.78%</td><td>5.99%</td><td>4.24%</td></tr><tr><th scope="row">5組</th><td>5.34%</td><td>7.81%</td><td>4.89%</td><td>3.64%</td></tr><tr><th scope="row">6組</th><td>4.62%</td><td>7.14%</td><td>4.14%</td><td>3.24%</td></tr><tr><th scope="row">7組</th><td>4.10%</td><td>6.66%</td><td>3.60%</td><td>2.95%</td></tr><tr><th scope="row">8組</th><td>3.70%</td><td>6.29%</td><td>3.18%</td><td>2.74%</td></tr></tbody></table></div>
+<p>※全数計算の値です。表①の100/40/30/10/5は、6組で4.62%、8組で3.70%です。</p>
+<ul>
+<li>デッキ数の影響は、表①で、1組と8組で14.5ポイントです。配当表より、デッキ数のほうが大きく動く面もあります。</li>
+<li>表④（9対1）は、8組で2.74%、6組で3.24%と、いちばん低いです。まれな役に大きな配当がない代わりに、ストレートとフラッシュにも9倍が出るためです。</li>
+<li>表②は、表①からスリーカードを30対1から25対1に下げただけで、6組で2.52ポイント高くなります。1つの配当の5の差が、控除率を大きく動かします。</li>
+</ul>
+
+<h2 id="h-why">デッキ数が増えると、なぜ下がるのか</h2>
+<p>表①の払戻（賭け金を返す分を含めた期待値）を、役ごとに分けて足すと、どの役が控除率を動かしているか分かります。</p>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※表①の払戻（賭け金1あたり。賭け金の返りを含めた値）を、役ごとに足した内訳。配当は同スート3枚100・ストレートフラッシュ40・スリーカード30・ストレート10・フラッシュ5（対1）。足すと「1−控除率」になる</caption><thead><tr><th scope="col">役</th><th scope="col">1組</th><th scope="col">2組</th><th scope="col">6組</th><th scope="col">8組</th></tr></thead><tbody><tr><th scope="row">同スート3枚</th><td>0.0000</td><td>0.0000</td><td>0.0210</td><td>0.0247</td></tr><tr><th scope="row">ストレート<br>フラッシュ</th><td>0.0890</td><td>0.0865</td><td>0.0848</td><td>0.0846</td></tr><tr><th scope="row">スリーカード</th><td>0.0729</td><td>0.1239</td><td>0.1563</td><td>0.1602</td></tr><tr><th scope="row">ストレート</th><td>0.3584</td><td>0.3479</td><td>0.3412</td><td>0.3404</td></tr><tr><th scope="row">フラッシュ</th><td>0.2976</td><td>0.3300</td><td>0.3505</td><td>0.3530</td></tr><tr><th scope="row">合計</th><td>0.8179</td><td>0.8883</td><td>0.9538</td><td>0.9630</td></tr><tr><th scope="row">控除率</th><td>18.21%</td><td>11.17%</td><td>4.62%</td><td>3.70%</td></tr></tbody></table></div>
+<p>※全数計算の値です。</p>
+<ul>
+<li>1組から8組で、払戻の期待は0.8179から0.9630へ、0.1450増えます。増えるのは、スリーカードが+0.0873、フラッシュが+0.0555、同スート3枚が+0.0247です。減るのは、ストレートが−0.0180、ストレートフラッシュが−0.0045です。</li>
+<li>スリーカードは、同じランクの札が増えるぶん出やすくなります。同スート3枚は、同じ札が3枚以上ないと出ないため、3組以上で初めて寄与が生じます。</li>
+<li>フラッシュが増えるのは、1組だと「同じスートの札が少しずつ減る」影響があるからです。組が増えると、3枚が同じスートになる確率は、1/16（6.25%）に近づきます（1組は5.18%、8組は6.11%）。</li>
+<li>つまり、デッキが増えて控除率が下がるのは、<b>同じランクやスートの札が増え、スリーカード・フラッシュ・同スート3枚が出やすくなる</b>からです。</li>
+<li>ブラックジャック本体は、逆向きです。<a href="/betting/blackjack-edge">同サイトの記事</a>の乱数の実測では、基準のルールの控除率は、1組の−0.09%から8組の0.43%へ、デッキが増えるほどわずかに上がります。サイドベットだけが、下がります。</li>
+</ul>
+
+<h2 id="h-pp">パーフェクトペアの確率と控除率</h2>
+<figure class="tiles "><div class="tl"><p class="tn">7.40%</p><p class="tt">6組で、最初の2枚がペアになる確率</p></div><div class="tl"><p class="tn">1.61%</p><p class="tt">6組で、完全ペアになる確率（8組は1.69%）</p></div><div class="tl"><p class="tn">6.11%</p><p class="tt">表A・6組の控除率（8組は4.10%）</p></div><figcaption>最初の2枚の全部（6組なら97,032通り）を数えました。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※パーフェクトペアの確率（全数計算。最初の2枚）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">完全ペア</th><th scope="col">同色ペア</th><th scope="col">異色ペア</th></tr></thead><tbody><tr><th scope="row">1組</th><td>出ない（0）</td><td>1.961%</td><td>3.922%</td></tr><tr><th scope="row">2組</th><td>0.971%</td><td>1.942%</td><td>3.883%</td></tr><tr><th scope="row">4組</th><td>1.449%</td><td>1.932%</td><td>3.865%</td></tr><tr><th scope="row">6組</th><td>1.608%</td><td>1.929%</td><td>3.859%</td></tr><tr><th scope="row">8組</th><td>1.687%</td><td>1.928%</td><td>3.855%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">1組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:94.12%"></i></span><span class="bv2">47.06%</span></div></div><div class="bg2"><p class="bn2">2組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:44.66%"></i></span><span class="bv2">22.33%</span></div></div><div class="bg2"><p class="bn2">3組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:28.39%"></i></span><span class="bv2">14.19%</span></div></div><div class="bg2"><p class="bn2">4組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:20.29%"></i></span><span class="bv2">10.14%</span></div></div><div class="bg2"><p class="bn2">5組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:15.44%"></i></span><span class="bv2">7.72%</span></div></div><div class="bg2"><p class="bn2">6組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:12.22%"></i></span><span class="bv2">6.11%</span></div></div><div class="bg2"><p class="bn2">7組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:9.92%"></i></span><span class="bv2">4.96%</span></div></div><div class="bg2"><p class="bn2">8組</p><div class="br2"><span class="bl2">表A</span><span class="bt2x"><i style="width:8.19%"></i></span><span class="bv2">4.10%</span></div></div><figcaption>※パーフェクトペアの控除率（表A）の、デッキ数別。棒は50%を満点とした長さです。1組では、完全ペアが出ないぶん、損が47.06%と大きくなります。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※パーフェクトペアの控除率（賭け金あたりの平均の損）。デッキ数×配当表。全数計算</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">表A</th><th scope="col">表B</th><th scope="col">表C</th><th scope="col">表D</th></tr></thead><tbody><tr><th scope="row">1組</th><td>47.06%</td><td>54.90%</td><td>50.98%</td><td>45.10%</td></tr><tr><th scope="row">2組</th><td>22.33%</td><td>25.24%</td><td>26.21%</td><td>20.39%</td></tr><tr><th scope="row">3組</th><td>14.19%</td><td>15.48%</td><td>18.06%</td><td>12.26%</td></tr><tr><th scope="row">4組</th><td>10.14%</td><td>10.63%</td><td>14.01%</td><td>8.21%</td></tr><tr><th scope="row">5組</th><td>7.72%</td><td>7.72%</td><td>11.58%</td><td>5.79%</td></tr><tr><th scope="row">6組</th><td>6.11%</td><td>5.79%</td><td>9.97%</td><td>4.18%</td></tr><tr><th scope="row">7組</th><td>4.96%</td><td>4.41%</td><td>8.82%</td><td>3.03%</td></tr><tr><th scope="row">8組</th><td>4.10%</td><td>3.37%</td><td>7.95%</td><td>2.17%</td></tr></tbody></table></div>
+<p>※全数計算の値です。</p>
+<ul>
+<li>1組では、完全ペア（同じ札2枚）が、そもそも出ません。異色ペアが3.92%、同色ペアが1.96%だけです。</li>
+<li>6組では、完全ペアが1.61%、同色ペアが1.93%、異色ペアが3.86%です。配当が大きい完全ペアが、組数で一気に増えるのが、控除率が下がる理由です。</li>
+<li>8組の表Aは4.10%、表Dは2.17%と、同色ペアの配当を12から15にするだけで、約2ポイント動きます。</li>
+<li>完全ペアを30対1に重くした表Bは、1組で54.90%と表Aより高く、8組では3.37%と表Aより低くなります。5組で、2つは同じ7.72%になります（完全ペアが出る割合が、組数で増えるため）。</li>
+</ul>
+
+<h2 id="h-run">100回・1,000回続けた結果</h2>
+<figure class="fg"><div class="bg2"><p class="bn2">21+3 100回</p><div class="br2"><span class="bl2">合計プラス</span><span class="bt2x"><i style="width:39.28%"></i></span><span class="bv2">39.3%</span></div></div><div class="bg2"><p class="bn2">21+3 1,000回</p><div class="br2"><span class="bl2">合計プラス</span><span class="bt2x"><i style="width:33.87%"></i></span><span class="bv2">33.9%</span></div></div><div class="bg2"><p class="bn2">ペア 100回</p><div class="br2"><span class="bl2">合計プラス</span><span class="bt2x"><i style="width:38.90%"></i></span><span class="bv2">38.9%</span></div></div><div class="bg2"><p class="bn2">ペア 1,000回</p><div class="br2"><span class="bl2">合計プラス</span><span class="bt2x"><i style="width:30.16%"></i></span><span class="bv2">30.2%</span></div></div><figcaption>※6組で毎回賭けを続けたとき、合計がプラスの確率。棒は100%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※6組で100回・1,000回続けた合計の損益の厳密な分布（賭け金1を毎回賭ける。21+3は表①、パーフェクトペアは表A。毎回、新しく混ぜた山札として計算。範囲は、下位5%〜上位5%の境目）</caption><thead><tr><th scope="col">賭け</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">合計が<br>プラス</th><th scope="col">5%〜95%</th></tr></thead><tbody><tr><th scope="row">21+3<br>100回</th><td>−4.6</td><td>39.2</td><td>39.3%</td><td>−59〜+67</td></tr><tr><th scope="row">21+3<br>1,000回</th><td>−46.2</td><td>124.0</td><td>33.9%</td><td>−240〜+167</td></tr><tr><th scope="row">ペア<br>100回</th><td>−6.1</td><td>38.9</td><td>38.9%</td><td>−66〜+64</td></tr><tr><th scope="row">ペア<br>1,000回</th><td>−61.1</td><td>123.0</td><td>30.2%</td><td>−258〜+147</td></tr></tbody></table></div>
+<p>※全数の確率から、続けた合計を計算した分布です。毎回、新しく混ぜた山札として数えています。</p>
+<ul>
+<li>どちらも、1回の標準偏差は約3.9で、平均の損（0.046と0.061）の、60倍以上あります。100回続けても、合計がプラスになるのは39.3%と38.9%です。</li>
+<li>1,000回では、プラスは33.9%と30.2%まで下がります。中央値は−52と−64です。</li>
+<li>連敗の長さは、<a href="/betting/renpai">連敗確率の計算機</a>、仮想の資金が尽きるまでの回数は、<a href="/betting/hasan">破産確率の計算機</a>で、確かめられます。</li>
+</ul>
+
+<h2 id="h-shoe">山札の途中では、期待値はどう動くか</h2>
+<figure class="tiles "><div class="tl"><p class="tn">26.1%</p><p class="tt">6組で85%配った後、全部の札を知っていて、21+3がプラスになる山札</p></div><div class="tl"><p class="tn">2.1%</p><p class="tt">6組で半分配った後の、同じ割合</p></div><div class="tl"><p class="tn">0.013ポイント</p><p class="tt">山札の途中の期待値の平均が、新しい山札の控除率からずれた最大（誤差の範囲）</p></div><figcaption>平均は変わらず、ばらつきだけが、配るほど大きくなります。</figcaption></figure>
+<p>サイドベットは、山札の中身で期待値が変わります。もし、残りの札の中身を全部知っていたら、期待値はどう動くのかを、乱数で作った山札ごとに、厳密に計算しました。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">50%配った後</p><div class="br2"><span class="bl2">21+3</span><span class="bt2x"><i style="width:2.13%"></i></span><span class="bv2">2.1%</span></div></div><div class="bg2"><p class="bn2">75%配った後</p><div class="br2"><span class="bl2">21+3</span><span class="bt2x"><i style="width:16.70%"></i></span><span class="bv2">16.7%</span></div></div><div class="bg2"><p class="bn2">85%配った後</p><div class="br2"><span class="bl2">21+3</span><span class="bt2x"><i style="width:26.09%"></i></span><span class="bv2">26.1%</span></div></div><figcaption>※6組の山札で、残りの札を全部知っていたときに、21+3の期待値がプラスになる山札の割合。棒は100%を満点とした長さです。</figcaption></figure>
+<div class="tablebox fit cmp"><table style="min-width:0"><caption>※6組の山札で、残りの札の中身を全部知っている場合の、1回賭けの期待値の分布（山札200,000回の乱数。21+3は表①、パーフェクトペアは表A）。プラス＝期待値が賭け金を超える山札の割合</caption><thead><tr><th scope="col">山札の途中</th><th scope="col">21+3<br>ばらつき</th><th scope="col">21+3<br>プラス</th><th scope="col">ペア<br>ばらつき</th><th scope="col">ペア<br>プラス</th></tr></thead><tbody><tr><th scope="row"><span style="white-space:nowrap">配る前</span><br>残り312枚</th><td>0</td><td>0.0%</td><td>0</td><td>0.0%</td></tr><tr><th scope="row"><span style="white-space:nowrap">50%配った後</span><br>残り156枚</th><td>1.9%</td><td>2.1%</td><td>1.8%</td><td>0.2%</td></tr><tr><th scope="row"><span style="white-space:nowrap">75%配った後</span><br>残り78枚</th><td>5.1%</td><td>16.7%</td><td>5.4%</td><td>12.7%</td></tr><tr><th scope="row"><span style="white-space:nowrap">85%配った後</span><br>残り47枚</th><td>9.4%</td><td>26.1%</td><td>10.1%</td><td>24.9%</td></tr></tbody></table></div>
+<p>※全数の払戻の計算（賭け金1あたり）と、乱数の山札を組み合わせた値です。8組・4組も、同じ形でした（8組は、85%配った後で、21+3がプラスの山札が25.9%、ペアが27.4%）。</p>
+<ul>
+<li>平均は、新しい山札の控除率から動きません。山札の途中の期待値の平均は、どの点でも、新しい山札の4.62%（21+3）と6.11%（ペア）と一致します。</li>
+<li>動くのは、ばらつきです。半分配った後、21+3の期待値の標準偏差は1.9%、85%配った後は9.4%まで広がります。</li>
+<li>85%配った後、残り47枚の山札の26.1%で、21+3の期待値がプラス（賭け金を超える）になります。ただし、これは、<b>残りの札の中身を全部知っている</b>場合の数学です。</li>
+<li>現実の卓では、ほかの客の札、配り終えていない札、混ぜ直しの時点が、見えません。山札の中身を全部知ることは、できません。</li>
+</ul>
+
+<h2 id="h-diff">公開数字との食い違いと、その原因</h2>
+<div class="tablebox fit txt"><table><caption>※公開されている数字との食い違いと、原因（この記事の値は全数計算）</caption><thead><tr><th scope="col">出典と、書かれた数字</th><th scope="col">この記事の値と、原因</th></tr></thead><tbody><tr><th scope="row">Wizard of Odds 21+3 版7（100/40/30/10/5）：6組で3.70%</th><td>6組は4.62%、8組が3.70%。3.70%は8組の値で、同じページの組合せ数の表も8組。本文の「6組」は、取り違えとみられます</td></tr><tr><th scope="row">Wizard of Odds 版5（100/40/25/10/5）とPokerNews：7組で6.29%</th><td>7組は6.66%、8組が6.29%。6.29%は8組の値です。4組8.78%・5組7.81%・6組7.14%は、全部一致しました</td></tr><tr><th scope="row">casino.org（100/40/30/10/5）：6組で3.62%</th><td>6組は4.62%、8組は3.70%で、どちらとも一致せず、原因は特定できませんでした（計算過程の記載なし）</td></tr><tr><th scope="row">Wizard of Odds Perfect Pair 版2：8組で8.05%</th><td>この記事の表Aは、8組で4.10%。版2は別の賭けで、プレイヤーとディーラー両方の最初の2枚を見ます（完全ペア1組25対1、2組200対1）。この記事の方法で再計算すると、2組48.08%・4組21.50%・6組12.54%・8組8.05%で、全部一致しました</td></tr></tbody></table></div>
+<p>上の4行のうち、原因が確定できたのは3行です。表の数字は、この記事の方法で再計算して確かめました。casino.orgの3.62%は、どの組数・どの配当表の組合せでも再現できず、原因は不明です。</p>
+<p>配当表と組数を書かずに「21+3の控除率は約◯%」と書かれた数字は、そのまま比べられません。同じ名前の賭けでも、版が違えば別の賭けです。</p>
+
+<h2 id="h-limit">この計算の前提と限界</h2>
+<p><b>この記事は、米国式の2つの賭けを、山札から全部の札を等しい確率で引く前提で数えた計算です。</b>店の実際の運用や、営業を保証するものではありません。</p>
+<div class="tablebox fit txt"><table><caption>※この計算に含めたものと、含めないもの</caption><thead><tr><th scope="col">項目</th><th scope="col">この記事での扱い</th></tr></thead><tbody><tr><th scope="row">配当表</th><td>8つ（21+3が4つ、パーフェクトペアが4つ）。上限額や、プログレッシブなど版ごとの違いは含めない</td></tr><tr><th scope="row">札の引き方</th><td>1〜8組を混ぜた山札の先頭から引く。ほかの客の札は考えない</td></tr><tr><th scope="row">色の分け方</th><td>黒はスペード・クラブ、赤は残り2つ</td></tr><tr><th scope="row">21+3の役</th><td>同スートの同じ札3枚＞ストレートフラッシュ＞スリーカード＞ストレート＞フラッシュ。ペアのみは払戻なし</td></tr><tr><th scope="row">本体</th><td>ブラックジャック本体の勝ち負け・プレイヤーの打ち方とは独立に、最初の札だけで判定</td></tr><tr><th scope="row">実在する店</th><td>営業の有無・実際の配当表は扱わない</td></tr></tbody></table></div>
+<ul>
+<li>実際の卓では、ほかの客の札が先に配られます。その札が見えていなければ、自分の札の分布は新しい山札と同じで、控除率は変わりません。見えていれば、期待値は動きます（山札の途中の節）。</li>
+<li>配当表は、版ごとに違います。この記事は、公開資料にある例の計算で、卓の配当を保証しません。</li>
+<li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>損を取り戻す方法も、勝てる賭け方も、案内しません。</li>
+</ul>
+
+<h2 id="h-how">計算方法と突合</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2方式</p><p class="tt">種類の組で数える方式Aと、山札の添字を総当たりする方式B。8組まで88項目で整数まで一致</p></div><div class="tl"><p class="tn">56億</p><p class="tt">乱数で引いた回数（1,2,4,6,8組は各10億、3,5,7組は各2億）</p></div><div class="tl"><p class="tn">最大2.5倍</p><p class="tt">乱数と厳密値のずれ（標準誤差の倍数）</p></div><figcaption>比較96項目のうち、標準誤差の2倍を超えたのは2件でした。</figcaption></figure>
+<ol>
+<li>方法Aは、札を種類（ランク13×スート4）で数えます。同じ種類の札が、1組につき1枚あることを重みにして、順序つきの3枚（2枚）の全部を、整数のまま数えます。控除率は、整数の分数（6組の21+3は28958/626665）から出します。</li>
+<li>方法Bは、山札を1枚ずつ並べて、添字（0〜52×組数−1）の順序つきの3枚（2枚）を、総当たりで数えます（8組は71,472,960通り）。判定のコードを別に作り、ストレートはビットで判定しました。</li>
+<li>2つの方法は、1〜8組の全88項目（役ごとの人数）で、整数まで一致しました（不一致0）。</li>
+<li>乱数は、山札を実際に引いて、役を数えました（合計56億回）。</li>
+<li>山札の途中は、乱数で混ぜた山札ごとに、残りの札の中身から、期待値を整数の重みで計算しました。</li>
+</ol>
+<div class="tablebox fit cmp"><table><caption>※乱数と厳密値の比較（控除率%。「厳密 / 乱数」の順。表①の21+3と表Aのパーフェクトペア。各10億回）</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">21+3</th><th scope="col">パーフェクトペア</th></tr></thead><tbody><tr><th scope="row">1組</th><td>18.208 / 18.224</td><td>47.059 / 47.060</td></tr><tr><th scope="row">2組</th><td>11.167 / 11.173</td><td>22.330 / 22.319</td></tr><tr><th scope="row">4組</th><td>6.390 / 6.378</td><td>10.145 / 10.143</td></tr><tr><th scope="row">6組</th><td>4.621 / 4.607</td><td>6.109 / 6.116</td></tr><tr><th scope="row">8組</th><td>3.704 / 3.695</td><td>4.096 / 4.096</td></tr></tbody></table></div>
+<p>※上の表のずれは、標準誤差の1.6倍以内です。役の出現率を含む全96項目では、最大2.5倍でした。</p>
+
+<h2 id="h-ref">出典と照合</h2>
+<div class="tablebox fit cmp"><table><caption>※6組の21+3の組合せ数の照合（この記事は順序つきの3枚で数えるので、6で割って比べる。5行とも一致）</caption><thead><tr><th scope="col">役</th><th scope="col">Wizard of Odds</th><th scope="col">この記事÷6</th></tr></thead><tbody><tr><th scope="row">同スート3枚</th><td>1,040</td><td>1,040</td></tr><tr><th scope="row">ストレート<br>フラッシュ</th><td>10,368</td><td>10,368</td></tr><tr><th scope="row">スリーカード</th><td>25,272</td><td>25,272</td></tr><tr><th scope="row">ストレート</th><td>155,520</td><td>155,520</td></tr><tr><th scope="row">フラッシュ</th><td>292,896</td><td>292,896</td></tr></tbody></table></div>
+<p>※パーフェクトペアも、8組の確率（完全ペア0.016867・同色ペア0.019277・異色ペア0.038554）が、全部一致しました。</p>
+<p>控除率も、表の例（版1・3・5・7とパーフェクトペア表A〜D）で、小数第2位まで一致しました。食い違った行は、上の表にあります。</p>
+<p>手本のWizard of Oddsは、配当表ごとの控除率の表が中心です。この記事は、それに、役ごとの払戻の内訳、デッキ数1〜8組の確率、100・1,000回続けた分布、山札の途中の期待値の分布、公開数字の食い違いの原因を足しました。</p>
+<p id="h-src"><b>参考にした資料</b></p>
+<ul class="src">
+<li>Wizard of Odds「21+3」<a href="https://wizardofodds.com/games/blackjack/side-bets/21plus3/">https://wizardofodds.com/games/blackjack/side-bets/21plus3/</a> （配当表の版、組合せ数、デッキ数別の控除率。2026年12月2日に確認）</li>
+<li>Wizard of Odds「Perfect Pairs」<a href="https://wizardofodds.com/games/blackjack/side-bets/perfect-pairs/">https://wizardofodds.com/games/blackjack/side-bets/perfect-pairs/</a> （配当表A〜D、確率、デッキ数別の控除率、別の賭けの版2。2026年12月2日に確認）</li>
+<li>PokerNews「Blackjack Side Bets Explained in Plain English」<a href="https://www.pokernews.com/casino/blackjack/side-bets.htm">https://www.pokernews.com/casino/blackjack/side-bets.htm</a> （21+3の4〜7組の控除率、パーフェクトペアの配当。2026年12月2日に確認）</li>
+<li>casino.org「How To Beat The 21+3 Blackjack Side Bet」<a href="https://www.casino.org/blog/21-3-blackjack-side-bet/">https://www.casino.org/blog/21-3-blackjack-side-bet/</a> （配当表の例、デッキ数別の控除率。2026年12月2日に確認）</li>
+</ul>
+<p>2026年12月2日に検索した範囲では、日本語で、役ごとの払戻の内訳や山札の途中の期待値の分布まで、厳密に数えたページは見つかりませんでした（網羅的な調査ではありません）。</p>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<p>※まとめの数字も、全数計算（2026年12月2日時点）の値です。</p>
+<ul>
+<li>21+3（表①）の控除率は、1組18.21%から、8組3.70%まで、デッキ数で大きく下がります。</li>
+<li>パーフェクトペア（表A）は、1組47.06%から、8組4.10%まで下がります。1組は、完全ペアが出ません。</li>
+<li>下がる理由は、同じ札が増えて、まれな役（スリーカード・同スート3枚・完全ペア）が出やすくなるためです。</li>
+<li>公開されている数字には、組数の取り違えや、別の賭けの混同があります。配当表と組数を書いた数字だけ、比べられます。</li>
+</ul>
+<p>次の1アクションは、本体の控除率を<a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>で確かめて、サイドベットの損の大きさと並べることです。同じように、ディーラーと勝負するポーカー系の<a href="/betting/three-card-poker">スリーカードポーカー</a>とも比べられます。</p>
+<p>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。20歳未満の方は、賭けに関わるものを利用しないでください。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">21+3の控除率は？</span><br>配当表とデッキ数で決まります。100/40/30/10/5の表なら、6組で4.62%、8組で3.70%、1組で18.21%です（※全数計算、2026年12月2日時点）。</li>
+<li><span class="fq">パーフェクトペアの控除率は？</span><br>25/12/6の配当で、6組で6.11%、8組で4.10%です。1組は完全ペアが出ず、47.06%になります（※全数計算）。</li>
+<li><span class="fq">デッキ数が多いほうが、控除率は低いですか？</span><br>21+3もパーフェクトペアも、組数が増えるほど下がります。同じ札が増えて、まれな役が出やすくなるためです。</li>
+<li><span class="fq">山札の中身がわかれば、プラスになる場面はありますか？</span><br>数学の上では、あります。6組で85%配った後、残りの札を全部知っていれば、21+3が26.1%の山札でプラスです。ただし、現実の卓では、ほかの客の札などが見えず、中身は全部わかりません。</li>
+<li><span class="fq">Wizard of Oddsのパーフェクトペアの8.05%は何ですか？</span><br>プレイヤーとディーラー両方の最初の2枚を見る、別の賭け（版2）の値です。この記事の表A（8組4.10%）とは別物で、同じ式で再計算すると一致します。</li>
+</ul>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<footer>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
