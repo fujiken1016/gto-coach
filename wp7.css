@@ -1,0 +1,5 @@
+/* wp7.css v1（WP-7・J1259・2026-12-04）＝共有CSS保留の解禁分。既存CSSは書き換えず、このファイルを後から重ねる（戻し方＝HTML の <!-- wp7:v1 --> の link を外す＝tools/cta/wp7_wire.py --unwire）。
+   凍結面（J1118/J1133 の A/B・各波の判定面）には配線していない＝12/17 以降に --allow-frozen で配る。 */
+/* J1237 T3b：数値列の等幅数字は table-num.js が数値列にだけ付ける場合のみ（GTO は右揃えだけ＝全セルに付けると列幅が変わり折り返しが増える） */
+/* J1153：.stats が奇数枚（3枚）のとき最後が半幅になるのを防ぐ（2列の画面だけ） */
+@media(max-width:559px){.stats>.stat:last-child:nth-child(odd){grid-column:1/-1}}
