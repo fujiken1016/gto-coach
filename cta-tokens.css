@@ -1,0 +1,16 @@
+/* cta-tokens C — 暗色面（雀トレ・トレ飯・勝負ラボ系の既定）：金 #ffd23e（既存の --gold）。GTO Coach・ポーカールール。仕様 §3-3 */
+:root{--cta-act:#ffd23e;--cta-act-on:#0d1230;--cta-edge:#9A7B0A;--cta-act-text:#ffd23e;--cta-r:8px;--cta-h:52px;
+  --cta-surface:var(--card,#141c3a);--cta-soft:rgba(255,255,255,.06);--cta-line:rgba(255,255,255,.18);
+  --cta-ink:var(--text,#eef2ff);--cta-muted:var(--ink-dim,#a7b3a4);
+  --cta-deal-bg:#2a1608;--cta-deal-fg:#FFB38A;--cta-deal-line:#FF7A45;
+  --cta-g:#F2B50D;--cta-s:#D5D8DE;--cta-b:#E0A878;--cta-rank-fg:#1c1b29;--cta-star:#ffd23e}
+
+/* 勝負ラボ（betting/koei/edge）：既存トークンと既存の角丸（12）へ写像（WP-4）。betting は --panel/--text/--sub、edge は --d-surface/--d-text/--d-text-muted。角丸の種類を増やさない */
+:root{--cta-surface:var(--panel,var(--d-surface,#141c3a));--cta-ink:var(--text,var(--d-text,#eef2ff));--cta-muted:var(--sub,var(--d-text-muted,#a9a9be));--cta-r:12px}
+.cta-card,.cta-lead,.cta-rank{border-radius:12px}
+html a.cta-cover,.cta-pr,.cta-pr-note,.cta-deal,.cta-facts,.cta-rank__tags li,.cta-banner__frame{border-radius:12px}
+.cta-card .cta-card__why{clear:both}
+@media(min-width:768px){.cta-card .cta-card__why{clear:none}}
+/* 文字色の種類を増やさない（betting/koei の既存の濃色 #031024 を金ボタンの文字に使う＝金 on #031024 は十分なコントラスト）。段落間は本文の 1em 以上（design_sweep） */
+:root{--cta-act-on:#031024}
+.cta-card .cta-card__why,.cta-card .cta-card__nt{margin-top:16px}

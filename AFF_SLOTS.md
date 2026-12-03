@@ -16,6 +16,7 @@
 | RAKUTEN_KOEI_BOOK1 | ギャンブルのからくり（谷岡一郎／講談社ブルーバックス） | 楽天ブックス item 18676571 | 楽天アフィリ実リンク済（/koei/） |
 | RAKUTEN_KOEI_BOOK2 | 天才数学者はこう賭ける（パウンドストーン／青土社） | 楽天ブックス item 4230697 | 楽天アフィリ実リンク済（/koei/） |
 | RAKUTEN_KOEI_BOOK3 | まぐれ（タレブ／ダイヤモンド社） | 楽天ブックス item 5263811 | 楽天アフィリ実リンク済（/koei/） |
+| RAKUTEN_{BETTING\|KOEI\|EDGE}_<PAGE>_A／_A_IMG | WP-4（2026-12-04）で /betting/・/koei/・/edge/ の各解説ページ（33面）に追加した書影カード（cta-card）。既定＝ギャンブルのからくり(18676571)／/edge/kelly＝天才数学者はこう賭ける(4230697)／/betting/kachikoshi＝まぐれ(5263811)。slot は `RAKUTEN_<セクション>_<ページ名>_A`（例 RAKUTEN_BETTING_MARTINGALE_A・RAKUTEN_EDGE_KELLY_A） | 楽天ブックス（上記 item） | 楽天アフィリ実リンク済（_RTLink143606・2026-12-04）。bias／oscar は文字色が上限のため置いていない |
 | NOTE_CTA | note攻略記事への導線 | `<div id="note-cta" hidden>`（`<!-- note導線プレースホルダ -->` 直下） | 未使用（位置のみ確保） |
 
 ## 運用メモ
