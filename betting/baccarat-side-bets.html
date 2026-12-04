@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"バカラのサイドベットの控除率：ドラゴン7 7.61%・パンダ8 10.19%・ペア 10.36%（8デッキ全数）","description":"バカラのサイドベットの控除率を、8デッキ416枚の全4,998,398,275,503,360通りで数えた。ドラゴン7 7.61%・パンダ8 10.19%・プレイヤーペア 10.36%・完全ペア 13.03%。主賭けのバンカー1.06%と並べ、100ハンド後にプラスで終わる確率も出した。","mainEntityOfPage":"https://shoubu-lab.com/betting/baccarat-side-bets","inLanguage":"ja","datePublished":"2026-12-04T03:00:00+09:00","dateModified":"2026-12-04T03:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"バカラのサイドベットの控除率：ドラゴン7 7.61%・パンダ8 10.19%・ペア 10.36%（8デッキ全数）","description":"バカラのサイドベットの控除率を、8デッキ416枚の全4,998,398,275,503,360通りで数えた。ドラゴン7 7.61%・パンダ8 10.19%・プレイヤーペア 10.36%・完全ペア 13.03%。主賭けのバンカー1.06%と並べ、100ハンド後にプラスで終わる確率も出した。","mainEntityOfPage":"https://shoubu-lab.com/betting/baccarat-side-bets","inLanguage":"ja","datePublished":"2026-12-04T03:00:00+09:00","dateModified":"2026-12-04T23:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"バカラのサイドベットの控除率","item":"https://shoubu-lab.com/betting/baccarat-side-bets"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -106,11 +106,11 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <div class="lead">
 <p><b>8デッキのバカラのサイドベットは、控除率が7.61%（ドラゴン7）から29.98%（バンカーの6勝ち12対1）で、主賭けのバンカー1.06%の7〜28倍です。</b></p>
 <p>数字の定義：控除率は、1回に賭けた額に対する平均の損失の割合です。「n対1」は、当たればn増え、賭けた分も戻る払戻です。分母は、8デッキ416枚から最大6枚を順番に引く全4,998,398,275,503,360通りです。</p>
-<p>確認は、整数の総当たり2通り・30億ハンドの乱数・Wizard of Odds（WoO）の公表値で行いました。WoOに値がないプレイヤーペア11対1などは、全数計算のみの値です。WoOと6通り違う組合せ数があります。</p>
+<p>確認は、整数の総当たり2通り・30億ハンドの乱数・Wizard of Odds（WoO）の公表値（6通りずれ）で行いました。WoOに値がないプレイヤーペア11対1などは、全数計算のみの値です。</p>
 <figure class="tiles "><div class="tl"><p class="tn">7.61%</p><p class="tt">ドラゴン7（40対1）</p></div><div class="tl"><p class="tn">10.19%</p><p class="tt">パンダ8（25対1）</p></div><div class="tl"><p class="tn">10.36%</p><p class="tt">プレイヤーペア（11対1）</p></div><figcaption>※8デッキの全数計算</figcaption></figure>
 </div>
 
-<details class="toc" id="toc"><summary>目次（14項目）</summary><ol>
+<details class="toc" id="toc"><summary>目次（15項目）</summary><ol>
 <li><a href="#h-rule">ルールと、この記事の数え方</a></li>
 <li><a href="#h-main">比べる基準：主賭けの控除率</a></li>
 <li><a href="#h-pair">ペア系の控除率</a></li>
@@ -123,6 +123,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li><a href="#h-shoe2">カットカードの位置と、山の残り枚数で、どう変わるか</a></li>
 <li><a href="#h-how">数え方と確かめ方</a></li>
 <li><a href="#h-woo">WoOとの照合と参考資料</a></li>
+<li><a href="#h-gap">WoOとの6通りのずれの原因</a></li>
 <li><a href="#h-faq">よくある質問</a></li>
 <li><a href="#h-end">まとめと次の一歩</a></li>
 </ol></details>
@@ -245,25 +246,32 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p>確認していないことも、書いておきます。</p>
 <ul>
 <li>実在する卓の規則・払戻・サイドベットの受付回数・カットカードの位置は、確認していません。</li>
-<li>WoOの表は、取得ツールの要約を通して読みました。表の全文の確認は、していません。</li>
-<li>プレイヤーペア（11対1）の控除率は、WoOのページ（取得できた範囲）に同じ行がなく、照合していません。確率の31/415は、方法A・B・Cで一致しています。</li>
+<li>WoOの表は、2026年12月4日にページのHTMLを直接取得して数字を読みました（要約ツールは通していません）。WoOがどう計算したかは公開されていないので、6通りのずれの説明は、数字から再現できた範囲のものです。</li>
+<li>プレイヤーペア（11対1）の控除率は、WoOのページに同じ払戻の行がなく、照合していません。当たる確率は、WoOの別の払戻（ペア9対1・3枚同ランク75対1）の表の組合せ数を足した373,374,329,013,504通りと、整数で一致しました（バンカー側も同じ）。確率の31/415は、方法A・B・Cでも一致しています。</li>
 </ul>
 
 <h2 id="h-woo">WoOとの照合と参考資料</h2>
 <p><b>8デッキの組合せ数は、ドラゴン7・パンダ8・タイ・全体が、1通りも違わず一致しました。</b>バンカー勝ちとプレイヤー勝ちだけ、6通りずれています。</p>
-<figure class="tiles "><div class="tl"><p class="tn">0通り</p><p class="tt">ドラゴン7・パンダ8・タイ・全体のずれ</p></div><div class="tl"><p class="tn">6通り</p><p class="tt">バンカー勝ち・プレイヤー勝ちのずれ</p></div><figcaption>※WoOの組合せ数との差。バンカー勝ちとプレイヤー勝ちは、合計では同じです。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">0通り</p><p class="tt">ドラゴン7・パンダ8・タイ・全体のずれ</p></div><div class="tl"><p class="tn">6通り</p><p class="tt">バンカー勝ち・プレイヤー勝ちのずれ</p></div><figcaption>※WoOの組合せ数との差。バンカー勝ちとプレイヤー勝ちは、合計では同じです。6通りは、WoOの表が16桁の数を15桁に丸めたことで説明できます。</figcaption></figure>
 <div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※8デッキ。当たる組合せ数（全4,998,398,275,503,360通りのうち）。WoOの値は、同サイトの表（確認日 2026-12-04）</caption><thead><tr><th scope="col">項目</th><th scope="col">WoOの表</th><th scope="col">この記事</th><th scope="col">差（WoO−この記事）</th></tr></thead><tbody><tr><th scope="row">ドラゴン7</th><td data-label="WoOの表">112,633,011,329,024</td><td data-label="この記事">112,633,011,329,024</td><td data-label="差（WoO−この記事）">0</td></tr><tr><th scope="row">パンダ8</th><td data-label="WoOの表">172,660,763,262,976</td><td data-label="この記事">172,660,763,262,976</td><td data-label="差（WoO−この記事）">0</td></tr><tr><th scope="row">タイ</th><td data-label="WoOの表">475,627,426,473,216</td><td data-label="この記事">475,627,426,473,216</td><td data-label="差（WoO−この記事）">0</td></tr><tr><th scope="row">バンカー勝ち（3枚の7を除く）</th><td data-label="WoOの表">2,179,619,555,108,870</td><td data-label="この記事">2,179,619,555,108,864</td><td data-label="差（WoO−この記事）">+6</td></tr><tr><th scope="row">プレイヤー勝ち</th><td data-label="WoOの表">2,230,518,282,592,250</td><td data-label="この記事">2,230,518,282,592,256</td><td data-label="差（WoO−この記事）">−6</td></tr></tbody></table></div>
 <ul>
-<li>差の原因は、確認できていません。この記事の2つの別の総当たりは、整数で一致しています。</li>
-<li>WoOのEZバカラのページ側も、表の中で合わない箇所があります。ドラゴン7の勝ち＋負けが総数より4多く、パンダ8の勝ち＋負けが4少なくなります（取得した値。2026年12月4日に確認）。</li>
 <li>WoOに値がない項目は、この記事の全数計算だけの値です。8デッキのプレイヤーペア（11対1）の10.36%と、6デッキ・1デッキのドラゴン7・パンダ8が、これにあたります。</li>
 </ul>
-
 <p><b>参考にした資料</b></p>
 <ul class="src">
 <li>Wizard of Odds「Baccarat Side Bets」<a href="https://wizardofodds.com/games/baccarat/side-bets/" rel="nofollow noopener">https://wizardofodds.com/games/baccarat/side-bets/</a> （サイドベットの払戻・控除率・エイザーペアと完全ペアの確率。2026年12月4日に確認）</li>
 <li>Wizard of Odds「EZ Baccarat」<a href="https://wizardofodds.com/games/ez-baccarat/" rel="nofollow noopener">https://wizardofodds.com/games/ez-baccarat/</a> （エイザー・バンカー・ドラゴン7・パンダ8の組合せ数と控除率。2026年12月4日に確認）</li>
 <li>Wizard of Odds「Baccarat」<a href="https://wizardofodds.com/games/baccarat/" rel="nofollow noopener">https://wizardofodds.com/games/baccarat/</a> （主賭けの控除率：バンカー1.06%・プレイヤー1.24%・タイ14.36%。2026年12月4日に確認）</li>
+</ul>
+
+<h2 id="h-gap">WoOとの6通りのずれの原因</h2>
+<p>結論から言うと、ずれはこの記事の計算の誤りではなく、WoOの表の桁落ちです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">16個中16個</p><p class="tt">WoOの16桁の数のうち、末尾が0のもの</p></div><div class="tl"><p class="tn">19個中7個</p><p class="tt">WoOの13〜15桁の数のうち、末尾が0のもの</p></div><figcaption>※WoOの3ページ（バカラ・サイドベット・EZバカラ）の、組合せ数の表の数字。2026年12月4日にHTMLを取得して数えた</figcaption></figure>
+<ul>
+<li>差は、WoOの表の桁落ちで説明できます。WoOのページ（バカラ・サイドベット・EZバカラ）にある16桁の組合せ数は、16個すべて末尾が0です（13〜15桁の数は19個中7個）。偶然なら16個のうち1〜2個です。15桁までしか保存されない表計算の形式で、16桁目が0になったと考えられます。</li>
+<li>この記事の厳密値を15桁に丸めると、WoOの値が再現できます。ドラゴン7の負け4,885,765,264,174,336は…340、パンダ8の負け4,825,737,512,240,384は…380になり、WoOの表と同じです。これが、EZバカラのページで勝ち＋負けが総数より4多い・4少ないとなる原因です。</li>
+<li>バンカー勝ちとプレイヤー勝ちも、同じ丸めで再現できました。バンカー勝ち全体（3枚の7を含む）2,292,252,566,437,888が…890に丸まり、そこから3枚の7（112,633,011,329,024）を引いた2,179,619,555,108,866を再び15桁にすると…870、総数から引いたプレイヤー勝ち2,230,518,282,592,254は…250です。WoOの表の2,179,619,555,108,870と2,230,518,282,592,250に一致します。この手順をWoOが使ったかどうかは確認できません。数字から再現できた、というところまでです。</li>
+<li>この記事の2つの別の総当たりは整数で一致しているので、6通りのずれは、この記事の誤りではなくWoO側の桁落ちと判断します（WoOの表は、合計も16桁のところで4,998,398,275,503,350と、本来の…360から10ずれる箇所があります）。</li>
 </ul>
 
 <h2 id="h-faq">よくある質問</h2>
