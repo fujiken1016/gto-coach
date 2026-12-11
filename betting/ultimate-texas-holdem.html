@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>ウルティメットテキサスホールデムの控除率は2.185%（アンテ1あたり・最適・標準払戻・1組52枚）</title>
+<meta name="description" content="ウルティメットテキサスホールデムの控除率を、全27,813,810,024,000通りの全数計算で求めた。最適に打つと、アンテ1あたり2.185%・賭けた額あたり0.526%（標準のブラインド払戻・1組52枚）。4倍にする500通りの境目、フロップで2倍にする手、降りる19.2%、100ハンド後の分布まで。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/ultimate-texas-holdem">
+<meta property="og:title" content="ウルティメットテキサスホールデムの控除率は2.185%（アンテ1あたり・最適・標準払戻・1組52枚）">
+<meta property="og:image" content="https://shoubu-lab.com/og_ultimate_texas_holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_ultimate_texas_holdem.jpg">
+<meta property="og:description" content="ウルティメットテキサスホールデムの控除率を、全27,813,810,024,000通りの全数計算で求めた。最適に打つと、アンテ1あたり2.185%・賭けた額あたり0.526%（標準のブラインド払戻・1組52枚）。4倍にする500通りの境目、フロップで2倍にする手、降りる19.2%、100ハンド後の分布まで。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/ultimate-texas-holdem">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ウルティメットテキサスホールデムの控除率は2.185%（アンテ1あたり・最適・標準払戻・1組52枚）","description":"ウルティメットテキサスホールデムの控除率を、全27,813,810,024,000通りの全数計算で求めた。最適に打つと、アンテ1あたり2.185%・賭けた額あたり0.526%（標準のブラインド払戻・1組52枚）。4倍にする500通りの境目、フロップで2倍にする手、降りる19.2%、100ハンド後の分布まで。","mainEntityOfPage":"https://shoubu-lab.com/betting/ultimate-texas-holdem","inLanguage":"ja","datePublished":"2026-12-12T03:00:00+09:00","dateModified":"2026-12-12T03:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ウルティメットテキサスホールデムの控除率","item":"https://shoubu-lab.com/betting/ultimate-texas-holdem"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<style>
+/* /betting/ultimate-texas-holdem 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ウルティメットテキサスホールデムの控除率</div>
+<h1>ウルティメットテキサスホールデムの控除率は2.185%（アンテ1あたり・最適・標準払戻・1組52枚）</h1>
+<figure class="eye"><img src="/betting/img/uth-1024.webp" srcset="/betting/img/uth-640.webp 640w, /betting/img/uth-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（深い赤のフェルトの卓に積まれた、無地のからし色と炭色のチップの束）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>ウルティメットテキサスホールデムの控除率は、最適に打つと、アンテ1あたり2.185%・賭けた額あたり0.526%です。</b>最初の2枚で4倍にするのは1,326通りのうち500通り（37.7%）で、降りるのは必ず最後（19.2%）です。</p>
+<p>控除率は、最初に賭けるアンテ1あたりの平均の損失です。降りて失った分も、上乗せして負けた分も含みます。規則の版は、標準のブラインド払戻（ロイヤル500対1〜ストレート1対1）・1組52枚です。</p>
+<p>全27,813,810,024,000通りを数え、Wizard of Odds（WoO）の戻り表52行と照合しました。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2.185%</p><p class="tt">アンテ1あたりの控除率</p></div><div class="tl"><p class="tn">0.526%</p><p class="tt">賭けた額あたりの控除率</p></div><div class="tl"><p class="tn">19.2%</p><p class="tt">最後に降りる</p></div><figcaption>※最適に打ったとき。全27,813,810,024,000通りの厳密な値</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（15項目）</summary><ol>
+<li><a href="#h-rule">ルールと、この記事の数え方</a></li>
+<li><a href="#h-res">結果：アンテ1あたり2.185%、賭けた額あたり0.526%</a></li>
+<li><a href="#h-pre">最初の2枚：4倍にするのは500通り</a></li>
+<li><a href="#h-edge">4倍と何もしないの境目</a></li>
+<li><a href="#h-flop">フロップ：2倍にする手</a></li>
+<li><a href="#h-river">最後：1倍か、降りるか</a></li>
+<li><a href="#h-where">損失の出どころ：アンテとブラインドの損を、上乗せで取り戻す</a></li>
+<li><a href="#h-naive">一部の判断をやめると</a></li>
+<li><a href="#h-ses">100ハンド続けたら</a></li>
+<li><a href="#h-var">規則が変わると</a></li>
+<li><a href="#h-trips">サイドベットのトリップス</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-woo">WoOとの照合と参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></details>
+
+<h2 id="h-rule">ルールと、この記事の数え方</h2>
+<p><b>ウルティメットテキサスホールデムは、ディーラーと1対1で勝負する、テキサスホールデム型のゲームです。</b>賭けられる時期が早いほど、倍率が大きくなります。</p>
+<div class="tablebox fit txt sd"><table><caption>※1回の流れ。降りられるのは、最後（5枚が全部開いたあと）だけ。ディーラーの2枚は、最後に開く</caption><thead><tr><th scope="col">時点</th><th scope="col">できること</th></tr></thead><tbody><tr><th scope="row">①開始前</th><td>アンテとブラインドを同額賭ける</td></tr><tr><th scope="row">②最初の2枚</th><td>自分の2枚が見える。何もしないか、アンテの4倍（3倍の卓もある）を賭ける</td></tr><tr><th scope="row">③フロップ</th><td>場の3枚が開く。②で何もしなかったときだけ、アンテの2倍を賭ける</td></tr><tr><th scope="row">④リバー</th><td>場の5枚が開く。ここまで何もしなかったときだけ、アンテの1倍を賭ける。賭けないと降りて、アンテとブラインドを失う</td></tr></tbody></table></div>
+<div class="tablebox fit txt sd"><table><caption>※ブラインドの払戻（標準の表）。自分の最終の役（7枚から作る5枚）で決まり、勝ったときだけ払われる。アンテと、上乗せの賭け金（プレイ）は、勝てば1対1</caption><thead><tr><th scope="col">最終の役</th><th scope="col">払戻</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>500対1</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50対1</td></tr><tr><th scope="row">フォーカード</th><td>10対1</td></tr><tr><th scope="row">フルハウス</th><td>3対1</td></tr><tr><th scope="row">フラッシュ</th><td>3対2</td></tr><tr><th scope="row">ストレート</th><td>1対1</td></tr><tr><th scope="row">それ以外</th><td>引き分け</td></tr></tbody></table></div>
+<div class="tablebox fit cmp nokv"><table style="min-width:0"><caption>※勝ち負けと、ディーラーの資格（ペア以上）による、3つの賭けの扱い。資格がなく、ディーラーが勝ったときも、アンテだけは戻る</caption><thead><tr><th scope="col">結果</th><th scope="col">ブラインド</th><th scope="col">アンテ</th><th scope="col">プレイ</th></tr></thead><tbody><tr><th scope="row">勝ち（資格あり）</th><td>役の払戻</td><td>勝ち</td><td>勝ち</td></tr><tr><th scope="row">勝ち（資格なし）</th><td>役の払戻</td><td>戻る</td><td>勝ち</td></tr><tr><th scope="row">負け（資格あり）</th><td>負け</td><td>負け</td><td>負け</td></tr><tr><th scope="row">負け（資格なし）</th><td>負け</td><td>戻る</td><td>負け</td></tr><tr><th scope="row">引き分け</th><td>戻る</td><td>戻る</td><td>戻る</td></tr></tbody></table></div>
+<ul>
+<li>分母は、自分の2枚・ディーラーの2枚・場の5枚の2,781,381,002,400通りです。これに、フロップになる3枚の選び方（10通り）をかけた27,813,810,024,000通りを、WoOの戻り表と同じ数え方で使います。「賭けた額あたり」は、損失を平均の賭け額（アンテ1に対して4.152）で割った値です。</li>
+<li>自分もディーラーも、手札2枚と場の5枚のうち、好きな5枚で最良の役を作ります。ディーラーは、ペア以上で資格ありです。</li>
+<li>事前の上乗せは、4倍か3倍を選べる卓があります。この記事は4倍で数えました。3倍を選ぶほうが期待値の高い手は、1,326通りの中に1つもありません（理由は「数え方と確かめ方」）。</li>
+<li>「最適」は、見えているカードと、それまでの賭けごとに、期待値が最大になる動きを選ぶことです。期待値が同点のときは、WoOの表と同じになる向き（降りるより賭ける、何もしないより上乗せする）を選びます。</li>
+<li>ほかのプレイヤーのカードは見えない前提です。同じ卓に何人いても、自分の控除率は変わらない前提の計算です。</li>
+</ul>
+
+<h2 id="h-res">結果：アンテ1あたり2.185%、賭けた額あたり0.526%</h2>
+<p><b>最適に打つと、アンテ1あたり平均0.02185を失います。控除率は2.1850%です。</b>平均の賭け額は4.152なので、賭けた額あたりでは0.526%です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">アンテ1あたり</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:72.83%"></i></span><span class="bv2">2.185%</span></div></div><div class="bg2"><p class="bn2">アンテ＋ブラインド1あたり</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:36.42%"></i></span><span class="bv2">1.092%</span></div></div><div class="bg2"><p class="bn2">賭けた額あたり</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:17.54%"></i></span><span class="bv2">0.526%</span></div></div><figcaption>※同じ平均の損失を、分母だけ変えて表した値。棒は3%が満点。</figcaption></figure>
+<div class="tablebox fit cmp"><table><caption>※最適に打ったとき。損益は、アンテを1とした値。平均の賭け額は、アンテ・ブラインド・上乗せ（降りた場合は、アンテとブラインドだけ）の合計。単位は項目名のとおり</caption><thead><tr><th scope="col">項目</th><th scope="col">値</th></tr></thead><tbody><tr><th scope="row">平均の損益（アンテ1あたり）</th><td>−0.021850</td></tr><tr><th scope="row">控除率（アンテ1あたり・%）</th><td>2.1850</td></tr><tr><th scope="row">平均の賭け額（アンテ1あたり）</th><td>4.152252</td></tr><tr><th scope="row">控除率（賭けた額あたり・%）</th><td>0.5262</td></tr><tr><th scope="row">標準偏差（1回の損益）</th><td>4.94</td></tr><tr><th scope="row">プラスで終わる（%）</th><td>46.57</td></tr><tr><th scope="row">引き分け（ちょうど0・%）</th><td>3.22</td></tr><tr><th scope="row">マイナスで終わる（%）</th><td>50.21</td></tr></tbody></table></div>
+<ul>
+<li>3つの数字は、同じ損失を表していて、違うのは分母だけです。最初に賭けるのはアンテとブラインドの2つなので、2つの合計あたりだと1.092%です。</li>
+<li>同じ「アンテ1あたり」で並べると、同じサイトの<a href="/betting/casino-holdem">カジノホールデム（配当表3で2.16%）</a>より少し高く、<a href="/betting/mississippi-stud">ミシシッピスタッド（4.91%）</a>・<a href="/betting/caribbean-stud">カリビアンスタッドポーカー（5.22%）</a>より低い値です。賭け方も払戻も違うので、数字の並びだけで優劣は決められません。</li>
+<li>WoOの値（控除率2.185%・平均の賭け額4.152252・賭けた額あたり0.526%・標準偏差4.94）と、小数第3位まで一致しました。</li>
+<li>1ハンドがプラスで終わるのは46.57%、引き分けが3.22%、マイナスが50.21%です。</li>
+</ul>
+
+<h2 id="h-pre">最初の2枚：4倍にするのは500通り</h2>
+<p><b>最初の2枚を見て4倍にするのは、1,326通りのうち500通り（37.7%）です。</b>ペアは3-3以上、AとKを含む手はほぼ全部、QとJは一部のスーテッドとスーツ違い、が4倍になります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">4倍にする（500通り）</p><div class="br2"><span class="bl2">最初の2枚</span><span class="bt2x"><i style="width:37.71%"></i></span><span class="bv2">37.7%</span></div></div><div class="bg2"><p class="bn2">何もしない（826通り）</p><div class="br2"><span class="bl2">最初の2枚</span><span class="bt2x"><i style="width:62.29%"></i></span><span class="bv2">62.3%</span></div></div><figcaption>※最初の2枚の1,326通り（順番なし）に対する割合。棒は0〜100%。</figcaption></figure>
+<div class="tablebox fit txt sd"><table><caption>※4倍にする手の境目。同じ強さでも、スーテッド（同じマークの2枚）のほうが、低い組み合わせまで4倍にする。「以上」は、その上のカードが同じで、もう1枚がそれ以上のとき（例：K-5以上＝K-5・K-6…K-Q）</caption><thead><tr><th scope="col">上のカード</th><th scope="col">スーテッド</th><th scope="col">スーツ違い</th></tr></thead><tbody><tr><th scope="row">A</th><td>全部（A-2以上）</td><td>全部（A-2以上）</td></tr><tr><th scope="row">K</th><td>全部（K-2以上）</td><td>K-5以上</td></tr><tr><th scope="row">Q</th><td>Q-6以上</td><td>Q-8以上</td></tr><tr><th scope="row">J</th><td>J-8以上</td><td>J-10のみ</td></tr><tr><th scope="row">10以下</th><td>なし</td><td>なし</td></tr><tr><th scope="row">ペア</th><td>3-3〜A-A（2-2は4倍にしない）</td><td>―</td></tr></tbody></table></div>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※最初の2枚の1,326通り。期待値は、その手を最適に打ったときの、アンテ1あたりの平均の損益。何もしない手のその後は、最後までの割合（全体の組合せ数で数えた値）</caption><thead><tr><th scope="col">手</th><th scope="col">組合せ数</th><th scope="col">期待値</th><th scope="col">後で2倍</th><th scope="col">後で1倍</th><th scope="col">最後に降りる</th></tr></thead><tbody><tr><th scope="row">4倍にする手</th><td data-label="組合せ数">500</td><td data-label="期待値">＋0.703</td><td data-label="後で2倍">―</td><td data-label="後で1倍">―</td><td data-label="最後に降りる">―</td></tr><tr><th scope="row">何もしない手</th><td data-label="組合せ数">826</td><td data-label="期待値">−0.461</td><td data-label="後で2倍">34.2%</td><td data-label="後で1倍">35.0%</td><td data-label="最後に降りる">30.8%</td></tr></tbody></table></div>
+<ul>
+<li>この500通りは、WoOの強さ別の手順表（Ultimate Texas Hold 'Em Advanced）の「最初の決定」の表と、169種すべてで一致しました。WoOの戻り表の4倍の割合（37.707%）とも同じです。</li>
+<li>期待値がプラスなのは、1,326通りのうち468通り（35.3%）です。4倍にする手の平均は＋0.703、何もしない手の平均は−0.461です。何もしない手は、後で2倍・1倍を賭けて取り戻す手と、最後に降りる手に分かれます。</li>
+<li>期待値が最も高いのはA-A（＋3.601）、最も低いのは3-2のスーツ違い（−0.926）です。7-2のスーツ違いは−0.883で、後で2倍を賭けるのが31%、降りるのが46%です。</li>
+<li>2-2だけは4倍にしません。4倍の期待値−0.288より、何もしない場合の−0.179のほうが高いからです。</li>
+<li>3倍のほうが良い手は、1,326通りの中に1つもありませんでした。どの手でも、期待値は、賭ける倍率について直線になるからです。</li>
+</ul>
+<h2 id="h-edge">4倍と何もしないの境目</h2>
+<p>4倍と何もしないの差が小さい手は、次の8つです。差は、アンテの0.03以下です。</p>
+<div class="tablebox fit cmp nokv"><table style="min-width:0"><caption>※4倍にした場合と、何もしないで先に進む場合の期待値（アンテ1あたり）の差が小さい8手。差は「4倍−何もしない」で、プラスなら4倍が最適。組合せ数は、スーテッドが4通り、スーツ違いが12通り</caption><thead><tr><th scope="col">手</th><th scope="col">4倍</th><th scope="col">何もしない</th><th scope="col">差</th></tr></thead><tbody><tr><th scope="row">K-2（スーテッド）</th><td>−0.0745</td><td>−0.0799</td><td>＋0.0054</td></tr><tr><th scope="row">J-8（スーテッド）</th><td>＋0.1074</td><td>＋0.0963</td><td>＋0.0111</td></tr><tr><th scope="row">10-9（スーテッド）</th><td>＋0.1852</td><td>＋0.2055</td><td>−0.0203</td></tr><tr><th scope="row">Q-5（スーテッド）</th><td>−0.0957</td><td>−0.0745</td><td>−0.0212</td></tr><tr><th scope="row">Q-6（スーテッド）</th><td>−0.0061</td><td>−0.0281</td><td>＋0.0220</td></tr><tr><th scope="row">K-4（スーツ違い）</th><td>−0.2288</td><td>−0.2060</td><td>−0.0228</td></tr><tr><th scope="row">Q-8（スーツ違い）</th><td>−0.0694</td><td>−0.0926</td><td>＋0.0231</td></tr><tr><th scope="row">J-9（スーツ違い）</th><td>−0.0700</td><td>−0.0385</td><td>−0.0315</td></tr></tbody></table></div>
+<p>境目の手は、どちらを選んでも、1ハンドあたりの差はアンテの0.02〜0.03程度です。表のK-2のスーテッドは、4倍が最適ですが、差は＋0.0054しかありません。</p>
+
+<h2 id="h-flop">フロップ：2倍にする手</h2>
+<p><b>最初に何もしなかった826通りのうち、フロップを見て2倍にするのは、全体の34.2%の局面です。</b>手札の1枚が場と合ってワンペアになる局面では、97.3%で2倍にします。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">スリーカード（手札の1枚が入る）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">100.0%</span></div></div><div class="bg2"><p class="bn2">スリーカード（場の3枚だけ）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:11.80%"></i></span><span class="bv2">11.8%</span></div></div><div class="bg2"><p class="bn2">ツーペア</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:97.16%"></i></span><span class="bv2">97.2%</span></div></div><div class="bg2"><p class="bn2">ワンペア（手札の1枚が場と合う）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:97.35%"></i></span><span class="bv2">97.3%</span></div></div><div class="bg2"><p class="bn2">4枚フラッシュ（手札を含む）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:35.01%"></i></span><span class="bv2">35.0%</span></div></div><div class="bg2"><p class="bn2">ワンペア（場のペアだけ）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:3.03%"></i></span><span class="bv2">3.0%</span></div></div><div class="bg2"><p class="bn2">ブタ（役なし）</p><div class="br2"><span class="bl2">2倍</span><span class="bt2x"><i style="width:0.96%"></i></span><span class="bv2">1.0%</span></div></div><figcaption>※フロップで2倍にする割合。棒は0〜100%。</figcaption></figure>
+<div class="tablebox fit cmp nokv"><table><caption>※最初の2枚で何もしなかった手（826通り）×フロップ（19,600通り）の全部。「組合せ数」は、自分の2枚とフロップの組合せ。「2倍にする」は、その組合せのうち、最適な動きが2倍の割合（%）</caption><thead><tr><th scope="col">自分の2枚＋フロップの状況</th><th scope="col">組合せ数</th><th scope="col">2倍にする（%）</th></tr></thead><tbody><tr><th scope="row">ストレート以上が完成</th><td>120,380</td><td>100.0</td></tr><tr><th scope="row">スリーカード（手札の1枚が入る）</th><td>229,152</td><td>100.0</td></tr><tr><th scope="row">スリーカード（場の3枚だけ）</th><td>36,080</td><td>11.8</td></tr><tr><th scope="row">ツーペア</th><td>668,448</td><td>97.2</td></tr><tr><th scope="row">ワンペア（手札の1枚が場と合う）</th><td>4,329,600</td><td>97.3</td></tr><tr><th scope="row">ポケットペアの2-2（場で変化なし）</th><td>84,480</td><td>3.4</td></tr><tr><th scope="row">4枚フラッシュ（手札を含む）</th><td>478,980</td><td>35.0</td></tr><tr><th scope="row">ワンペア（場のペアだけ）</th><td>2,164,800</td><td>3.0</td></tr><tr><th scope="row">ブタ（役なし）</th><td>8,077,680</td><td>1.0</td></tr></tbody></table></div>
+<ul>
+<li>2倍にする割合が高いのは、役が完成した局面と、手札の1枚が場と合ったワンペアです。場のペアだけで、自分の手札が役に絡まない局面は、3.0%しか2倍にしません。</li>
+<li>スリーカードは、手札の1枚が入るときは必ず2倍で、場の3枚だけのときは11.8%です。場のスリーカードは、ディーラーも同じ役になるからです。</li>
+<li>4枚フラッシュ（手札を含む）は、フラッシュに入る手札の最も高いカードで、2倍にする割合が大きく変わります。2〜9なら13.4%、10なら66.0%、Jなら83.6%、Qなら95.7%、Kなら98.4%です（Aを含む手は、最初の2枚で4倍にするので、ここには入りません）。</li>
+<li>役なし（ブタ）の局面で2倍にするのは、0.96%（77,520通り）です。J-9のスーツ違い・10-9のスーツ違い・10-8のスーツ違い・J-8のスーツ違いなど、最初の2枚で4倍にしなかった、4倍の一歩手前の手札が中心です。</li>
+<li>この表は、フロップの局面の全部を数えたものです。局面の割合であって、実際にその手に配られる確率ではありません（配られやすい局面と、そうでない局面が混ざります）。</li>
+</ul>
+
+<h2 id="h-river">最後：1倍か、降りるか</h2>
+<p><b>最後に降りるのは、全体の19.2%です。降りるのは、最初の2枚もフロップも何もしなかった手だけです。</b>ここまで何もしなかった手は、1倍を賭けるか、アンテとブラインドの2を失って降りるかです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">ブタ（役なし）</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:53.52%"></i></span><span class="bv2">53.5%</span></div></div><div class="bg2"><p class="bn2">ワンペア</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:19.92%"></i></span><span class="bv2">19.9%</span></div></div><div class="bg2"><p class="bn2">ツーペア</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:3.00%"></i></span><span class="bv2">3.0%</span></div></div><div class="bg2"><p class="bn2">スリーカード</p><div class="br2"><span class="bl2">降りる</span><span class="bt2x"><i style="width:8.82%"></i></span><span class="bv2">8.8%</span></div></div><figcaption>※最終の役ごとに、最後に降りる割合。ストレート以上は、降りることがない（0%）。棒は0〜100%。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※最終の7枚で作れる最良の役ごとの、最適な動き。「割合」は全体に対する、その役の割合。右の4列は、その役の中での割合（%）で、合計100</caption><thead><tr><th scope="col">最終の役</th><th scope="col">割合（%）</th><th scope="col">4倍</th><th scope="col">2倍</th><th scope="col">1倍</th><th scope="col">降りる</th></tr></thead><tbody><tr><th scope="row">ブタ（役なし）</th><td data-label="割合（%）">17.41</td><td data-label="4倍">34.7</td><td data-label="2倍">1.1</td><td data-label="1倍">10.7</td><td data-label="降りる">53.5</td></tr><tr><th scope="row">ワンペア</th><td data-label="割合（%）">43.82</td><td data-label="4倍">37.2</td><td data-label="2倍">19.2</td><td data-label="1倍">23.7</td><td data-label="降りる">19.9</td></tr><tr><th scope="row">ツーペア</th><td data-label="割合（%）">23.50</td><td data-label="4倍">40.0</td><td data-label="2倍">34.6</td><td data-label="1倍">22.3</td><td data-label="降りる">3.0</td></tr><tr><th scope="row">スリーカード</th><td data-label="割合（%）">4.83</td><td data-label="4倍">42.6</td><td data-label="2倍">34.6</td><td data-label="1倍">14.0</td><td data-label="降りる">8.8</td></tr><tr><th scope="row">ストレート以上</th><td data-label="割合（%）">10.44</td><td data-label="4倍">37.6</td><td data-label="2倍">27.4</td><td data-label="1倍">35.0</td><td data-label="降りる">0.0</td></tr></tbody></table></div>
+<ul>
+<li>最終の役がブタ（役なし）だと、53.5%で降ります。ワンペアでも19.9%で降ります。ペアが場の札だけでできている局面などが含まれると考えられますが、局面別の内訳は数えていません。</li>
+<li>ツーペア・スリーカードでも、降りることがあります。全体の1.13%です。役が場の札だけでできていて、ディーラーに負ける見込みが大きい局面などが含まれると考えられますが、内訳は数えていません。</li>
+<li>ストレート以上が完成すると、降りることはなく、4倍・2倍・1倍のどれかです。</li>
+<li>降りるのは、1倍を賭けたときの期待値が−2より低いときです。降りると必ず−2、1倍を賭けて負ければ−3になるので、負ける見込みが大きいときだけ降ります。</li>
+</ul>
+
+<h2 id="h-where">損失の出どころ：アンテとブラインドの損を、上乗せで取り戻す</h2>
+<p><b>アンテ（−0.166）とブラインド（−0.315）の合計の損を、上乗せ（＋0.459）が埋め合わせ、差し引きが−0.022になります。</b>上乗せだけが、平均でプラスの賭けです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">−0.480</p><p class="tt">アンテとブラインドの損</p></div><div class="tl"><p class="tn">＋0.459</p><p class="tt">上乗せ（プレイ）の得</p></div><div class="tl"><p class="tn">−0.022</p><p class="tt">差し引き（控除率）</p></div><figcaption>※アンテ1あたりの平均（最適に打ったとき）。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">アンテ</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:33.15%"></i></span><span class="bv2">−0.166</span></div></div><div class="bg2"><p class="bn2">ブラインド</p><div class="br2"><span class="bl2">損</span><span class="bt2x"><i style="width:62.94%"></i></span><span class="bv2">−0.315</span></div></div><div class="bg2"><p class="bn2">上乗せ（プレイ）</p><div class="br2"><span class="bl2">得</span><span class="bt2x"><i style="width:91.72%"></i></span><span class="bv2">＋0.459</span></div></div><figcaption>※アンテ1あたりの平均。棒は0.5が満点。</figcaption></figure>
+<div class="tablebox fit cmp nokv"><table><caption>※最適に打ったとき。全体の平均の損益（アンテ1あたり）。Wizard of Oddsの表（Ultimate Texas Hold 'Em Return Table）の値と、小数第6位まで同じ</caption><thead><tr><th scope="col">賭け</th><th scope="col">平均の賭け額</th><th scope="col">平均の損益</th></tr></thead><tbody><tr><th scope="row">アンテ</th><td>1.000000</td><td>−0.165757</td></tr><tr><th scope="row">ブラインド</th><td>1.000000</td><td>−0.314685</td></tr><tr><th scope="row">上乗せ（プレイ）</th><td>2.152252</td><td>＋0.458593</td></tr><tr><th scope="row">合計</th><td>4.152252</td><td>−0.021850</td></tr></tbody></table></div>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※最適に打ったとき。動き別の、全体に対する割合と、結果（%）。「負け」は、ディーラーが勝つ割合。「降りる」は、ディーラーの手を見る前に、アンテとブラインドを失う</caption><thead><tr><th scope="col">動き</th><th scope="col">割合（%）</th><th scope="col">勝ち</th><th scope="col">負け</th><th scope="col">引き分け</th></tr></thead><tbody><tr><th scope="row">4倍</th><td data-label="割合（%）">37.71</td><td data-label="勝ち">58.8</td><td data-label="負け">38.5</td><td data-label="引き分け">2.7</td></tr><tr><th scope="row">2倍</th><td data-label="割合（%）">21.28</td><td data-label="勝ち">65.5</td><td data-label="負け">31.2</td><td data-label="引き分け">3.2</td></tr><tr><th scope="row">1倍</th><td data-label="割合（%）">21.83</td><td data-label="勝ち">47.9</td><td data-label="負け">45.3</td><td data-label="引き分け">6.9</td></tr><tr><th scope="row">降りる</th><td data-label="割合（%）">19.18</td><td data-label="勝ち">―</td><td data-label="負け">―</td><td data-label="引き分け">―</td></tr></tbody></table></div>
+<ul>
+<li>ブラインドの損がアンテより大きいのは、勝っても、ストレート未満の役ではブラインドが戻るだけだからです。ストレート以上で勝つのは、全体の8.7%です。</li>
+<li>ブラインドの勝ちの払戻の平均は、全体で0.1874です。一方、ディーラーが勝つ31.0%と降りる19.2%の合計で、ブラインドを失います。</li>
+<li>ディーラーがペア以上にならない（資格なし）と、アンテは戻ります。アンテが戻る割合は、全体の14.1%です。そのうち、ディーラーが勝って自分がアンテを失わずに済むのは0.57%で、約176ハンドに1回です。</li>
+<li>4倍の手は、勝ちが58.8%、負けが38.5%です。1倍に回る手は、勝ち47.9%・負け45.3%と、ほぼ五分五分です。</li>
+</ul>
+
+<h2 id="h-naive">一部の判断をやめると</h2>
+<p><b>最初の2枚の4倍をやめるだけで、控除率はアンテ1あたり15.5%に上がります。</b>最後だけを最適にすると32.0%、手の強さを見ずに毎回賭けると40.7%です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">最適</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:4.86%"></i></span><span class="bv2">2.185%</span></div></div><div class="bg2"><p class="bn2">フロップの2倍をしない</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:20.93%"></i></span><span class="bv2">9.4%</span></div></div><div class="bg2"><p class="bn2">4倍をしない</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:34.44%"></i></span><span class="bv2">15.5%</span></div></div><div class="bg2"><p class="bn2">最後だけ最適</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:71.19%"></i></span><span class="bv2">32.0%</span></div></div><div class="bg2"><p class="bn2">毎回賭ける</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:90.45%"></i></span><span class="bv2">40.7%</span></div></div><figcaption>※棒は45%が満点。「毎回降りる」（200%）は、棒に入れていません。</figcaption></figure>
+<div class="tablebox fit cmp"><table><caption>※全27.8兆通りの厳密な値。「アンテ1あたり」は、平均の損失（アンテ1に対する%）。「最適」以外は、見えているカードで期待値が最大になる動きを、一部だけやめた場合</caption><thead><tr><th scope="col">打ち方</th><th scope="col">アンテ1あたり（%）</th></tr></thead><tbody><tr><th scope="row">最適（この記事の基準）</th><td>2.185</td></tr><tr><th scope="row">4倍は最適・フロップの2倍はしない・最後は最適</th><td>9.42</td></tr><tr><th scope="row">4倍はしない・あとは最適</th><td>15.50</td></tr><tr><th scope="row">最後だけ最適（1倍か降りるか）</th><td>32.03</td></tr><tr><th scope="row">手の強さを見ずに毎回賭ける（4倍でも1倍でも）</th><td>40.70</td></tr><tr><th scope="row">毎回降りる</th><td>200.00</td></tr></tbody></table></div>
+<ul>
+<li>どの行も、同じ全27,813,810,024,000通りを数えた厳密な値です。「アンテ1あたり」が100%を超える行は、アンテの1倍以上を平均で失うという意味で、毎回降りる行（200%）がそれです。</li>
+<li>手の強さを見ずに毎回賭けるなら、4倍でも1倍でも、平均の損失は同じ40.7%です。自分とディーラーが、全体では対称だからです。倍率が変えるのは、賭け額とばらつきだけです。</li>
+<li>「4倍はしない・あとは最適」の15.5%は、4倍にすべき500通りを、2倍や1倍に遅らせた分の損です。早く賭けるほど倍率が大きいゲームなので、強い手を早く賭ける価値が、大きく効きます。</li>
+<li>これらの打ち方は、一部の判断だけを変えた仮定の計算です。実際の損失は、迷った手の数と、その差で決まります。</li>
+</ul>
+
+<h2 id="h-ses">100ハンド続けたら</h2>
+<p><b>最適に打って100ハンド続けても、合計がプラスで終わるのは45.9%です。</b>平均は−2.2で、標準偏差は49です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">45.9%</p><p class="tt">100ハンド続けて、プラスで終わる</p></div><div class="tl"><p class="tn">40.2%</p><p class="tt">1,000ハンド続けて、プラスで終わる</p></div><div class="tl"><p class="tn">49</p><p class="tt">100ハンド合計の標準偏差</p></div><figcaption>※アンテ1あたり。最適に打ち続けた場合。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">−6（4倍で負け）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:28.27%"></i></span><span class="bv2">14.1%</span></div></div><div class="bg2"><p class="bn2">−5〜−4</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:13.98%"></i></span><span class="bv2">7.0%</span></div></div><div class="bg2"><p class="bn2">−3</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:19.47%"></i></span><span class="bv2">9.7%</span></div></div><div class="bg2"><p class="bn2">−2（降りる、ほか）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:38.70%"></i></span><span class="bv2">19.4%</span></div></div><div class="bg2"><p class="bn2">0（引き分け）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:6.44%"></i></span><span class="bv2">3.2%</span></div></div><div class="bg2"><p class="bn2">＋1</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:5.18%"></i></span><span class="bv2">2.6%</span></div></div><div class="bg2"><p class="bn2">＋2〜＋3</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:38.98%"></i></span><span class="bv2">19.5%</span></div></div><div class="bg2"><p class="bn2">＋4〜＋5</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:40.91%"></i></span><span class="bv2">20.5%</span></div></div><div class="bg2"><p class="bn2">＋6以上</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:8.07%"></i></span><span class="bv2">4.0%</span></div></div><figcaption>※1ハンドの損益（アンテ1あたり）の区分と割合。棒は0〜50%。−2には、降りる（アンテとブラインドの2を失う）ほか、1倍を賭けてディーラーが資格なしで勝つ場合を含む。</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">1ハンド</p><div class="br2"><span class="bl2">合計がプラス</span><span class="bt2x"><i style="width:46.57%"></i></span><span class="bv2">46.6%</span></div></div><div class="bg2"><p class="bn2">10ハンド</p><div class="br2"><span class="bl2">合計がプラス</span><span class="bt2x"><i style="width:47.18%"></i></span><span class="bv2">47.2%</span></div></div><div class="bg2"><p class="bn2">100ハンド</p><div class="br2"><span class="bl2">合計がプラス</span><span class="bt2x"><i style="width:45.89%"></i></span><span class="bv2">45.9%</span></div></div><div class="bg2"><p class="bn2">1,000ハンド</p><div class="br2"><span class="bl2">合計がプラス</span><span class="bt2x"><i style="width:40.24%"></i></span><span class="bv2">40.2%</span></div></div><figcaption>※最適に打ち続けて、合計がプラスで終わる確率。棒は0〜100%。</figcaption></figure>
+<div class="tablebox fit cmp nokv"><table style="min-width:0"><caption>※アンテ1を毎回賭けて、最適に打ち続けたときの、合計の損益（アンテ1の何倍か）。各ハンドが独立という前提の、厳密な畳み込み。「5%点」は、そこ以下になる確率が5%の値</caption><thead><tr><th scope="col">項目</th><th scope="col">1ハンド</th><th scope="col">10ハンド</th><th scope="col">100ハンド</th><th scope="col">1,000ハンド</th></tr></thead><tbody><tr><th scope="row">平均</th><td>−0.02</td><td>−0.22</td><td>−2.18</td><td>−21.85</td></tr><tr><th scope="row">標準偏差</th><td>4.9</td><td>15.6</td><td>49.4</td><td>156.2</td></tr><tr><th scope="row">0を超える（%）</th><td>46.6</td><td>47.2</td><td>45.9</td><td>40.2</td></tr><tr><th scope="row">0ちょうど（%）</th><td>3.2</td><td>2.5</td><td>0.5</td><td>0.1</td></tr><tr><th scope="row">5%点</th><td>−6.0</td><td>−21.0</td><td>−70.0</td><td>−246.5</td></tr><tr><th scope="row">中央値</th><td>−2.0</td><td>−0.5</td><td>−4.0</td><td>−33.0</td></tr><tr><th scope="row">95%点</th><td>5.0</td><td>20.5</td><td>65.0</td><td>225.0</td></tr></tbody></table></div>
+<ul>
+<li>1ハンドの標準偏差は4.94で、アンテの約5倍です。損益は、−6（4倍で負け）から、ロイヤルフラッシュの＋505まで広がっていて、−6が14.1%を占めます。</li>
+<li>プラスで終わる確率は、1ハンドで46.6%、10ハンドで47.2%、100ハンドで45.9%、1,000ハンドで40.2%です。1ハンドでは、引き分け（3.2%）がプラスにもマイナスにも入らないのに対し、10ハンドでは、合計がちょうど0になる確率が下がるからです。</li>
+<li>平均の損失が積み上がるので、回数が増えるほど、プラスで終わる確率は下がります。1,000ハンドでは平均が−22で、標準偏差の156を大きく下回ります。</li>
+<li>この確率は、各ハンドが独立で、確率が一定という前提の、厳密な畳み込みです。実在する卓の最低・最高賭け額や、他のプレイヤーのカードによる補正は含みません。</li>
+</ul>
+
+<h2 id="h-var">規則が変わると</h2>
+<p><b>ディーラーが資格なしで勝ったときにブラインドも戻る規則だと、同じ打ち方のままなら、控除率は1.617%に下がります。</b>下がる幅は0.568ポイントで、その場面は約176ハンドに1回です。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">標準の規則</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:72.83%"></i></span><span class="bv2">2.185%</span></div></div><div class="bg2"><p class="bn2">ブラインドも戻る規則</p><div class="br2"><span class="bl2">アンテ1あたり</span><span class="bt2x"><i style="width:53.91%"></i></span><span class="bv2">1.617%</span></div></div><figcaption>※同じ打ち方のままでの控除率。棒は3%が満点。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※打ち方は変えず、規則の1か所だけを変えたときの、アンテ1あたりの控除率（%）。この記事の厳密な計算。「WoOの値」は、WoOが載せている値</caption><thead><tr><th scope="col">変えた規則</th><th scope="col">控除率（%）</th><th scope="col">標準の2.185との差</th><th scope="col">WoOの値</th></tr></thead><tbody><tr><th scope="row">標準の規則</th><td data-label="控除率（%）">2.185</td><td data-label="標準の2.185との差">―</td><td data-label="WoOの値">2.185</td></tr><tr><th scope="row">ディーラーに資格がなく、ディーラーが勝ったとき、ブラインドも戻る（パース・未確認の報告）</th><td data-label="控除率（%）">1.617</td><td data-label="標準の2.185との差">−0.568</td><td data-label="WoOの値">1.617</td></tr><tr><th scope="row">ブラインドのロイヤルの払戻を、500対1から400対1に（払戻の上限がある場合）</th><td data-label="控除率（%）">2.493</td><td data-label="標準の2.185との差">＋0.308</td><td data-label="WoOの値">＋0.308（100下げるごと）</td></tr></tbody></table></div>
+<ul>
+<li>1行目の標準の規則は、この記事の値です。2行目は、WoOが「確認できていない報告」として載せている規則です。当方は、実在するかどうかを確かめていません。WoOが載せる値（1.617%）と同じ値になるか、だけを確かめました。</li>
+<li>3行目は、ブラインドのロイヤルの払戻が上限で縮む場合です。ロイヤルフラッシュで勝つのは全体の0.00308%で、払戻を100下げるごとに、控除率が0.308ポイント上がります。</li>
+<li>どちらも、打ち方（4倍・2倍・1倍・降りる）を標準のままにした計算です。規則が変わると最適な打ち方も変わるので、最適に打ち直した値ではありません。</li>
+</ul>
+
+<h2 id="h-trips">サイドベットのトリップス</h2>
+<p>トリップスは、ブラインド・アンテ・プレイとは別のサイドベットです。自分の最終の役がスリーカード以上かどうかだけで決まり、ディーラーの手とは関係ありません。払戻表は、WoOが4種類載せています。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">メインの賭け（アンテ1あたり）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.21%"></i></span><span class="bv2">2.185%</span></div></div><div class="bg2"><p class="bn2">トリップス表1</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:12.88%"></i></span><span class="bv2">0.902%</span></div></div><div class="bg2"><p class="bn2">トリップス表2</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:27.20%"></i></span><span class="bv2">1.904%</span></div></div><div class="bg2"><p class="bn2">トリップス表3</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:49.97%"></i></span><span class="bv2">3.498%</span></div></div><div class="bg2"><p class="bn2">トリップス表4</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:88.30%"></i></span><span class="bv2">6.181%</span></div></div><figcaption>※控除率（%）の比較。棒は7%が満点。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※トリップス（サイドベット）の4つの払戻表。どの表も、ロイヤル50・ストレートフラッシュ40・スリーカード3で、フォーカードは表4だけ20（ほかは30）。控除率は、自分の7枚（手札2枚＋場5枚）の全133,784,560通りから厳密に求めた値。ブラインド・アンテ・プレイとは別の賭けで、ディーラーの手と関係なく、役だけで決まる</caption><thead><tr><th scope="col">払戻表</th><th scope="col">控除率（%）</th><th scope="col">WoOの値（%）</th></tr></thead><tbody><tr><th scope="row">表1（フルハウス9・フラッシュ7・ストレート4）</th><td data-label="控除率（%）">0.9018</td><td data-label="WoOの値（%）">0.9018</td></tr><tr><th scope="row">表2（フルハウス8・フラッシュ6・ストレート5）</th><td data-label="控除率（%）">1.9040</td><td data-label="WoOの値（%）">1.904</td></tr><tr><th scope="row">表3（フルハウス8・フラッシュ7・ストレート4）</th><td data-label="控除率（%）">3.4979</td><td data-label="WoOの値（%）">3.4979</td></tr><tr><th scope="row">表4（フォーカード20・フルハウス7・フラッシュ6・ストレート5）</th><td data-label="控除率（%）">6.1808</td><td data-label="WoOの値（%）">6.1808</td></tr></tbody></table></div>
+<ul>
+<li>4つの表の控除率は、自分の7枚の全133,784,560通りから出した値で、WoOの値と同じです。</li>
+<li>7枚の役の数は、ロイヤル4,324・ストレートフラッシュ37,260・フォーカード224,848・フルハウス3,473,184・フラッシュ4,047,644・ストレート6,180,020・スリーカード6,461,620です。</li>
+<li>メインの賭けより、控除率がはるかに高い表があります。表4は、メインの約2.8倍です。</li>
+<li>途中で降りたときにトリップスがどう扱われるか（そのまま払戻の対象になるか）は、WoOの記述では確認できていません。この表は、降りたかどうかに関係なく、7枚で決まるという前提の値です。</li>
+</ul>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>この記事は、自分の2枚（1,326通り）・場の5枚・ディーラーの2枚の全2,781,381,002,400通りと、フロップの選び方（10通り）の全部を数えました。</b>場の5枚ごとに、自分の手とディーラーの全990通りを比べ、勝ち・負け・引き分け・ディーラーの資格を整数で数えます。</p>
+<ol>
+<li>後ろから順に、最大を取ります。最後は「1倍か降りるか」、フロップは「2倍か、何もせず最後に進むか」、最初の2枚は「4倍か、何もせず先に進むか」です。それぞれ、先の最適な動きの平均を使って比べます。</li>
+<li>7枚から作る役の判定は、5枚の役7,462種の表に当てはめます。7枚の全133,784,560通りの役の数が、WoOの表（ロイヤル4,324…ワンペア以下）と同じになることを先に確かめました。</li>
+<li>3倍が最良になる手がない理由：最初に4倍賭けたときの期待値は、賭ける倍率に比例して動きます。最初の2枚ごとに、倍率を3にしたときの期待値も数えて、何もしない値・4倍の値と並べると、3倍が最良になる手は0通りでした。</li>
+</ol>
+<figure class="tiles "><div class="tl"><p class="tn">5,000／5,000</p><p class="tt">場の5枚ごとの数え方が一致（A・B）</p></div><div class="tl"><p class="tn">64／64</p><p class="tt">フロップの2倍の判定が一致（A・B）</p></div><figcaption>※違いは、どちらも0件。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※当方の2つの計算（A・B）の突き合わせ</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">件数</th><th scope="col">違った件数</th></tr></thead><tbody><tr><th scope="row">自分の2枚と場の5枚の組み合わせ（ディーラー990通りの結果すべて）</th><td data-label="件数">5,000</td><td data-label="違った件数">0</td></tr><tr><th scope="row">フロップの局面ごとの「2倍にするか」の判定（1,081通りのターンとリバー×各990通り）</th><td data-label="件数">64</td><td data-label="違った件数">0</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>2つの計算（AとB）は、どちらも「ディーラーの全990通りを数える」という同じ考え方で、別々に書きました。計算の取り違いを防ぐ確認で、考え方そのものの独立した確認ではありません。考え方の側の確認は、WoOの戻り表（52行）との照合です。</li>
+<li>最初に作った版は、ディーラーが資格なしで勝つときのアンテの引き分けを入れ忘れ、控除率が2.69%と出ました。WoOの戻り表と並べて45行が違うことで気づき、直しました。直したあとは、52行すべてが一致しています。</li>
+<li>実在する卓の払戻・賭け額の上限・カットカードの位置・同時に打つ人数は、確認していません。この記事は、ブラインドの標準の払戻と、4倍・2倍・1倍の版だけを数えました。</li>
+<li>WoOには、オークランドの規則（手札2枚とフロップの3枚を必ず使う）の分析がありますが、この記事は数えていません。</li>
+</ul>
+
+<h2 id="h-woo">WoOとの照合と参考資料</h2>
+<p><b>WoOの戻り表（賭けの組合せ別の組合せ数）の52行は、すべて一致しました。</b>組合せ数の合計（27,813,810,024,000）・アンテ・ブラインド・プレイの平均の損益・平均の賭け額（4.152252）も同じです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">52／52</p><p class="tt">戻り表の行が一致</p></div><div class="tl"><p class="tn">169／169</p><p class="tt">4倍にする手が一致</p></div><div class="tl"><p class="tn">0行</p><p class="tt">違った行</p></div><figcaption>※Wizard of Oddsの戻り表との照合。</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※Wizard of Oddsの戻り表（Ultimate Texas Hold 'Em Return Table・2026年12月12日に取得）との照合</caption><thead><tr><th scope="col">照合の対象</th><th scope="col">件数</th><th scope="col">この記事と違った件数</th></tr></thead><tbody><tr><th scope="row">戻り表の行（全部）</th><td data-label="件数">52行</td><td data-label="この記事と違った件数">0行</td></tr><tr><th scope="row">戻り表の組合せ数の合計</th><td data-label="件数">27,813,810,024,000</td><td data-label="この記事と違った件数">0（同じ）</td></tr><tr><th scope="row">アンテ・ブラインド・プレイの平均の損益</th><td data-label="件数">3つ</td><td data-label="この記事と違った件数">0（小数第6位まで）</td></tr><tr><th scope="row">平均の賭け額と、賭けた額あたりの控除率</th><td data-label="件数">4.152252・0.526%</td><td data-label="この記事と違った件数">0</td></tr><tr><th scope="row">4倍にする手（WoOの強さ別の手順表）</th><td data-label="件数">169種</td><td data-label="この記事と違った件数">0種</td></tr></tbody></table></div>
+<ul>
+<li>WoOの表は、最適に打ったときの値とされています。この記事の最適な方策（500通りの4倍・フロップの判定・最後の降り方）で数えた52行と、組合せ数まで同じなので、同じ方策を数えていると言えます。WoOの打ち方の計算過程そのものは、確認していません。</li>
+<li>期待値が同点になる局面の扱い（賭けるほうを選ぶ）も、WoOの表の52行と同じ結果になる向きに合わせています。</li>
+</ul>
+<p><b>参考にした資料</b></p>
+<ul class="src">
+<li>Wizard of Odds「Ultimate Texas Hold 'Em」<a href="https://wizardofodds.com/games/ultimate-texas-hold-em/" rel="nofollow noopener">https://wizardofodds.com/games/ultimate-texas-hold-em/</a> 。規則・ブラインドの払戻・戻り表52行・平均の賭け額・トリップスの払戻表・パースの規則の記述に使いました（2026年12月12日に確認）。</li>
+<li>Wizard of Odds「Ultimate Texas Hold 'Em Advanced」<a href="https://wizardofodds.com/games/ultimate-texas-hold-em/strategy/" rel="nofollow noopener">https://wizardofodds.com/games/ultimate-texas-hold-em/strategy/</a>。最初の2枚で4倍にする手の表に使いました（2026年12月12日に確認）。</li>
+<li>Wikipedia「Ultimate Texas Hold'em」<a href="https://en.wikipedia.org/wiki/Ultimate_Texas_Hold%27em" rel="nofollow noopener">https://en.wikipedia.org/wiki/Ultimate_Texas_Hold%27em</a>。ゲームの流れと、4倍・3倍の事前の上乗せの記述に使いました（2026年12月12日に確認）。</li>
+</ul>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">ウルティメットテキサスホールデムの控除率は？</span><br>標準のブラインドの払戻（ロイヤル500対1・フラッシュ3対2・ストレート1対1）・1組52枚で、最適に打つと、アンテ1あたり2.185%です。平均の賭け額4.152で割った、賭けた額あたりでは0.526%です。全27,813,810,024,000通りの全数計算で求め、WoOの値と一致しました。</li>
+<li><span class="fq">最初の2枚で、4倍にする手は？</span><br>1,326通りのうち500通り（37.7%）です。ペアは3-3以上、AとKを含む手はほぼ全部、Qは6以上のスーテッドと8以上のスーツ違い、Jは8以上のスーテッドと10のスーツ違いです。WoOの手順表と、169種すべてで一致しました。</li>
+<li><span class="fq">降りるのは、いつですか？</span><br>最初の2枚でもフロップでも何もしなかった手が、最後（リバー）で降ります。全体の19.2%です。降りると、アンテとブラインドの2を失います。</li>
+<li><span class="fq">「賭けた額あたり」の控除率とは？</span><br>アンテ1あたりの平均の損失（2.185%）を、平均の賭け額（4.152）で割った値で、0.526%です。損失は同じで、分母だけが違います。ほかのゲームと並べるときは、分母をそろえる必要があります。</li>
+<li><span class="fq">100ハンド続けると、プラスで終われますか？</span><br>最適に打って、100ハンドの合計がプラスで終わるのは45.9%です。平均は−2.2で、中央値は−4.0です。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.185%</p><p class="tt">アンテ1あたり</p></div><div class="tl"><p class="tn">0.526%</p><p class="tt">賭けた額あたり</p></div><div class="tl"><p class="tn">37.7%</p><p class="tt">最初の2枚で4倍</p></div><figcaption>※最適に打ったとき。全27,813,810,024,000通りの厳密な値</figcaption></figure>
+<ul>
+<li>最適に打つと、控除率はアンテ1あたり2.185%・賭けた額あたり0.526%です。平均の賭け額は4.152です。</li>
+<li>最初の2枚は、500通り（37.7%）が4倍です。2-2は4倍にせず、3倍が最良の手はありません。</li>
+<li>降りるのは最後だけで、全体の19.2%です。損の中身は、アンテとブラインドの損（−0.480）と、上乗せの得（＋0.459）です。</li>
+<li>100ハンド続けて、プラスで終わるのは45.9%です。平均は、マイナスです。</li>
+</ul>
+<p>次の1アクションは、同じ「アンテ1あたり」で、別のゲームと並べることです。降りる・上乗せの判断がある<a href="/betting/mississippi-stud">ミシシッピスタッド</a>・<a href="/betting/caribbean-stud">カリビアンスタッドポーカー</a>・<a href="/betting/casino-holdem">カジノホールデム</a>と、<a href="/edge/">還元率ランキング</a>で比べられます。連続で負ける確率は<a href="/betting/renpai">連敗確率の計算機</a>で確かめられます。</p>
+<ul>
+<li>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。未成年の人は、賭博に誘われても断ってください。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁の説明</a>）。この記事は、特定の卓やサイトを案内するものではありません。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-12-12">2026年12月12日</time>　最終更新：<time datetime="2026-12-12">2026年12月12日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
