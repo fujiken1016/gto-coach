@@ -1,0 +1,59 @@
+/* J1434 勝負ラボ /betting/ ゲーム別の共通パーツ（最終更新・検証方法・一覧への入口）＋ハウスエッジ一覧ハブ
+   手本：wizardofodds.com/games（2026-12-12 開いた）＝本文先頭の Last updated・ゲーム一覧を種類別と五十音の2軸・計算機への常設の入口 */
+.gm-meta{margin:12px 0 16px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.gm-meta dl{margin:0}
+.gm-meta dl>div{display:grid;grid-template-columns:5.2em 1fr;gap:8px;padding:4px 0;align-items:baseline}
+.gm-meta dl>div+div{border-top:1px solid var(--border)}
+.gm-meta dt{font-size:14px;font-weight:700;color:var(--gold);line-height:1.7}
+.gm-meta dd{margin:0;font-size:14px;line-height:1.7;color:#dcdce8}
+.gm-go{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.gm-go a{display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 150px;min-height:48px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.28);color:var(--text);text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
+.gm-go a:first-child{border-color:var(--mint)}
+.gm-go a:hover{border-color:var(--gold)}
+/* ---- ハブ ---- */
+.gm-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0}
+.gm-jump a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+.gm-jump a small{color:var(--sub);font-size:13px;flex:none}
+.gm-gyo-wrap{margin:12px 0;display:grid;gap:8px}
+.gm-gyo{display:grid;grid-template-columns:3.2em 1fr;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--border)}
+.gm-gyo>b{font-size:16px;color:var(--gold);line-height:48px}
+.gm-gyo>div{display:flex;flex-wrap:wrap;gap:6px 8px}
+.gm-gyo a{display:inline-flex;align-items:center;min-height:48px;padding:4px 10px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+h3[id^="c"]{scroll-margin-top:12px}
+.gm-game{margin:12px 0;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.gm-game h3{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--text)}
+.gm-game h3 a{color:var(--text);text-decoration:none}
+.gm-edge{margin:0 0 8px}
+.gm-edge>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-top:1px solid var(--border);align-items:baseline}
+.gm-edge dt{font-size:14px;color:#dcdce8;line-height:1.6}
+.gm-edge dd{margin:0;text-align:right;font-size:16px;line-height:1.5}
+.gm-edge dd b{color:var(--gold);display:block}
+.gm-edge dd small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.gm-row{margin:6px 0;font-size:14px;line-height:1.7}
+.gm-row b{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.gm-more{display:flex;align-items:center;min-height:48px;margin-top:6px;font-size:14px}
+@media(min-width:700px){.gm-edge dd small{display:inline;margin-left:8px;font-size:13px}.gm-edge dd b{display:inline}}
+/* 賭け別ランキング＝表（PC）／スマホは1行＝1枚の行カード（値を右端に固定・既存の .kv と同じ考え方） */
+.gm-rankbox{overflow:hidden;background:var(--panel)}
+.gm-rank{width:100%;border-collapse:collapse}
+.gm-rank .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gm-rank th{text-align:left;font-size:14px;padding:10px 14px;color:var(--sub)}
+.gm-rank td{padding:0;border-top:1px solid var(--border);vertical-align:middle}
+.gm-rank td.g a{display:block;padding:10px 14px;min-height:56px;text-decoration:none;color:var(--text)}
+.gm-rank .gn{display:block;font-size:16px;line-height:1.5;font-weight:700;color:var(--mint)}
+.gm-rank .bet{display:block;font-size:14px;line-height:1.6;color:#dcdce8}
+.gm-rank td.v{font-size:18px;font-weight:700;color:var(--gold);white-space:nowrap;padding:10px 14px;text-align:right}
+.gm-rank td.basis{font-size:13px;line-height:1.5;color:var(--sub);padding:10px 14px}
+@media(max-width:560px){
+  .gm-rank thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .gm-rank,.gm-rank tbody{display:block}
+  .gm-rank tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"g v" "b v";align-items:center;border-top:1px solid var(--border)}
+  .gm-rank tr:first-child{border-top:0}
+  .gm-rank td{border-top:0}
+  .gm-rank td.g{grid-area:g}.gm-rank td.v{grid-area:v;align-self:center;max-width:9em;white-space:normal}
+  .gm-rank td.basis{grid-area:b;padding:0 14px 10px}
+  .gm-rank td.g a{padding-bottom:2px;min-height:0}
+}
+.gm-edge dd .ev{display:block;font-weight:700;color:var(--gold)}
+.gm-row .lab{display:block;font-size:13px;color:var(--sub);font-weight:700}
+@media(min-width:700px){.gm-edge dd .ev{display:inline}}
