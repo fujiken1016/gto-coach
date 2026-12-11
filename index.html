@@ -60,7 +60,7 @@
   .mode>span{display:inline-block;transform:skewX(10deg);}
   .mode:hover{border-color:var(--cyan);color:var(--cyan);}
   .mode.active{
-    background:linear-gradient(95deg,var(--cyan),#3d7bff);color:#031024;border-color:transparent;
+    background:var(--cyan);box-shadow:0 4px 0 #1f9d63;color:#08241a;border-color:transparent;
     box-shadow:0 0 18px rgba(41,224,255,.55), 0 4px 0 rgba(0,0,0,.35);
   }
   .tabs{display:flex;gap:8px;margin:14px 0;justify-content:center;flex-wrap:wrap;}
@@ -585,6 +585,44 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 .book.j18g .bl{align-self:stretch;justify-content:center;text-align:center;word-break:auto-phrase}
 @media(min-width:700px){.book.j18g .j18g-cover{width:120px;height:168px;margin-right:16px}}
 </style>
+<style id="j1399-first-view">
+/* J1399 (2026-12-12) スマホの1画面目に「問題＋答えるボタン」を入れる。
+   手本（2026-12-12・375px）：Lichess /training＝盤面が y=60 から全幅・設定は歯車の後ろ・ページ全体 1.4 画面／
+   マイベスト＝検索と主導線が1画面目・一覧は「もっと見る」。差：設定（モード・レベル4つ・ポジション5つ・成績3つ）が
+   問題の前に約650px 積まれ、答えるボタンが y≒1,000（1画面目の外）だった。 */
+.setup{margin:10px 0 8px;background:var(--y-surface);border-radius:16px;}
+.setup>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;font-weight:700;}
+.setup>summary::-webkit-details-marker{display:none}
+.setup-k{font-size:.875rem;color:var(--y-muted)}
+.setup-v{flex:1;min-width:0;font-size:1rem;line-height:1.4;color:var(--y-text);padding:8px 0}
+.setup-chg{font-size:.875rem;color:var(--y-primary)}
+.setup-chg::after{content:" ▾"}
+.setup[open] .setup-chg::after{content:" ▴"}
+.setup[open]>summary{border-bottom:1px solid var(--y-line)}
+.setup>.tabs,.setup>.scenario-picker{padding:12px 12px 0}
+.setup>.scenario-picker{padding-bottom:12px}
+.setup>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.setup>.tabs .tab .lv{white-space:nowrap}
+.setup>.tabs .tab{padding:8px 2px;min-height:56px;display:flex;flex-direction:column;justify-content:center;font-size:.875rem}
+.setup>.scenario-picker{margin:0;justify-content:flex-start}
+@media (max-width:560px){
+  header.hero{padding:6px 0 0}
+  .hero .fan{transform:scale(.62);transform-origin:center top;height:44px;margin-bottom:0}
+  header.hero h1{font-size:1.625rem;line-height:1.3;margin:0}
+  header.hero p{font-size:.875rem;line-height:1.6;margin:4px auto 0}
+  .modebar{margin:10px 0 0}
+  .statsbar{flex-wrap:nowrap;gap:8px;margin-bottom:10px}
+  .stat{flex:1 1 0;min-width:0;padding:6px 8px;border-radius:16px}
+  .stat .v{font-size:1.25rem;line-height:1.3}
+  .stat .l{font-size:.875rem;line-height:1.3}
+  .table-area{padding:14px 12px 12px}
+  .table-area .card{width:76px;height:104px}
+  .table-area .card .r{font-size:34px}.table-area .card .s{font-size:26px}
+  .pot-line{margin-bottom:8px}
+  .actions{margin:12px 0 4px}
+}
+@media (min-width:561px){.setup>summary .setup-chg{display:none}.setup>summary{cursor:default}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -605,6 +643,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 
   <!-- ============ クイズモード ============ -->
   <div id="quizSection">
+    <details class="setup" id="setup"><summary id="setupSum"><span class="setup-k">設定</span><span class="setup-v" id="setupVal">LEVEL 1 オープン ・ UTG</span><span class="setup-chg" aria-hidden="true">変更</span></summary>
     <div class="tabs" id="tabs">
       <button class="tab active" data-level="1"><span class="lv">LEVEL 1</span>オープン</button>
       <button class="tab" data-level="2"><span class="lv">LEVEL 2</span>vs オープン</button>
@@ -612,6 +651,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
       <button class="tab" data-level="4"><span class="lv">LEVEL 4</span>vs 4ベット</button>
     </div>
     <div class="scenario-picker" id="scenarioPicker"></div>
+    </details>
     <div class="statsbar">
       <div class="stat"><div class="v" id="stAcc">-</div><div class="l">正答率</div></div>
       <div class="stat"><div class="v" id="stCount">0</div><div class="l">回答数</div></div>
@@ -2967,6 +3007,25 @@ document.getElementById("modebar").addEventListener("click", e => {
 });
 renderButtons();
 nextQuiz();
+</script>
+<script>
+/* J1399: 設定の折りたたみ（モバイルは閉じて1画面目に問題を出す／PCは開いたまま）。概要は選択中のレベルとポジションを映す */
+(function(){
+  var d=document.getElementById('setup'); if(!d) return;
+  var val=document.getElementById('setupVal');
+  function sync(){
+    var t=d.querySelector('.tab.active'), p=d.querySelector('.sp.active');
+    var tt=t?t.textContent.replace(/\s+/g,' ').replace('✓','').replace(/(LEVEL \d)/,'$1 ').replace(/\s+/g,' ').trim():'', pp=p?p.textContent.replace('✓','').trim():'';
+    val.textContent=(tt+(pp?' ・ '+pp:'')).trim()||'レベルとポジション';
+  }
+  if(window.matchMedia('(min-width:561px)').matches) d.open=true;
+  d.addEventListener('click',function(e){
+    if(window.matchMedia('(min-width:561px)').matches && e.target.closest('summary')) e.preventDefault();
+    var sp=e.target.closest('.sp');
+    setTimeout(function(){ sync(); if(sp && window.matchMedia('(max-width:560px)').matches) d.open=false; },0);
+  });
+  sync(); setTimeout(sync,300);
+})();
 </script>
 </body>
 </html>

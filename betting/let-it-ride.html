@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>レットイットライドの確率と控除率｜最適な決断で3.51%・決断別の内訳と100回後の結果</title>
 <meta name="description" content="レットイットライド（Let It Ride）の確率と控除率を全51,979,200通りで厳密に計算。最適な決断なら控除率3.51%（場に残した賭けあたり2.85%）、1ハンドで勝つ確率23.9%。決断別の控除率と、100回後の結果つき。現金は扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/let-it-ride">
@@ -27,9 +27,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -64,7 +64,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
 .bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
 .fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
-.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
 .bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
 .bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
 .fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
@@ -91,8 +91,11 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox.fit td:first-child{max-width:none}
 .bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
 .bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}</style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body class="bt2">
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ レットイットライドの確率と控除率</div>
@@ -136,7 +139,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">ルールと用語</h2>
 <p><b>レットイットライドは、3口のうち2口まで、途中で引き上げられるゲームです。</b>流れは次の4つです。</p>
-<figure class="fg"><svg viewBox="0 0 320 254" role="img" aria-label="レットイットライドの流れ。3口を置き、3枚を見て1口目を戻すか残すか決め、共有1枚をめくって2口目を決め、共有2枚目をめくって5枚の役で勝敗が決まる" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="32" r="14" fill="#59f5c0"/><text x="30" y="38" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">1</text><text x="56" y="28" fill="#eef2ff" font-size="16" font-weight="700">3口を置く</text><text x="56" y="48" fill="#aab3e6" font-size="14">同じ額を「1」「2」「$」に</text><path d="M160 58 L160 66 M155 61 L160 66 L165 61" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="68" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="94" r="14" fill="#59f5c0"/><text x="30" y="100" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">2</text><text x="56" y="90" fill="#eef2ff" font-size="16" font-weight="700">自分の3枚を見る</text><text x="56" y="110" fill="#aab3e6" font-size="14">「1」を戻すか、残すか</text><path d="M160 120 L160 128 M155 123 L160 128 L165 123" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="130" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="156" r="14" fill="#59f5c0"/><text x="30" y="162" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">3</text><text x="56" y="152" fill="#eef2ff" font-size="16" font-weight="700">共有の1枚をめくる</text><text x="56" y="172" fill="#aab3e6" font-size="14">「2」を戻すか、残すか</text><path d="M160 182 L160 190 M155 185 L160 190 L165 185" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="192" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="218" r="14" fill="#59f5c0"/><text x="30" y="224" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">4</text><text x="56" y="214" fill="#eef2ff" font-size="16" font-weight="700">共有の2枚目をめくる</text><text x="56" y="234" fill="#aab3e6" font-size="14">自分の3枚＋共有2枚で5枚の役</text></svg><figcaption>※3口目の「$」は、途中で戻せません。戻すかどうかを決めるのは、1口目と2口目の2回だけです。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 320 254" role="img" aria-label="レットイットライドの流れ。3口を置き、3枚を見て1口目を戻すか残すか決め、共有1枚をめくって2口目を決め、共有2枚目をめくって5枚の役で勝敗が決まる" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="32" r="14" fill="#3ddc97"/><text x="30" y="38" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">1</text><text x="56" y="28" fill="#f2f2f7" font-size="16" font-weight="700">3口を置く</text><text x="56" y="48" fill="#aab3e6" font-size="14">同じ額を「1」「2」「$」に</text><path d="M160 58 L160 66 M155 61 L160 66 L165 61" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="68" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="94" r="14" fill="#3ddc97"/><text x="30" y="100" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">2</text><text x="56" y="90" fill="#f2f2f7" font-size="16" font-weight="700">自分の3枚を見る</text><text x="56" y="110" fill="#aab3e6" font-size="14">「1」を戻すか、残すか</text><path d="M160 120 L160 128 M155 123 L160 128 L165 123" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="130" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="156" r="14" fill="#3ddc97"/><text x="30" y="162" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">3</text><text x="56" y="152" fill="#f2f2f7" font-size="16" font-weight="700">共有の1枚をめくる</text><text x="56" y="172" fill="#aab3e6" font-size="14">「2」を戻すか、残すか</text><path d="M160 182 L160 190 M155 185 L160 190 L165 185" stroke="#8b96ff" stroke-width="2" fill="none"/><rect x="4" y="192" width="312" height="52" rx="10" fill="#18204a" stroke="#2b3770"/><circle cx="30" cy="218" r="14" fill="#3ddc97"/><text x="30" y="224" text-anchor="middle" fill="#0b1030" font-size="16" font-weight="700">4</text><text x="56" y="214" fill="#f2f2f7" font-size="16" font-weight="700">共有の2枚目をめくる</text><text x="56" y="234" fill="#aab3e6" font-size="14">自分の3枚＋共有2枚で5枚の役</text></svg><figcaption>※3口目の「$」は、途中で戻せません。戻すかどうかを決めるのは、1口目と2口目の2回だけです。</figcaption></figure>
 <div class="tablebox fit txt"><table><caption>この記事のルール</caption><thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">カード</th><td>52枚を毎回シャッフルする</td></tr><tr><th scope="row">賭け</th><td>同額を3口（「1」「2」「$」）。以下、1口＝最低賭け額</td></tr><tr><th scope="row">配られる札</th><td>自分に3枚、共有カード2枚（伏せる）</td></tr><tr><th scope="row">戻せる賭け</th><td>「1」は3枚を見たあと、「2」は共有1枚をめくったあと。「$」は戻せない</td></tr><tr><th scope="row">勝敗</th><td>3枚＋共有2枚の5枚の役で決まる。10のペア以上が勝ち、9以下のペアや役なしは、場に残した賭けを失う</td></tr><tr><th scope="row">戻した賭け</th><td>そのまま戻る（損も得もなし）</td></tr></tbody></table></div>
 <div class="notice" style="margin:12px 0"><b>用語</b><br>
 <b>レットイットライド</b>：自分の3枚と共有カード2枚で、5枚のポーカーの役を作るテーブルゲーム。<br>

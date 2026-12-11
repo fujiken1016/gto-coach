@@ -1,0 +1,22 @@
+/* 勝負ラボ 共通ヘッダー（J1399・betting/edge/hall/koei 用）
+   手本（2026-12-12・375px）：Omni Calculator＝常設の細いバー（メニュー・検索）／マイベスト＝ロゴ＋右にアイコン／
+   同サイトの /flop/ 記事＝左に「勝負ラボ」右に主導線。差：betting 系は最上部がパンくずだけで、他のツールへ行く手段が
+   ページ最下部の一覧しかなかった。 */
+.slhd{position:relative;border-bottom:1px solid var(--border,var(--d-line,#2b2b3a));background:var(--bg0,var(--d-bg,#101018));}
+.slhd-in{max-width:720px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;min-height:56px;}
+.slhd-b{display:inline-flex;align-items:baseline;gap:8px;min-height:48px;align-items:center;color:var(--text,var(--d-text,#f2f2f7));text-decoration:none;font-weight:700;font-size:17px;}
+.slhd-b small{font-size:14px;font-weight:600;color:var(--sub,var(--d-text-muted,#a9a9be));}
+.slhd-m>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px 0 12px;cursor:pointer;color:var(--text,var(--d-text,#f2f2f7));font-size:14px;font-weight:700;border-radius:12px;}
+.slhd-m>summary::-webkit-details-marker{display:none}
+.slhd-m>summary i{position:relative;display:inline-block;width:20px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;}
+.slhd-m[open]>summary i{box-shadow:none;transform:rotate(45deg);}
+.slhd-m[open]>summary i::after{content:"";position:absolute;left:0;top:0;width:20px;height:2px;background:currentColor;transform:rotate(90deg);}
+.slhd-m>nav{position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--panel,var(--d-surface,#1a1a26));border-bottom:1px solid var(--border,var(--d-line,#2b2b3a));box-shadow:0 12px 24px rgba(0,0,0,.45);}
+.slhd-m>nav .slhd-in{display:block;padding-top:6px;padding-bottom:10px;}
+.slhd-m>nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;min-height:52px;color:var(--text,var(--d-text,#f2f2f7));text-decoration:none;font-size:16px;border-top:1px solid var(--border,var(--d-line,#2b2b3a));}
+.slhd-m>nav a:first-child{border-top:0}
+.slhd-m>nav a small{flex:none;font-size:14px;color:var(--sub,var(--d-text-muted,#a9a9be));}
+.slhd-m>nav a[aria-current=page]{color:var(--cyan,var(--accent,#3ddc97));font-weight:700;}
+.slhd a:focus-visible,.slhd summary:focus-visible{outline:2px solid #fff;outline-offset:-2px;}
+.slhd-m>nav a{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.slhd-b{white-space:nowrap;}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>ラブシェール法の必要資金｜失敗5%以内は174単位（数列1,2,3）</title>
 <meta name="description" content="キャンセレーション法（ラブシェール法）を、ヨーロピアンの赤黒で計算。数列1,2,3（目標+6単位）で、資金40単位の失敗は17.2%、失敗を5%以内にするには174単位。資金別の失敗確率と必要資金を厳密解と乱数で確認。現金は扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/labouchere">
@@ -28,9 +28,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -60,7 +60,7 @@
 .bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
 .bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
 .fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
-.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
 .bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
 .bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
 .fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
@@ -79,12 +79,15 @@
 h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
 @media(max-width:360px){.tn{font-size:20px}}
 </style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body class="bt2">
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ キャンセレーション法</div>
-<h1>キャンセレーション法（ラブシェール法）に、資金はいくら必要？<br>— 失敗確率と必要資金を、厳密計算と乱数2億回で</h1>
+<h1>キャンセレーション法（ラブシェール法）に、資金はいくら必要？<br><span class="h1sub">— 失敗確率と必要資金を、厳密計算と乱数2億回で</span></h1>
 <figure class="eye"><img src="/betting/img/steps-1024.webp" srcset="/betting/img/steps-640.webp 640w, /betting/img/steps-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="段々と大きくなる階段のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。

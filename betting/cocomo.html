@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>ココモ法 シミュレーション｜数列の表・必要資金・破綻条件を実測する</title>
 <meta name="description" content="ココモ法（直前2回の賭け金を足すフィボナッチ型）を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。3倍配当専用である理由、連敗の起きやすさ、破綻するまでの必要資金を数式と実測データで確認できます。現金は一切扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/cocomo">
@@ -27,9 +27,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -55,13 +55,16 @@
 h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
 @media(max-width:360px){.tn{font-size:20px}}
 </style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body>
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ココモ法</div>
-<h1>ココモ法 シミュレーション<br>— 賭け金は緩やかに増える。ただし勝率が32%しかない</h1>
-<a data-j840 href="#sim-heading" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0;padding:0 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#031024;background:linear-gradient(95deg,var(--cyan,#4de1ff),#3d7bff)">シミュレーターをすぐ動かす ↓</a>
+<h1>ココモ法 シミュレーション<br><span class="h1sub">— 賭け金は緩やかに増える。ただし勝率が32%しかない</span></h1>
+<a data-j840 href="#sim-heading" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0;padding:0 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#08241a;background:var(--cyan,#3ddc97);box-shadow:0 4px 0 #1f9d63">シミュレーターをすぐ動かす ↓</a>
 <figure class="eye"><img src="/betting/img/steps-1024.webp" srcset="/betting/img/steps-640.webp 640w, /betting/img/steps-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="段々と大きくなる階段のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 
 <div class="notice">

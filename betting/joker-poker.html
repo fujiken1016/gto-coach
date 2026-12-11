@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>ジョーカーポーカーの還元率と役の確率｜フルペイ100.65%</title>
 <meta name="description" content="ジョーカー入りビデオポーカーの還元率と役の確率を、初手2,869,685通りの全数で計算。キングス以上のフルペイは100.6463%。配当表30種と公開数字の食い違いの原因つき。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/joker-poker">
@@ -27,9 +27,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -64,7 +64,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
 .bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
 .fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
-.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
 .bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
 .bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
 .fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
@@ -91,8 +91,11 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox.fit td:first-child{max-width:none}
 .bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
 .bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}</style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body class="bt2">
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ジョーカーポーカーの還元率</div>
@@ -141,7 +144,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">ルールと、フルペイの配当表</h2>
 <p><b>ジョーカーポーカーは、52枚のトランプにジョーカー1枚を足した53枚のビデオポーカーです。</b>配られた5枚から残す札を選び、捨てた札を1回だけ引き直します。ジョーカーは、どの札としても使えます。</p>
-<figure class="fg"><svg viewBox="0 0 320 286" role="img" aria-label="ジョーカーの使い方の例。KとKと9と4とジョーカーならスリーカード、KとKと9と9とジョーカーならフルハウス、Aが4枚とジョーカーならファイブカード、同じスートのJとQとKとAとジョーカーならワイルドロイヤル" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="15" font-weight="700">K K 9 4 ＋ジョーカー</text><text x="16" y="54" fill="#aab3e6" font-size="14">ジョーカー＝K</text><text x="304" y="54" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">スリーカード</text><rect x="4" y="76" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#eef2ff" font-size="15" font-weight="700">K K 9 9 ＋ジョーカー</text><text x="16" y="124" fill="#aab3e6" font-size="14">ジョーカー＝Kか9</text><text x="304" y="124" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">フルハウス</text><rect x="4" y="146" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="170" fill="#eef2ff" font-size="15" font-weight="700">A A A A ＋ジョーカー</text><text x="16" y="194" fill="#aab3e6" font-size="14">ジョーカー＝A</text><text x="304" y="194" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">ファイブカード</text><rect x="4" y="216" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="240" fill="#eef2ff" font-size="15" font-weight="700">J Q K A（同スート）＋ジョーカー</text><text x="16" y="264" fill="#aab3e6" font-size="14">ジョーカー＝10</text><text x="304" y="264" text-anchor="end" fill="#59f5c0" font-size="16" font-weight="700">ワイルドロイヤル</text></svg><figcaption>※ジョーカーは、持っているほかの札に合わせて、いちばん払戻が大きくなる札として数えます。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 320 286" role="img" aria-label="ジョーカーの使い方の例。KとKと9と4とジョーカーならスリーカード、KとKと9と9とジョーカーならフルハウス、Aが4枚とジョーカーならファイブカード、同じスートのJとQとKとAとジョーカーならワイルドロイヤル" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#f2f2f7" font-size="15" font-weight="700">K K 9 4 ＋ジョーカー</text><text x="16" y="54" fill="#aab3e6" font-size="14">ジョーカー＝K</text><text x="304" y="54" text-anchor="end" fill="#3ddc97" font-size="16" font-weight="700">スリーカード</text><rect x="4" y="76" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#f2f2f7" font-size="15" font-weight="700">K K 9 9 ＋ジョーカー</text><text x="16" y="124" fill="#aab3e6" font-size="14">ジョーカー＝Kか9</text><text x="304" y="124" text-anchor="end" fill="#3ddc97" font-size="16" font-weight="700">フルハウス</text><rect x="4" y="146" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="170" fill="#f2f2f7" font-size="15" font-weight="700">A A A A ＋ジョーカー</text><text x="16" y="194" fill="#aab3e6" font-size="14">ジョーカー＝A</text><text x="304" y="194" text-anchor="end" fill="#3ddc97" font-size="16" font-weight="700">ファイブカード</text><rect x="4" y="216" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="240" fill="#f2f2f7" font-size="15" font-weight="700">J Q K A（同スート）＋ジョーカー</text><text x="16" y="264" fill="#aab3e6" font-size="14">ジョーカー＝10</text><text x="304" y="264" text-anchor="end" fill="#3ddc97" font-size="16" font-weight="700">ワイルドロイヤル</text></svg><figcaption>※ジョーカーは、持っているほかの札に合わせて、いちばん払戻が大きくなる札として数えます。</figcaption></figure>
 <div class="tablebox fit kv"><table><caption>※フルペイの配当表（キングス・オア・ベター）。5枚賭けでは、ナチュラルロイヤル以外の払戻は5倍、ナチュラルロイヤルは4,000（1枚あたり800）</caption><thead><tr><th scope="col">役</th><th scope="col">1枚賭け</th><th scope="col">5枚賭け</th></tr></thead><tbody><tr><th scope="row">ナチュラルロイヤル</th><td data-label="1枚賭け">250</td><td data-label="5枚賭け">4,000</td></tr><tr><th scope="row">ファイブカード</th><td data-label="1枚賭け">200</td><td data-label="5枚賭け">1,000</td></tr><tr><th scope="row">ワイルドロイヤル</th><td data-label="1枚賭け">100</td><td data-label="5枚賭け">500</td></tr><tr><th scope="row">ストレートフラッシュ</th><td data-label="1枚賭け">50</td><td data-label="5枚賭け">250</td></tr><tr><th scope="row">フォーカード</th><td data-label="1枚賭け">20</td><td data-label="5枚賭け">100</td></tr><tr><th scope="row">フルハウス</th><td data-label="1枚賭け">7</td><td data-label="5枚賭け">35</td></tr><tr><th scope="row">フラッシュ</th><td data-label="1枚賭け">5</td><td data-label="5枚賭け">25</td></tr><tr><th scope="row">ストレート</th><td data-label="1枚賭け">3</td><td data-label="5枚賭け">15</td></tr><tr><th scope="row">スリーカード</th><td data-label="1枚賭け">2</td><td data-label="5枚賭け">10</td></tr><tr><th scope="row">ツーペア</th><td data-label="1枚賭け">1</td><td data-label="5枚賭け">5</td></tr><tr><th scope="row">KかAのペア（キングス以上）</th><td data-label="1枚賭け">1</td><td data-label="5枚賭け">5</td></tr><tr><th scope="row">それ以下（Q以下のペアを含む）</th><td data-label="1枚賭け">0</td><td data-label="5枚賭け">0</td></tr></tbody></table></div>
 <ul>
 <li>払い戻しは、KかAのペアからです。QやJのペアには、払い戻しがありません（「キングス・オア・ベター」）。</li>

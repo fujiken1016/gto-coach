@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>21+3・パーフェクトペアの控除率｜デッキ数別に全数で計算</title>
 <meta name="description" content="ブラックジャックのサイドベット21+3とパーフェクトペアの控除率を、デッキ数1〜8組で全数計算。表①の21+3は6組4.62%・8組3.70%、表Aのパーフェクトペアは6組6.11%。公開数字との食い違いの原因も。現金は扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/blackjack-side-bets">
@@ -27,9 +27,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -64,7 +64,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
 .bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
 .fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
-.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
 .bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
 .bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
 .fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
@@ -91,8 +91,11 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox.fit td:first-child{max-width:none}
 .bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
 .bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}</style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body class="bt2">
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ 21+3・パーフェクトペアの控除率</div>
@@ -137,7 +140,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">2つの賭けのルールと、配当表</h2>
 <p>どちらも、ブラックジャックの最初の札が配られた時点で決まる、別の賭けです。使う札は、次の図のとおりです。</p>
-<figure class="fg"><svg viewBox="0 0 320 196" role="img" aria-label="21+3は、あなたの最初の2枚とディーラーのアップカードの3枚で、パーフェクトペアは、あなたの最初の2枚だけで判定する" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="16" font-weight="700">21+3</text><rect x="16" y="42" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="60" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="42" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="156" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="42" width="96" height="36" rx="8" fill="#0d1230" stroke="#ffd23e"/><text x="256" y="65" fill="#eef2ff" font-size="14" text-anchor="middle">ディーラー表</text><rect x="4" y="100" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="124" fill="#eef2ff" font-size="16" font-weight="700">パーフェクトペア</text><rect x="16" y="136" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="60" y="159" fill="#eef2ff" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="136" width="88" height="36" rx="8" fill="#0d1230" stroke="#59f5c0"/><text x="156" y="159" fill="#eef2ff" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="132" width="96" height="46" rx="8" fill="none" stroke="#2b3770" stroke-dasharray="4 3"/><text x="256" y="152" fill="#aab3e6" font-size="14" text-anchor="middle">ディーラー</text><text x="256" y="170" fill="#aab3e6" font-size="14" text-anchor="middle">札は不使用</text></svg><figcaption>※判定に使う札。どちらも、ブラックジャック本体の勝ち負けとは関係なく、最初の札が配られた時点で決まります。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 320 196" role="img" aria-label="21+3は、あなたの最初の2枚とディーラーのアップカードの3枚で、パーフェクトペアは、あなたの最初の2枚だけで判定する" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#f2f2f7" font-size="16" font-weight="700">21+3</text><rect x="16" y="42" width="88" height="36" rx="8" fill="#101018" stroke="#3ddc97"/><text x="60" y="65" fill="#f2f2f7" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="42" width="88" height="36" rx="8" fill="#101018" stroke="#3ddc97"/><text x="156" y="65" fill="#f2f2f7" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="42" width="96" height="36" rx="8" fill="#101018" stroke="#ffd23e"/><text x="256" y="65" fill="#f2f2f7" font-size="14" text-anchor="middle">ディーラー表</text><rect x="4" y="100" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="124" fill="#f2f2f7" font-size="16" font-weight="700">パーフェクトペア</text><rect x="16" y="136" width="88" height="36" rx="8" fill="#101018" stroke="#3ddc97"/><text x="60" y="159" fill="#f2f2f7" font-size="14" text-anchor="middle">あなた1枚目</text><rect x="112" y="136" width="88" height="36" rx="8" fill="#101018" stroke="#3ddc97"/><text x="156" y="159" fill="#f2f2f7" font-size="14" text-anchor="middle">あなた2枚目</text><rect x="208" y="132" width="96" height="46" rx="8" fill="none" stroke="#2b3770" stroke-dasharray="4 3"/><text x="256" y="152" fill="#aab3e6" font-size="14" text-anchor="middle">ディーラー</text><text x="256" y="170" fill="#aab3e6" font-size="14" text-anchor="middle">札は不使用</text></svg><figcaption>※判定に使う札。どちらも、ブラックジャック本体の勝ち負けとは関係なく、最初の札が配られた時点で決まります。</figcaption></figure>
 <ul>
 <li><b>21+3：</b>あなたの最初の2枚と、ディーラーのアップカード（表向きの1枚）の3枚を、ポーカーの役に見立てます。同スートの同じ札3枚・ストレートフラッシュ・スリーカード・ストレート・フラッシュに払戻が出ます。エースは、A-2-3でもQ-K-Aでもストレートに使え、K-A-2は使えません。</li>
 <li><b>パーフェクトペア：</b>あなたの最初の2枚が、同じランクのペアなら払戻です。同じ札2枚（同スート）が完全ペア、同色の別スートが同色ペア、色が違えば異色ペアです。</li>

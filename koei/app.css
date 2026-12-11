@@ -22,7 +22,7 @@ body .books-disc,body footer,body footer *{font-size:14px;}
 
 /* J1177: 目次（長い面の先頭に畳んで置く。手本＝Wizard of Odds の「On this page」・マイベストの目次） */
 details.toc{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--mint);border-radius:12px;margin:14px 0;padding:0;}
-details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:700;font-size:16px;color:#d6ddfa;}
+details.toc>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:6px 14px;font-weight:700;font-size:16px;color:#dcdce8;}
 details.toc>summary::-webkit-details-marker{display:none;}
 details.toc>summary::after{content:"＋";color:var(--cyan);font-size:20px;line-height:1;}
 details.toc[open]>summary::after{content:"－";}
@@ -44,11 +44,18 @@ details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;}
   .tablebox.kv caption{display:block;text-align:left;padding:10px 14px 4px}
   .tablebox.kv thead{display:none}
   .tablebox.kv tbody{display:block}
-  .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #202a52}
+  .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #2b2b3a}
   .tablebox.kv tr:last-child{border-bottom:0}
   .tablebox.kv tbody tr>*{display:block;padding:0;border:0;background:transparent;text-align:left;white-space:normal}
   .tablebox.kv tbody tr>:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:6px}
   .tablebox.kv tbody td[data-label]{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:1.5;text-align:right}
-  .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#8b96c9);font-size:14px;flex:0 1 55%;text-align:left}
+  .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#a9a9be);font-size:14px;flex:0 1 55%;text-align:left}
   .tablebox.kv+.scrollhint .sh{display:none}
 }
+
+/* J1399: パンくずは1行 */
+.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* J1399: h1 の副題は一段小さく（題名32px／副題17px。手本＝マイベスト h1 20px・Wizard of Odds 32px 1〜2行） */
+h1{font-size:32px;line-height:1.35;}
+h1 .h1sub{display:block;font-size:17px;line-height:1.6;font-weight:600;color:var(--sub,var(--d-text-muted));margin-top:6px;}
+@media(min-width:720px){h1 .h1sub{font-size:19px;}}

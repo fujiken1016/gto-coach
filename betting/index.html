@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>ベッティングシステム シミュレーター｜マーチンゲール・モンテカルロ法ほか5種を検証</title>
 <meta name="description" content="マーチンゲール法・モンテカルロ法・ダランベール法・パーレー法・ココモ法を、破産確率と期待値の実測でまとめて検証できる無料シミュレーター。1回プレイと1,000回一括試行で「なぜ破綻するのか」を数字で確認できます。現金は一切扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/">
@@ -22,13 +22,13 @@
 <link rel="stylesheet" href="/betting/app.css?v=j517b">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
-<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<script src="/oc.js" defer></script><script src="/betting/hub.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -68,12 +68,15 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .book.j18g .bl{align-self:stretch;justify-content:center;text-align:center;word-break:auto-phrase}
 @media(min-width:700px){.book.j18g .j18g-cover{width:120px;height:168px;margin-right:16px}}
 </style>
+<link rel="stylesheet" href="/slhd.css?v=j1399">
 </head>
 <body>
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ ベッティングシステム検証室</div>
-<h1>ベッティングシステム シミュレーター<br>— 5つの賭け方が「なぜ破綻するのか」を実測する</h1>
+<h1>ベッティングシステム シミュレーター<br><span class="h1sub">— 5つの賭け方が「なぜ破綻するのか」を実測する</span></h1>
 <figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 
 <nav class="jump" aria-label="このページの道具">
@@ -161,7 +164,7 @@ E[収支] ＝ −（控除率） × E[総ベット額]
 </div>
 <div class="scrollhint">※ 表は横にスクロールできます。</div>
 
-<div class="cards">
+<div class="cards list">
   <div class="card">
     <h3>マーチンゲール法</h3>
     <span class="tag hi">破綻リスク 大</span><span class="tag lo">勝率は高く見える</span>
@@ -202,7 +205,7 @@ E[収支] ＝ −（控除率） × E[総ベット額]
 
 <h2>確率の計算機（賭け方に関係なく使える）</h2>
 <p>賭け方のシミュレーターとは別に、<b>連敗</b>・<b>破産</b>・<b>勝ち越し</b>の確率だけを厳密に出す計算機を用意しました。近似式は使わず、計算方法と検証も各ページに書いています。</p>
-<div class="cards">
+<div class="cards list" data-hubfilter>
   <div class="card">
     <h3>連敗確率の計算機</h3>
     <span class="tag mid">サジェスト「20連敗」</span><span class="tag">厳密計算</span>

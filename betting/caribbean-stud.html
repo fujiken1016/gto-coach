@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1230">
+<meta name="theme-color" content="#101018">
 <title>カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算</title>
 <meta name="description" content="カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/caribbean-stud">
@@ -27,9 +27,9 @@
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
 .sl-tools{
-  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#eef2ff))));
-  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#8b96c9)));
-  --slt-line:var(--border,var(--line,var(--d-line,#2a3566)));
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
   --slt-acc:var(--gold,var(--warn,#ffd23e));
   margin:32px 0 20px;padding:18px 0 2px;
   border-top:1px solid var(--slt-line);
@@ -64,7 +64,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
 .bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
 .fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
-.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#d6ddfa}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
 .bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
 .bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
 .fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
@@ -91,8 +91,11 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .tablebox.fit td:first-child{max-width:none}
 .bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
 .bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:8.5em;text-wrap:balance}.bt2 .tablebox.fit th,.bt2 .tablebox.fit td{text-wrap:balance}.bt2 .tablebox.fit td.nw,.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}</style>
-<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --></head>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+</head>
 <body class="bt2">
+<header class="slhd"><div class="slhd-in"><a class="slhd-b" href="/">勝負ラボ <small>Shoubu Lab</small></a><details class="slhd-m"><summary aria-label="勝負ラボのメニュー"><span>メニュー</span><i aria-hidden="true"></i></summary><nav aria-label="勝負ラボのメニュー"><div class="slhd-in"><a href="https://shoubu-lab.com/">GTO Coach<small>ポーカー練習</small></a><a href="https://rule.shoubu-lab.com/">ポーカー ルール入門</a><a href="https://bj.shoubu-lab.com/">ブラックジャック</a><a href="https://shoubu-lab.com/betting/" aria-current="page">ベッティングシステム</a><a href="https://shoubu-lab.com/edge/">還元率ランキング</a><a href="https://shoubu-lab.com/koei/">公営競技の資金管理</a><a href="https://shoubu-lab.com/hall/">ホールデータラボ</a></div></nav></details></div></header>
+
 <div class="wrap">
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ カリビアンスタッドポーカーの控除率</div>
@@ -144,7 +147,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li>ディーラーが5枚を開く。<b>A-K以上（A-K高か、ペア以上）でなければ、資格なし</b>。資格なしなら、アンティは1対1、レイズは戻る。</li>
 <li>資格ありなら、手の強いほうが勝つ。勝てばアンティ1対1、レイズは下の配当表。負ければ両方失い、引き分けは両方戻る。</li>
 </ol>
-<figure class="fg"><svg viewBox="0 0 320 352" role="img" aria-label="カリビアンスタッドポーカーの1ハンドの流れ。アンティを置き、5枚を配り、降りるかレイズするかを決め、ディーラーが5枚を開き、資格がなければアンティだけ払われ、資格があれば手を比べる" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#eef2ff" font-size="16" font-weight="700">1  アンティ1を置く</text><text x="16" y="52" fill="#aab3e6" font-size="14">5枚ずつ配る。見せ札は1枚だけ</text><rect x="4" y="76" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#eef2ff" font-size="16" font-weight="700">2  降りるか、レイズするか</text><text x="16" y="122" fill="#aab3e6" font-size="14">降りる＝−1　レイズ＝2倍を足す</text><text x="16" y="144" fill="#59f5c0" font-size="14" font-weight="700">賭け金は、降りて1・レイズで3</text><rect x="4" y="168" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="192" fill="#eef2ff" font-size="16" font-weight="700">3  ディーラーが5枚を開く</text><text x="16" y="214" fill="#aab3e6" font-size="14">A-K以上でなければ資格なし</text><text x="16" y="236" fill="#59f5c0" font-size="14" font-weight="700">資格なし＝+1（レイズは戻る）</text><rect x="4" y="260" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="284" fill="#eef2ff" font-size="16" font-weight="700">4  資格ありなら、手を比べる</text><text x="16" y="306" fill="#aab3e6" font-size="14">勝ち＝アンティ1対1＋配当表</text><text x="16" y="328" fill="#59f5c0" font-size="14" font-weight="700">勝ち+3〜+201　引分0　負け−3</text></svg><figcaption>※1ハンドの流れ。降りる・レイズの決断は、ディーラーの1枚だけを見て、1回だけ行います。</figcaption></figure>
+<figure class="fg"><svg viewBox="0 0 320 352" role="img" aria-label="カリビアンスタッドポーカーの1ハンドの流れ。アンティを置き、5枚を配り、降りるかレイズするかを決め、ディーラーが5枚を開き、資格がなければアンティだけ払われ、資格があれば手を比べる" style="display:block;width:100%;max-width:380px;margin:0 auto"><rect x="4" y="6" width="312" height="62" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="30" fill="#f2f2f7" font-size="16" font-weight="700">1  アンティ1を置く</text><text x="16" y="52" fill="#aab3e6" font-size="14">5枚ずつ配る。見せ札は1枚だけ</text><rect x="4" y="76" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="100" fill="#f2f2f7" font-size="16" font-weight="700">2  降りるか、レイズするか</text><text x="16" y="122" fill="#aab3e6" font-size="14">降りる＝−1　レイズ＝2倍を足す</text><text x="16" y="144" fill="#3ddc97" font-size="14" font-weight="700">賭け金は、降りて1・レイズで3</text><rect x="4" y="168" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="192" fill="#f2f2f7" font-size="16" font-weight="700">3  ディーラーが5枚を開く</text><text x="16" y="214" fill="#aab3e6" font-size="14">A-K以上でなければ資格なし</text><text x="16" y="236" fill="#3ddc97" font-size="14" font-weight="700">資格なし＝+1（レイズは戻る）</text><rect x="4" y="260" width="312" height="84" rx="10" fill="#18204a" stroke="#2b3770"/><text x="16" y="284" fill="#f2f2f7" font-size="16" font-weight="700">4  資格ありなら、手を比べる</text><text x="16" y="306" fill="#aab3e6" font-size="14">勝ち＝アンティ1対1＋配当表</text><text x="16" y="328" fill="#3ddc97" font-size="14" font-weight="700">勝ち+3〜+201　引分0　負け−3</text></svg><figcaption>※1ハンドの流れ。降りる・レイズの決断は、ディーラーの1枚だけを見て、1回だけ行います。</figcaption></figure>
 <div class="tablebox fit cmp"><table><caption>※レイズの配当表（アンティはいつも1対1。表の右の列は、アンティ1・レイズ2を賭けて勝ったときの合計）</caption><thead><tr><th scope="col">あなたの手</th><th scope="col">レイズの払戻</th><th scope="col">勝ったときの合計</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>100対1</td><td>+201</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50対1</td><td>+101</td></tr><tr><th scope="row">フォーカード</th><td>20対1</td><td>+41</td></tr><tr><th scope="row">フルハウス</th><td>7対1</td><td>+15</td></tr><tr><th scope="row">フラッシュ</th><td>5対1</td><td>+11</td></tr><tr><th scope="row">ストレート</th><td>4対1</td><td>+9</td></tr><tr><th scope="row">スリーカード</th><td>3対1</td><td>+7</td></tr><tr><th scope="row">ツーペア</th><td>2対1</td><td>+5</td></tr><tr><th scope="row">ワンペア以下</th><td>1対1</td><td>+3</td></tr></tbody></table></div>
 <p>ディーラーが資格を満たす確率は、56.32%です（5枚の全2,598,960通りのうち、1,463,700通り）。ディーラーの手は、半分近くが資格なしで終わります。</p>
 <p>配当表は、手が強いほど大きくなります。ただ、レイズを決めるのは配当表ではなく、ディーラーに勝てるかどうかです。あなたの手と、見せ札を見て決めます。</p>

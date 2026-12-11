@@ -287,10 +287,10 @@
     var Y = function (v) { return pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2); };
     var single = paths.length === 1;
     var out = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="資金推移グラフ">';
-    out += '<line x1="0" y1="' + Y(base).toFixed(1) + '" x2="' + w + '" y2="' + Y(base).toFixed(1) + '" stroke="#8b96c9" stroke-width="1" stroke-dasharray="4 4"/>';
+    out += '<line x1="0" y1="' + Y(base).toFixed(1) + '" x2="' + w + '" y2="' + Y(base).toFixed(1) + '" stroke="#a9a9be" stroke-width="1" stroke-dasharray="4 4"/>';
     paths.forEach(function (p) {
       var d = p.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ');
-      out += '<polyline points="' + d + '" fill="none" stroke="' + (single ? '#29e0ff' : '#59f5c0') +
+      out += '<polyline points="' + d + '" fill="none" stroke="' + (single ? '#3ddc97' : '#3ddc97') +
         '" stroke-width="' + (single ? 2 : 1) + '" opacity="' + (single ? 1 : 0.45) + '"/>';
     });
     return out + '</svg>';
@@ -309,7 +309,7 @@
       var mid = lo + (i + 0.5) / bins * (hi - lo);
       out += '<rect x="' + (pad + i * bw + 1).toFixed(1) + '" y="' + (h - pad - bh).toFixed(1) +
         '" width="' + Math.max(0.5, bw - 2).toFixed(1) + '" height="' + bh.toFixed(1) +
-        '" fill="' + (mid >= 0 ? '#3fe37f' : '#ff5470') + '" opacity="0.85"/>';
+        '" fill="' + (mid >= 0 ? '#3fe37f' : '#ff7a8a') + '" opacity="0.85"/>';
     }
     if (lo < 0 && hi > 0) {
       var zx = pad + (-lo) / (hi - lo) * (w - pad * 2);
@@ -331,12 +331,14 @@
 
     root.innerHTML = '';
     var fields = el('div', 'fields');
+    var advFields = el('div', 'fields');   // J1399: めったに変えない設定は「くわしい設定」の中へ
+    var ADV = ['f-races','f-target','f-runs','f-seed'];
     function addField(id, label, html, hint) {
       var f = el('div', 'field');
       var l = el('label', null, label); l.setAttribute('for', id); f.appendChild(l);
       var tmp = document.createElement('div'); tmp.innerHTML = html; f.appendChild(tmp.firstChild);
       if (hint) f.appendChild(el('div', 'hint', hint));
-      fields.appendChild(f);
+      (ADV.indexOf(id) > -1 ? advFields : fields).appendChild(f);
       return f;
     }
     if (!lockedSystem) {
@@ -369,6 +371,11 @@
     addField('f-seed', '乱数シード（空欄＝毎回ランダム）', '<input id="f-seed" type="number" inputmode="numeric" step="1" placeholder="例: 20260902">',
       '同じ数字を入れれば何度でも同じ結果を再現できます');
     root.appendChild(fields);
+    var adv = el('details', 'adv');
+    adv.appendChild(el('summary', null, 'くわしい設定（レース数・目標・シードなど）'));
+    adv.appendChild(advFields);
+    if (window.matchMedia && window.matchMedia('(min-width:700px)').matches) adv.open = true;
+    root.appendChild(adv);
 
     var tabs = el('div', 'tabs');
     var tabPlay = el('button', 'active', '1レースずつ');
@@ -580,6 +587,14 @@
           trackRun('batch', c.system, c.ticket, c.runs);
           lastBatch = runBatch(c, seedOf(c), c.runs);
           renderBatch(false);
+          // J1399: 結果が画面の外に出たまま「何も起きていない」ように見えない（結果の先頭を画面内へ。Lichess/Duolingo＝答えた直後に結果が見える）
+          try {
+            var st = panel.querySelector('.stats');
+            if (st && st.getBoundingClientRect().top > window.innerHeight * 0.7) {
+              var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              st.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+            }
+          } catch (e) {}
         }, 30);
       };
       row.appendChild(b);

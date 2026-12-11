@@ -1,17 +1,15 @@
 /* 勝負ラボ ベッティングシステム検証室 — 共通スタイル
    375px 最優先。タップ標的は最小 44px。 */
 :root{
-  --bg0:#070a18; --bg1:#0d1230; --panel:#10162e; --panel2:#181f42; --border:#2a3566;
-  --text:#eef2ff; --sub:#8b96c9;
-  --cyan:#29e0ff; --magenta:#ff2d95; --gold:#ffd23e; --mint:#59f5c0;
-  --green:#59f5c0; /* J921: --mint と同値に統一（文字色の種類を減らす） */ --red:#ff5470; --amber:#ffb03a;
+  --bg0:#101018; --bg1:#101018; --panel:#1a1a26; --panel2:#232333; --border:#2b2b3a;
+  --text:#f2f2f7; --sub:#a9a9be;
+  --cyan:#3ddc97; --magenta:#ff7a8a; --gold:#ffd23e; --mint:#3ddc97;
+  --green:#3ddc97; /* J921: --mint と同値に統一（文字色の種類を減らす） */ --red:#ff7a8a; --amber:#ffb03a;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;}
 body{
-  background:
-    radial-gradient(1200px 500px at 50% -10%, #1b2454 0%, transparent 60%),
-    linear-gradient(160deg, var(--bg0) 0%, var(--bg1) 100%);
+  background:var(--bg0);
   color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
   min-height:100vh; overflow-x:hidden; line-height:1.85; font-size:16px;
@@ -21,28 +19,28 @@ a{color:var(--cyan);}
 h1{font-size:30px;line-height:1.4;font-weight:700;margin:8px 0 16px;letter-spacing:.5px;}
 h2{font-size:22px;margin:40px 0 16px;padding-left:10px;border-left:4px solid var(--cyan);line-height:1.5;}
 h3{font-size:18px;margin:24px 0 8px;color:var(--mint);}
-p{margin:16px 0;font-size:16px;color:#d6ddfa;}
+p{margin:16px 0;font-size:16px;color:#dcdce8;}
 ul,ol{margin:16px 0 16px 20px;}
-li{font-size:16px;color:#d6ddfa;margin:8px 0;}
+li{font-size:16px;color:#dcdce8;margin:8px 0;}
 b,strong{color:var(--text);}
-code{background:#050a1c;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:14px;color:var(--gold);}
+code{background:#0b0b12;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:14px;color:var(--gold);}
 small{color:var(--sub);font-size:13px;}
 sub,sup{font-size:14px;line-height:0;}
 
 /* ---- ヘッダ / パンくず ---- */
 .crumb{font-size:14px;color:var(--sub);margin-bottom:4px;}
 .crumb a{color:var(--sub);display:inline-block;min-height:48px;line-height:48px;margin:-14px 0;vertical-align:middle;}
-.lead{font-size:16px;color:#d6ddfa;background:var(--panel);border:1px solid var(--border);
+.lead{font-size:16px;color:#dcdce8;background:var(--panel);border:1px solid var(--border);
   border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px;margin:14px 0;}
 
 /* ---- 重要な注意書き ---- */
-.notice{background:#141a33;border:1px solid #3a4680;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#d6ddfa;}
+.notice{background:#1a1a26;border:1px solid #3a3a4d;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#dcdce8;}
 .notice b{color:var(--gold);}
-.warn{background:#2a1420;border:1px solid #7a2740;border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#d6ddfa;}
+.warn{background:#2a1a20;border:1px solid #7a3340;border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:14px;color:#dcdce8;}
 .warn b{color:var(--text);}
 
 /* ---- 数式 ---- */
-.eq{background:#050a1c;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;
+.eq{background:#0b0b12;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;
   text-align:center;font-size:15px;color:var(--gold);overflow-x:auto;white-space:nowrap;}
 .eq .small{display:block;font-size:14px;color:var(--sub);white-space:normal;margin-top:6px;}
 /* 狭い画面では数式を折り返す。小さい箱を横スクロールさせて読ませない（スマホ最優先） */
@@ -53,13 +51,13 @@ sub,sup{font-size:14px;line-height:0;}
   border:1px solid var(--border);border-radius:12px;
   /* 横にはみ出す端に影を出す（local＝中身と一緒に動く覆い／scroll＝箱に固定の影） */
   background:
-    linear-gradient(to right,var(--panel) 30%,rgba(16,22,46,0)) left center/36px 100% no-repeat local,
-    linear-gradient(to left,var(--panel) 30%,rgba(16,22,46,0)) right center/36px 100% no-repeat local,
+    linear-gradient(to right,var(--panel) 30%,rgba(26,26,38,0)) left center/36px 100% no-repeat local,
+    linear-gradient(to left,var(--panel) 30%,rgba(26,26,38,0)) right center/36px 100% no-repeat local,
     linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,0)) left center/14px 100% no-repeat scroll,
     linear-gradient(to left,rgba(0,0,0,.55),rgba(0,0,0,0)) right center/14px 100% no-repeat scroll,
     var(--panel);}
 table{border-collapse:collapse;width:100%;min-width:460px;font-size:14px;}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #202a52;white-space:nowrap;}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #2b2b3a;white-space:nowrap;}
 th{background:var(--panel2);color:var(--cyan);font-weight:700;font-size:14px;}
 td:first-child,th:first-child{text-align:left;}
 tr:last-child td{border-bottom:none;}
@@ -75,7 +73,7 @@ td.good{color:var(--green);}
 .field{display:flex;flex-direction:column;gap:4px;}
 .field label{font-size:14px;color:var(--sub);font-weight:700;}
 .field input,.field select{
-  min-height:48px;background:#050a1c;border:1px solid var(--border);border-radius:8px;
+  min-height:48px;background:#0b0b12;border:1px solid var(--border);border-radius:8px;
   color:var(--text);font-size:16px;padding:0 12px;font-family:inherit;width:100%;
 }
 .field input:focus,.field select:focus{outline:2px solid var(--cyan);outline-offset:0;}
@@ -88,18 +86,18 @@ button{
 }
 button:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan);}
 button:disabled{opacity:.4;cursor:not-allowed;}
-button.primary{background:linear-gradient(95deg,var(--cyan),#3d7bff);color:#031024;border-color:transparent;}
-button.danger{background:#3a1626;border-color:#7a2740;color:#ffb9c8;}
+button.primary{background:var(--cyan);box-shadow:0 4px 0 #1f9d63;color:#08241a;border-color:transparent;}
+button.danger{background:#3a1a22;border-color:#7a3340;color:#ffb3bd;}
 button.ghost{background:transparent;}
 
 .tabs{display:flex;gap:8px;margin:6px 0 12px;}
 .tabs button{flex:1;min-height:48px;}
-.tabs button.active{background:linear-gradient(95deg,var(--mint),#2fd39a);color:#031024;border-color:transparent;}
+.tabs button.active{background:var(--mint);box-shadow:0 4px 0 #1f9d63;color:#08241a;border-color:transparent;}
 
 /* 状態表示 */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0;}
 @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr);}}
-.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);
+.stat{background:var(--panel);border:1px solid var(--border);
   border-radius:12px;padding:9px 8px;text-align:center;}
 .stat .v{font-size:20px;font-weight:700;color:var(--gold);line-height:1.35;word-break:break-all;}
 .stat .v.neg{color:var(--red);}
@@ -108,23 +106,23 @@ button.ghost{background:transparent;}
 
 .hist{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0;min-height:26px;}
 .pip{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-size:14px;font-weight:700;color:#031024;}
+  font-size:14px;font-weight:700;color:#08241a;}
 .pip.w{background:var(--green);} .pip.l{background:var(--red);color:var(--text);} .pip.p{background:var(--sub);}
 
 .msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.75;min-height:52px;
-  background:#0b1128;border:1px solid var(--border);color:#d6ddfa;}
-.msg.bust{background:#2a1420;border-color:#7a2740;color:#d6ddfa;}
-.msg.done{background:#12281f;border-color:#2c6b4b;color:#d6ddfa;}
+  background:#14141d;border:1px solid var(--border);color:#dcdce8;}
+.msg.bust{background:#2a1a20;border-color:#7a3340;color:#dcdce8;}
+.msg.done{background:#12281f;border-color:#2c6b4b;color:#dcdce8;}
 .msg b{color:var(--text);}
 
-.chart{width:100%;height:190px;display:block;background:#050a1c;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+.chart{width:100%;height:190px;display:block;background:#0b0b12;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
 .legend{font-size:14px;color:var(--sub);margin:-6px 0 10px;}
 
-.seqbox{font-size:14px;color:var(--mint);background:#050a1c;border:1px solid var(--border);
+.seqbox{font-size:14px;color:var(--mint);background:#0b0b12;border:1px solid var(--border);
   border-radius:8px;padding:8px 10px;margin:8px 0;word-break:break-all;line-height:1.7;}
 
-.readme{background:#0b1128;border:1px solid var(--border);border-left:4px solid var(--gold);
-  border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;color:#d6ddfa;}
+.readme{background:#14141d;border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;color:#dcdce8;}
 .readme h3{margin-top:0;color:var(--gold);font-size:16px;}
 
 /* 比較カード */
@@ -137,7 +135,7 @@ button.ghost{background:transparent;}
 .tag{display:inline-block;font-size:14px;font-weight:700;padding:3px 9px;border-radius:16px;margin:0 5px 5px 0;
   border:1px solid var(--border);color:var(--sub);}
 .tag{word-break:auto-phrase;text-wrap:pretty;}
-.tag.hi{border-color:#7a2740;color:var(--red);}
+.tag.hi{border-color:#7a3340;color:var(--red);}
 .tag.mid{border-color:#7a5a1e;color:var(--gold);}
 .tag.lo{border-color:#2c6b4b;color:var(--green);}
 
@@ -148,19 +146,19 @@ footer a{color:var(--sub);margin:0 6px;display:inline-flex;align-items:center;mi
 .related{margin:26px 0 0;font-size:15px;}
 .related a{display:inline-block;min-height:48px;line-height:48px;margin-right:14px;}
 
-#selftest{font-size:14px;white-space:pre-wrap;background:#050a1c;border:1px solid var(--border);
-  border-radius:12px;padding:12px;margin:14px 0;color:#d6ddfa;font-family:ui-monospace,Menlo,monospace;line-height:1.7;}
+#selftest{font-size:14px;white-space:pre-wrap;background:#0b0b12;border:1px solid var(--border);
+  border-radius:12px;padding:12px;margin:14px 0;color:#dcdce8;font-family:ui-monospace,Menlo,monospace;line-height:1.7;}
 
 /* ---- 書籍紹介（楽天アフィリエイト）---- */
-.books{margin:34px 0 6px;padding:18px 16px;background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+.books{margin:34px 0 6px;padding:18px 16px;background:var(--panel);
   border:1px solid var(--border);border-radius:12px;}
 .books-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
 .books-head h2{font-size:18px;color:var(--gold);margin:0;padding:0;border-left:none;letter-spacing:.5px;}
-.pr-badge{font-size:14px;letter-spacing:.08em;color:#031024;background:var(--sub);border-radius:4px;padding:2px 7px;font-weight:700;}
+.pr-badge{font-size:14px;letter-spacing:.08em;color:#08241a;background:var(--sub);border-radius:4px;padding:2px 7px;font-weight:700;}
 .books-lead{font-size:14px;color:var(--sub);line-height:1.9;margin-bottom:14px;}
 .books-lead b{color:var(--text);}
 .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;}
-.book{display:flex;flex-direction:column;gap:5px;background:#0a0f2699;border:1px solid var(--border);border-radius:12px;padding:13px 14px;}
+.book{display:flex;flex-direction:column;gap:5px;background:#14141d99;border:1px solid var(--border);border-radius:12px;padding:13px 14px;}
 .book .bt{font-size:14px;font-weight:700;color:var(--text);line-height:1.5;}
 .book .ba{font-size:14px;color:var(--sub);}
 .book .bd{font-size:14px;color:var(--text);opacity:.86;line-height:1.75;flex:1;margin:2px 0 6px;}
@@ -171,7 +169,7 @@ footer a{color:var(--sub);margin:0 6px;display:inline-flex;align-items:center;mi
 @media (max-width:560px){ .books{padding:14px 12px;} .book-grid{grid-template-columns:1fr;} }
 
 /* ---- 確率計算機（calc.js）---- */
-tr.hit td{background:#1b2754;}
+tr.hit td{background:#232333;}
 .stat .v small{font-size:14px;font-weight:600;color:var(--sub);}
 .calc .stats{grid-template-columns:repeat(2,1fr);}
 @media(min-width:560px){.calc .stats{grid-template-columns:repeat(4,1fr);}}
@@ -196,13 +194,13 @@ p,li,.lead,.notice,.warn{overflow-wrap:break-word;word-break:auto-phrase;text-wr
 
 /* J517: 冒頭から道具へ1タップ（Wizard of Odds・計算機系サイトは道具が1画面目にある） */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#2a3350);color:var(--text,#e8ecff);text-decoration:none;font-size:15px}
-.jump a.jump-main{flex:1 1 100%;justify-content:center;font-weight:700;background:linear-gradient(95deg,var(--cyan),#3d7bff);color:#031024;border-color:transparent;font-size:16px}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#2b2b3a);color:var(--text,#f2f2f7);text-decoration:none;font-size:15px}
+.jump a.jump-main{flex:1 1 100%;justify-content:center;font-weight:700;background:var(--cyan);box-shadow:0 4px 0 #1f9d63;color:#08241a;border-color:transparent;font-size:16px}
 @media(min-width:720px){.jump a.jump-main{flex:0 1 auto}}
 
 /* 若者向け 冒頭アイキャッチ J-K26 2026-11-24 */
 .eye{margin:0 0 20px}
-.eye img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#10162e}
+.eye img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#1a1a26}
 
 /* J921: 数字ボックスの孤立文字を防ぐ（文節で折り返し・行長を均等に） */
 .stat .l,.stat .v{word-break:auto-phrase;text-wrap:balance;}
@@ -224,12 +222,87 @@ details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;fo
   .bt2 .tablebox.kv caption{display:block;text-align:left;padding:10px 14px 4px}
   .bt2 .tablebox.kv thead{display:none}
   .bt2 .tablebox.kv tbody{display:block}
-  .bt2 .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #202a52}
+  .bt2 .tablebox.kv tr{display:block;padding:12px 14px;border-bottom:1px solid #2b2b3a}
   .bt2 .tablebox.kv tr:last-child{border-bottom:0}
   .bt2 .tablebox.kv tbody tr>*{display:block;padding:0;border:0;background:transparent;text-align:left;white-space:normal}
   .bt2 .tablebox.kv tbody tr>:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin-bottom:6px}
   .bt2 .tablebox.kv tbody td[data-label]{display:flex;justify-content:space-between;gap:14px;padding:3px 0;font-size:15px;line-height:1.5}
-  .bt2 .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#8b96c9);font-size:14px;flex:0 1 55%}
+  .bt2 .tablebox.kv tbody td[data-label]::before{content:attr(data-label);color:var(--muted,#a9a9be);font-size:14px;flex:0 1 55%}
   .bt2 .tablebox.kv tbody td[data-label]{text-align:right}
   .bt2 .tablebox.kv tbody td[data-label]::before{text-align:left}
+}
+
+/* ===== J1399 (2026-12-12) 大手並べ比較の差を直す層 =====
+   手本（開いた日 2026-12-12・375px）：Wizard of Odds（一覧＝罫線で区切った行・題名18px太字＋説明1行＋Read More）／
+   Omni Calculator（196件を9,421pxに・グループ見出し＋44px間隔の行・ヘッダーに常設の検索）／
+   マイベスト（一覧行80px＋右シェブロン・「もっと見る」・丸い検索欄）／Lichess（1画面目に問題＋手番・設定は後ろ）。
+   差：①一覧が1件370px（手本は44〜80px）＝計算機一覧だけで10,000px ②パンくずが2行に折れて語の途中で割れる
+       ③3列の表に min-width:460px を強制し、収まるのに横スクロール ④青紺の背景・シアン発光が GTO Coach 本体（ミント）と別物 */
+.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* 表：中身が収まるなら横スクロールさせない（nowrap の中身が広い時だけ自然に広がる） */
+table{min-width:100%;}
+button.primary:active,.tabs button.active:active{transform:translateY(3px);box-shadow:0 1px 0 #1f9d63;}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+
+/* 一覧（カード→行）：題名＋タグ1行＋説明2行＋右端のシェブロン。行全体が押せる */
+.cards.list{display:block;margin:12px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);overflow:hidden;}
+.cards.list .card{position:relative;display:block;background:none;border:0;border-radius:0;border-top:1px solid var(--border);padding:12px 52px 12px 14px;margin:0;}
+.cards.list .card:first-child{border-top:0;}
+.cards.list .card h3{font-size:16px;line-height:1.5;margin:0 0 4px;color:var(--text);}
+.cards.list .card .tag{font-size:14px;line-height:1.5;padding:0 8px;margin:0 6px 4px 0;}
+.cards.list .card p{font-size:14px;line-height:1.7;margin:2px 0 0;color:var(--sub);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;}
+.cards.list .card .go{position:absolute;top:0;right:0;bottom:0;width:48px;min-height:48px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;text-indent:-200vw;overflow:hidden;white-space:nowrap;color:var(--sub);text-decoration:none;}
+.cards.list .card .go::before{content:"";width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);}
+.cards.list .card .go::after{content:"";position:absolute;inset:0 -4px 0 -9999px;}
+.cards.list .card:hover h3{color:var(--cyan);}
+.cards.list .card .go:focus-visible{outline-offset:-2px;border-radius:12px;}
+.cards.list .card[hidden]{display:none;}
+@media(min-width:560px){.cards.list{display:block;}}
+
+/* 一覧の検索＋種類チップ（hub.js が差し込む・JS が無くても一覧はそのまま読める） */
+.hubtools{margin:14px 0 4px;}
+.hubtools .srch{position:relative;}
+.hubtools input[type=search]{width:100%;min-height:52px;border-radius:16px;border:1px solid var(--border);background:var(--panel);
+  color:var(--text);font-size:16px;padding:0 18px 0 46px;font-family:inherit;-webkit-appearance:none;appearance:none;}
+.hubtools .srch::before{content:"";position:absolute;left:18px;top:50%;width:11px;height:11px;margin-top:-8px;border:2px solid var(--sub);border-radius:50%;}
+.hubtools .srch::after{content:"";position:absolute;left:30px;top:50%;width:2px;height:7px;margin-top:3px;background:var(--sub);transform:rotate(-45deg);}
+.hubtools .rail{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;}
+.hubtools .rail button{flex:0 0 auto;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--border);background:var(--panel);
+  color:var(--sub);font-size:14px;font-weight:700;scroll-snap-align:start;}
+.hubtools .rail button[aria-pressed=true]{background:var(--mint);color:#08241a;border-color:transparent;box-shadow:0 3px 0 #1f9d63;}
+.hubtools .cnt{font-size:14px;color:var(--sub);margin:4px 2px 2px;min-height:24px;}
+.hubtools .none{display:none;padding:18px 14px;border:1px dashed var(--border);border-radius:12px;color:var(--sub);font-size:14px;}
+.hubtools .none.on{display:block;}
+.hubtools .none button{min-height:48px;margin-top:8px;flex:none;}
+@keyframes sl-shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.hubtools input.shake{animation:sl-shake .36s ease-in-out;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+/* 一覧の行は「見出しタグ」1つだけ見せる（2つ目＝方法の補足は説明ページで読める・Omni/マイベストは行に1情報） */
+.cards.list .card .tag:nth-of-type(n+2){display:none;}
+.hubmore{display:block;width:100%;min-height:52px;margin:10px 0 4px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-size:16px;font-weight:700;}
+.hubmore[hidden]{display:none;}
+/* J1399: h1 の副題は一段小さく（題名32px／副題17px。手本＝マイベスト h1 20px・Wizard of Odds 32px 1〜2行） */
+h1{font-size:32px;line-height:1.35;}
+h1 .h1sub{display:block;font-size:17px;line-height:1.6;font-weight:600;color:var(--sub,var(--d-text-muted));margin-top:6px;}
+@media(min-width:720px){h1 .h1sub{font-size:19px;}}
+/* くわしい設定（シミュレーターの折りたたみ）：主導線（ゲーム・資金・賭け金→開始）を先に見せる */
+.adv{margin:4px 0 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);}
+.adv>summary{word-break:auto-phrase;text-wrap:balance;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:700;color:var(--sub);line-height:1.5;}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"▾";font-size:14px;color:var(--cyan);flex:none}
+.adv[open]>summary::after{content:"▴"}
+.adv[open]>summary{border-bottom:1px solid var(--border);}
+.adv>.fields{padding:0 14px 6px;}
+/* PC：冒頭画像が 720×405 で1画面を占め、主ボタンが画面外だった → 21:9 に（手本＝Wizard of Odds のヒーローは低い帯） */
+@media(min-width:720px){.eye img{aspect-ratio:21/9;}}
+/* J1399: 表の見出し・セル・狭い列の題名で最終行に1〜2字だけ残る（孤立字）を防ぐ */
+th,td,.tt,p.tt,.related a,a.go{text-wrap:balance;word-break:auto-phrase;}
+/* 3列タイル：375px だと1列91pxで説明が3〜6行・孤立字になる（差表＝Omni/マイベストは1行に1情報）→ 狭い画面は「数字｜説明」の横並び1列 */
+@media(max-width:420px){
+  body .tiles:not(.t2){grid-template-columns:1fr;gap:8px;}
+  body .tiles:not(.t2) .tl{display:flex;align-items:center;gap:12px;padding:10px 14px;}
+  body .tiles:not(.t2) .tl .tn{flex:0 0 38%;font-size:22px;}
+  body .tiles:not(.t2) .tl .tt{flex:1;margin:0;min-width:0;}
 }
