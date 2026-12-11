@@ -33,26 +33,27 @@ h3[id^="c"]{scroll-margin-top:12px}
 .gm-row b{display:block;font-size:13px;color:var(--sub);font-weight:700}
 .gm-more{display:flex;align-items:center;min-height:48px;margin-top:6px;font-size:14px}
 @media(min-width:700px){.gm-edge dd small{display:inline;margin-left:8px;font-size:13px}.gm-edge dd b{display:inline}}
-/* 賭け別ランキング＝表（PC）／スマホは1行＝1枚の行カード（値を右端に固定・既存の .kv と同じ考え方） */
+/* 賭け別ランキング＝表（PC）／スマホは1行＝1枚の行カード（値を右端に固定・既存の .kv と同じ考え方。app.css の table/td 汎用規則に勝つため .gm-rankbox を前置） */
 .gm-rankbox{overflow:hidden;background:var(--panel)}
-.gm-rank{width:100%;border-collapse:collapse}
-.gm-rank .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gm-rank th{text-align:left;font-size:14px;padding:10px 14px;color:var(--sub)}
-.gm-rank td{padding:0;border-top:1px solid var(--border);vertical-align:middle}
-.gm-rank td.g a{display:block;padding:10px 14px;min-height:56px;text-decoration:none;color:var(--text)}
-.gm-rank .gn{display:block;font-size:16px;line-height:1.5;font-weight:700;color:var(--mint)}
-.gm-rank .bet{display:block;font-size:14px;line-height:1.6;color:#dcdce8}
-.gm-rank td.v{font-size:18px;font-weight:700;color:var(--gold);white-space:nowrap;padding:10px 14px;text-align:right}
-.gm-rank td.basis{font-size:13px;line-height:1.5;color:var(--sub);padding:10px 14px}
+.gm-rankbox .gm-rank{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
+.gm-rankbox .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}
+.gm-rankbox .gm-rank th{text-align:left;font-size:14px;padding:10px 14px;color:var(--sub);background:var(--panel2);white-space:normal}
+.gm-rankbox .gm-rank td{padding:0;border-bottom:0;border-top:1px solid var(--border);vertical-align:middle;white-space:normal;text-align:left}
+.gm-rankbox .gm-rank td.g a{display:block;padding:10px 14px;min-height:56px;text-decoration:none;color:var(--text)}
+.gm-rankbox .gm-rank .gn{display:block;font-size:16px;line-height:1.5;font-weight:700;color:var(--mint)}
+.gm-rankbox .gm-rank .bet{display:block;font-size:14px;line-height:1.6;color:#dcdce8}
+.gm-rankbox .gm-rank td.v{font-size:18px;font-weight:700;color:var(--gold);white-space:nowrap;padding:10px 14px;text-align:right;width:9em}
+.gm-rankbox .gm-rank td.basis{font-size:13px;line-height:1.5;color:var(--sub);padding:10px 14px;width:14em}
 @media(max-width:560px){
-  .gm-rank thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .gm-rank,.gm-rank tbody{display:block}
-  .gm-rank tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"g v" "b v";align-items:center;border-top:1px solid var(--border)}
-  .gm-rank tr:first-child{border-top:0}
-  .gm-rank td{border-top:0}
-  .gm-rank td.g{grid-area:g}.gm-rank td.v{grid-area:v;align-self:center;max-width:9em;white-space:normal}
-  .gm-rank td.basis{grid-area:b;padding:0 14px 10px}
-  .gm-rank td.g a{padding-bottom:2px;min-height:0}
+  .gm-rankbox .gm-rank thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .gm-rankbox .gm-rank,.gm-rankbox .gm-rank tbody{display:block;width:auto}
+  .gm-rankbox .gm-rank tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"g v" "b v";align-items:center;border-top:1px solid var(--border)}
+  .gm-rankbox .gm-rank tr:first-child{border-top:0}
+  .gm-rankbox .gm-rank td{border-top:0}
+  .gm-rankbox .gm-rank td.g{grid-area:g}
+  .gm-rankbox .gm-rank td.v{grid-area:v;align-self:center;width:auto;max-width:8.5em;white-space:normal;padding:10px 14px 10px 4px}
+  .gm-rankbox .gm-rank td.basis{grid-area:b;width:auto;padding:0 4px 10px 14px}
+  .gm-rankbox .gm-rank td.g a{padding-bottom:2px;min-height:0}
 }
 .gm-edge dd .ev{display:block;font-weight:700;color:var(--gold)}
 .gm-row .lab{display:block;font-size:13px;color:var(--sub);font-weight:700}
