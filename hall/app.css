@@ -130,13 +130,11 @@ details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;}
 .tablebox table.t-nw td:not(:first-child){white-space:nowrap;}
 footer .fl a{padding:11px 0;}
 
-/* J1399: パンくずは1行（語の途中で2行に割れない）・ボタンの押下・reduced-motion */
-.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* J1399: パンくずは区切り（／）でだけ折り返す（語の途中で割れない・200%拡大でも切れない）・ボタンの押下・reduced-motion */
+.crumb{word-break:keep-all;overflow-wrap:break-word;}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 /* J1399: h1 の副題は一段小さく（題名32px／副題17px。手本＝マイベスト h1 20px・Wizard of Odds 32px 1〜2行） */
 h1{font-size:32px;line-height:1.35;}
 h1 .h1sub{display:block;font-size:17px;line-height:1.6;font-weight:600;color:var(--sub,var(--d-text-muted));margin-top:6px;}
 @media(min-width:720px){h1 .h1sub{font-size:19px;}}
 @media(min-width:720px){.eye img{aspect-ratio:21/9;}}
-/* J1399: 表の見出し・セル・狭い列の題名で最終行に1〜2字だけ残る（孤立字）を防ぐ */
-th,td,.tt,p.tt,.related a,a.go{text-wrap:balance;word-break:auto-phrase;}

@@ -63,7 +63,7 @@
   });
   more.addEventListener('click', function () { expanded = true; apply(false); });
   q.addEventListener('input', function () { apply(true); });
-  tools.querySelector('#hubreset') || none.querySelector('#hubreset').addEventListener('click', function () {
+  none.querySelector('#hubreset').addEventListener('click', function () {
     q.value = ''; cur = 'all';
     Array.prototype.forEach.call(rail.children, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-k') === 'all' ? 'true' : 'false'); });
     apply(false); q.focus();

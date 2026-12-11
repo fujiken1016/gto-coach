@@ -238,20 +238,17 @@ details.toc li a{display:block;min-height:48px;padding:11px 0;line-height:1.5;fo
    マイベスト（一覧行80px＋右シェブロン・「もっと見る」・丸い検索欄）／Lichess（1画面目に問題＋手番・設定は後ろ）。
    差：①一覧が1件370px（手本は44〜80px）＝計算機一覧だけで10,000px ②パンくずが2行に折れて語の途中で割れる
        ③3列の表に min-width:460px を強制し、収まるのに横スクロール ④青紺の背景・シアン発光が GTO Coach 本体（ミント）と別物 */
-.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-/* 表：中身が収まるなら横スクロールさせない（nowrap の中身が広い時だけ自然に広がる） */
-table{min-width:100%;}
+.crumb{word-break:keep-all;overflow-wrap:break-word;}
 button.primary:active,.tabs button.active:active{transform:translateY(3px);box-shadow:0 1px 0 #1f9d63;}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 
-/* 一覧（カード→行）：題名＋タグ1行＋説明2行＋右端のシェブロン。行全体が押せる */
+/* 一覧（カード→行）：題名＋タグ1行＋説明＋右端のシェブロン。行全体が押せる */
 .cards.list{display:block;margin:12px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);overflow:hidden;}
 .cards.list .card{position:relative;display:block;background:none;border:0;border-radius:0;border-top:1px solid var(--border);padding:12px 52px 12px 14px;margin:0;}
 .cards.list .card:first-child{border-top:0;}
 .cards.list .card h3{font-size:16px;line-height:1.5;margin:0 0 4px;color:var(--text);}
 .cards.list .card .tag{font-size:14px;line-height:1.5;padding:0 8px;margin:0 6px 4px 0;}
-.cards.list .card p{font-size:14px;line-height:1.7;margin:2px 0 0;color:var(--sub);
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;}
+.cards.list .card p{font-size:14px;line-height:1.7;margin:2px 0 0;color:var(--sub);}
 .cards.list .card .go{position:absolute;top:0;right:0;bottom:0;width:48px;min-height:48px;
   display:flex;align-items:center;justify-content:center;font-size:14px;text-indent:-200vw;overflow:hidden;white-space:nowrap;color:var(--sub);text-decoration:none;}
 .cards.list .card .go::before{content:"";width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);}
@@ -297,8 +294,6 @@ h1 .h1sub{display:block;font-size:17px;line-height:1.6;font-weight:600;color:var
 .adv>.fields{padding:0 14px 6px;}
 /* PC：冒頭画像が 720×405 で1画面を占め、主ボタンが画面外だった → 21:9 に（手本＝Wizard of Odds のヒーローは低い帯） */
 @media(min-width:720px){.eye img{aspect-ratio:21/9;}}
-/* J1399: 表の見出し・セル・狭い列の題名で最終行に1〜2字だけ残る（孤立字）を防ぐ */
-th,td,.tt,p.tt,.related a,a.go{text-wrap:balance;word-break:auto-phrase;}
 /* 3列タイル：375px だと1列91pxで説明が3〜6行・孤立字になる（差表＝Omni/マイベストは1行に1情報）→ 狭い画面は「数字｜説明」の横並び1列 */
 @media(max-width:420px){
   body .tiles:not(.t2){grid-template-columns:1fr;gap:8px;}
