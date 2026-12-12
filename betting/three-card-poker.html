@@ -18,7 +18,8 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"スリーカードポーカーの確率と控除率｜アンティ＋プレイは3.37%","description":"スリーカードポーカーのアンティ＋プレイは控除率3.37%（賭け金あたり2.01%）。Q-6-4以上でレイズする理由を全数計算で確認。ペアプラスは配当表で2.3〜7.3%。100ハンドで合計がプラスなのは40.4%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/three-card-poker","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-12-12T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"スリーカードポーカーの確率と控除率｜アンティ＋プレイは3.37%","description":"スリーカードポーカーのアンティ＋プレイは控除率3.37%（賭け金あたり2.01%）。Q-6-4以上でレイズする理由を全数計算で確認。ペアプラスは配当表で2.3〜7.3%。100ハンドで合計がプラスなのは40.4%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/three-card-poker","inLanguage":"ja","datePublished":"2026-11-29T15:40:00+09:00","dateModified":"2026-12-13T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"スリーカードポーカー（アンティ＋プレイ）のルールは？","acceptedAnswer":{"@type":"Answer","text":"プレイヤーとディーラーが3枚ずつ受け取り、アンティ（1単位）を賭けたあと、手を見てアンティと同じ額の「プレイ」を足すか、フォールドします。ディーラーがQ（クイーン）ハイ以上でなければ成立せず、アンティは1:1で勝ち、プレイは返ります。成立したら強い手が勝ちです。3枚では、ストレートがフラッシュより強くなります。"}},{"@type":"Question","name":"スリーカードポーカーのレイズは、どの手からですか？","acceptedAnswer":{"@type":"Answer","text":"Q-6-4以上です。Q-6-4の手でレイズしたときの平均は−0.994単位で、フォールド（−1単位）より損が小さく、Q-6-3は−1.003単位でフォールドのほうが損が小さくなります。ペア以上はいつもレイズです。"}},{"@type":"Question","name":"スリーカードポーカーの控除率は？","acceptedAnswer":{"@type":"Answer","text":"アンティ＋プレイは、Q-6-4の方針で3.37%（アンティ1単位あたり）、賭けた金額に対して2.01%です。ペアプラスは配当表で2.32〜7.28%です。"}},{"@type":"Question","name":"ペアプラスの控除率は、配当表のどこで決まりますか？","acceptedAnswer":{"@type":"Answer","text":"フラッシュの配当（3倍か4倍）と、スリーカード（25か30）とストレート（5か6）です。フラッシュが3倍の表は7.28%、4倍の表は2.32%です。"}},{"@type":"Question","name":"100ハンド続けると、プラスで終わりますか？","acceptedAnswer":{"@type":"Answer","text":"アンティ＋プレイを100ハンドで、プラスなのは40.4%で、半分以上はマイナスで終わります。平均は−3.4単位です。"}},{"@type":"Question","name":"この数字で、勝つ方法はわかりますか？","acceptedAnswer":{"@type":"Answer","text":"勝つ方法は、わかりません。最適に打っても控除率は3.37%で、平均はマイナスです。賭け金の増やし方（金額の変え方）を変えても、期待損失は変わりません。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"スリーカードポーカーの確率","item":"https://shoubu-lab.com/betting/three-card-poker"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -99,7 +100,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ スリーカードポーカーの確率</div>
 <h1>スリーカードポーカーの確率は？Q-6-4の根拠、控除率、ペアプラスの配当表ごとの差</h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-03">2026年12月3日</time></dd></div><div><dt>検証方法</dt><dd>全数え上げ4億通り＋乱数3億ハンド</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>全数え上げ4億通り＋乱数3億ハンド</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
 <figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
@@ -260,6 +261,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-faq">よくある質問</h2>
 <ul class="faq">
+<li><span class="fq">スリーカードポーカー（アンティ＋プレイ）のルールは？</span><br>プレイヤーとディーラーが3枚ずつ受け取り、アンティ（1単位）を賭けたあと、手を見てアンティと同じ額の「プレイ」を足すか、フォールドします。ディーラーがQ（クイーン）ハイ以上でなければ成立せず、アンティは1:1で勝ち、プレイは返ります。成立したら強い手が勝ちです。3枚では、ストレートがフラッシュより強くなります。</li>
 <li><span class="fq">スリーカードポーカーのレイズは、どの手からですか？</span><br>Q-6-4以上です。Q-6-4の手でレイズしたときの平均は−0.994単位で、フォールド（−1単位）より損が小さく、Q-6-3は−1.003単位でフォールドのほうが損が小さくなります。ペア以上はいつもレイズです。</li>
 <li><span class="fq">スリーカードポーカーの控除率は？</span><br>アンティ＋プレイは、Q-6-4の方針で3.37%（アンティ1単位あたり）、賭けた金額に対して2.01%です。ペアプラスは配当表で2.32〜7.28%です。</li>
 <li><span class="fq">ペアプラスの控除率は、配当表のどこで決まりますか？</span><br>フラッシュの配当（3倍か4倍）と、スリーカード（25か30）とストレート（5か6）です。フラッシュが3倍の表は7.28%、4倍の表は2.32%です。</li>
@@ -320,7 +322,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-11-29">2026年11月29日</time>　最終更新：<time datetime="2026-12-03">2026年12月3日</time></div>
+  <div>公開：<time datetime="2026-11-29">2026年11月29日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>

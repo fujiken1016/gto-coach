@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#101018">
-<title>ダランベール法 シミュレーション｜仕組み・破綻条件・期待値を実測する</title>
-<meta name="description" content="ダランベール法（負けたら+1単位・勝ったら−1単位）を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。よく言われる「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たないことも実測で示します。現金は一切扱いません。">
+<title>ダランベール法とは？使い方・欠点・シミュレーション｜負けたら+1単位・勝ったら−1単位を実測</title>
+<meta name="description" content="ダランベール法（負けたら+1単位・勝ったら−1単位）の使い方と欠点を、ルーレット赤黒の実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たない理由も数え上げで示します。現金は一切扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/dalembert">
-<meta property="og:title" content="ダランベール法 シミュレーション｜仕組み・破綻条件・期待値を実測する">
+<meta property="og:title" content="ダランベール法とは？使い方・欠点・シミュレーション｜負けたら+1単位・勝ったら−1単位を実測">
 <meta property="og:image" content="https://shoubu-lab.com/og_gto.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://shoubu-lab.com/og_gto.jpg">
-<meta property="og:description" content="ダランベール法（負けたら+1単位・勝ったら−1単位）を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。よく言われる「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たないことも実測で示します。現金は一切扱いません。">
+<meta property="og:description" content="ダランベール法（負けたら+1単位・勝ったら−1単位）の使い方と欠点を、ルーレット赤黒の実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たない理由も数え上げで示します。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/betting/dalembert">
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ダランベール法 シミュレーション｜仕組み・破綻条件・期待値を実測する","description":"ダランベール法（負けたら+1単位・勝ったら−1単位）を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。よく言われる「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たないことも実測で示します。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/dalembert","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-11-30T17:14:49+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ダランベール法とは？使い方・欠点・シミュレーション｜負けたら+1単位・勝ったら−1単位を実測","description":"ダランベール法（負けたら+1単位・勝ったら−1単位）の使い方と欠点を、ルーレット赤黒の実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たない理由も数え上げで示します。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/dalembert","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-12-13T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ダランベール法とは、どんな賭け方ですか？","acceptedAnswer":{"@type":"Answer","text":"負けたら次の賭け金を1単位増やし、勝ったら1単位減らす方法です。マーチンゲール法のように倍々にならないので、賭け金は穏やかに動きます。ただし、「負けが続いた分はいずれ勝ちで均される」という根拠は誤りで、期待値は変わりません。"}},{"@type":"Question","name":"ダランベール法の使い方（やり方）は？","acceptedAnswer":{"@type":"Answer","text":"基準額を決め、最初は基準額を賭けます。負けたら1単位増やし、勝ったら1単位減らします（基準額より下げません）。n連敗したあとの賭け金は「基準額×(1＋n)」、累計損失は「基準額×n(n＋1)÷2」です。基準額1,000円なら、10連敗後の賭け金は11,000円、累計損失は55,000円です。"}},{"@type":"Question","name":"ダランベール法の欠点は何ですか？","acceptedAnswer":{"@type":"Answer","text":"累計損失が連敗数の2乗で増えること、期待値が変わらないこと、「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たないことです。ヨーロピアンルーレット赤黒・初期資金100,000円・基準額1,000円・最大200ゲームの実測では、平均の総ベット額は約87万円に膨らみ、テーブル上限20,000円だと56.5%が破綻しました。"}},{"@type":"Question","name":"ダランベール法で、ルーレット（カジノ）は勝てますか？","acceptedAnswer":{"@type":"Answer","text":"勝てる保証はありません。利益目標+5,000円で切り上げると、92.2%のセッションがプラスで終わりますが、平均収支は−2,059円で、7.8%が破綻して最大10万円を失います。平均の損は「−控除率2.70%×平均総ベット額」とほぼ一致します。"}},{"@type":"Question","name":"ダランベール法を改良（利益目標・上限の設定）すれば、勝てるようになりますか？","acceptedAnswer":{"@type":"Answer","text":"プラスで終わる割合は上げられますが、期待値は変わりません。利益目標を入れても平均収支はマイナスのままで、ゲームを控除率0%の公正なコインにすると平均はほぼ0になります。負ける原因は賭け方ではなく控除率です。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ダランベール法","item":"https://shoubu-lab.com/betting/dalembert"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -65,7 +66,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ダランベール法</div>
 <h1>ダランベール法 シミュレーション<br><span class="h1sub">— 前提が誤っている、いちばん静かな負け方</span></h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-11-30">2026年11月30日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
 <a data-j840 href="#sim-heading" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0;padding:0 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#08241a;background:var(--cyan,#3ddc97);box-shadow:0 4px 0 #1f9d63">シミュレーターをすぐ動かす ↓</a>
 <figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 
@@ -77,10 +78,20 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 </div>
 
 <div class="lead">
-ダランベール法は「負けたら賭け金を1単位増やし、勝ったら1単位減らす」という方法です。
+ダランベール法とは、「負けたら賭け金を1単位増やし、勝ったら1単位減らす」賭け方です。使い方は単純で、欠点は「期待値が変わらないこと」です。
 マーチンゲール法のように倍々にならないので賭け金は穏やかに動きます。
 ただし、この方法が根拠にしている<b>「負けが続いた分はいずれ勝ちで均される」という前提そのものが誤り</b>です。
 </div>
+
+<h2 id="h-use">ダランベール法の使い方と欠点（先に結論）</h2>
+<ul>
+<li><b>使い方：</b>基準額を決め、負けたら次の賭け金を1単位増やし、勝ったら1単位減らします。基準額より下げません。</li>
+<li><b>欠点1：</b>賭け金は穏やかでも、累計損失は連敗数の2乗で増えます（基準額1,000円で10連敗なら55,000円）。</li>
+<li><b>欠点2：</b>「勝ち数と負け数が同じなら利益が出る」は実用版では成り立ちません。同じ勝ち4・負け4でも並び順で−6〜+4単位に分かれます。</li>
+<li><b>欠点3：</b>期待値は変わりません。平均収支は「−控除率2.70%×平均総ベット額」で、利益目標で切り上げても平均はマイナスのままです。</li>
+</ul>
+<div class="tablebox"><table style="min-width:0;width:100%"><caption>使い方の例（基準額1,000円）</caption><thead><tr><th scope="col">回（結果）</th><th scope="col">賭け金</th><th scope="col">収支</th></tr></thead><tbody><tr><td>1（負け）</td><td data-label="賭け金">1,000</td><td data-label="収支">−1,000</td></tr><tr><td>2（負け）</td><td data-label="賭け金">2,000</td><td data-label="収支">−3,000</td></tr><tr><td>3（勝ち）</td><td data-label="賭け金">3,000</td><td data-label="収支">0</td></tr><tr><td>4（勝ち）</td><td data-label="賭け金">2,000</td><td data-label="収支">+2,000</td></tr></tbody></table></div>
+<p>上の表は、負け・負け・勝ち・勝ちの順に進んだ例で、勝ち2・負け2で+2,000円になります。ただし、勝ち・負けの並びが変わると収支も変わります（下の「実用版では成り立たない」の節）。</p>
 
 <h2>仕組みと数式</h2>
 <p>基準額を <code>b</code>、現在の段階を <code>n</code>（負けるたびに+1、勝つたびに−1、下限は0）とすると：</p>
@@ -180,6 +191,20 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p>ゲームを「公正なコイン（控除率0%）」に変えると、平均収支はほぼ0になります。
 <b>負ける原因はダランベール法ではなく控除率です。</b></p>
 
+<h2 id="h-faq">よくある質問</h2>
+<div class="stats"><div class="stat"><div class="v">92.2%</div><div class="l">利益目標+5,000円でプラス終了する割合</div></div><div class="stat"><div class="v neg">−2,059円</div><div class="l">それでも1セッションの平均収支</div></div><div class="stat"><div class="v neg">7.8%</div><div class="l">破綻して最大10万円を失う割合</div></div><div class="stat"><div class="v">約87万円</div><div class="l">200ゲームの平均総ベット額（初期資金は10万円）</div></div></div>
+<h3>ダランベール法とは、どんな賭け方ですか？</h3>
+<p>負けたら次の賭け金を1単位増やし、勝ったら1単位減らす方法です。マーチンゲール法のように倍々にならないので、賭け金は穏やかに動きます。ただし、「負けが続いた分はいずれ勝ちで均される」という根拠は誤りで、期待値は変わりません。</p>
+<h3>ダランベール法の使い方（やり方）は？</h3>
+<p>基準額を決め、最初は基準額を賭けます。負けたら1単位増やし、勝ったら1単位減らします（基準額より下げません）。n連敗したあとの賭け金は「基準額×(1＋n)」、累計損失は「基準額×n(n＋1)÷2」です。基準額1,000円なら、10連敗後の賭け金は11,000円、累計損失は55,000円です。</p>
+<div class="tablebox kv"><table><caption>連敗したときの賭け金（基準額1,000円・上の表の再掲）</caption><thead><tr><th scope="col">連敗数</th><th scope="col">次の賭け金</th><th scope="col">累計損失</th></tr></thead><tbody><tr><td>5連敗</td><td data-label="次の賭け金">6,000</td><td data-label="累計損失">15,000</td></tr><tr><td>10連敗</td><td data-label="次の賭け金">11,000</td><td data-label="累計損失">55,000</td></tr><tr><td>20連敗</td><td data-label="次の賭け金">21,000</td><td data-label="累計損失">210,000</td></tr></tbody></table></div>
+<h3>ダランベール法の欠点は何ですか？</h3>
+<p>累計損失が連敗数の2乗で増えること、期待値が変わらないこと、「勝ち数と負け数が同じなら利益が出る」が実用版では成り立たないことです。ヨーロピアンルーレット赤黒・初期資金100,000円・基準額1,000円・最大200ゲームの実測では、平均の総ベット額は約87万円に膨らみ、テーブル上限20,000円だと56.5%が破綻しました。</p>
+<h3>ダランベール法で、ルーレット（カジノ）は勝てますか？</h3>
+<p>勝てる保証はありません。利益目標+5,000円で切り上げると、92.2%のセッションがプラスで終わりますが、平均収支は−2,059円で、7.8%が破綻して最大10万円を失います。平均の損は「−控除率2.70%×平均総ベット額」とほぼ一致します。</p>
+<h3>ダランベール法を改良（利益目標・上限の設定）すれば、勝てるようになりますか？</h3>
+<p>プラスで終わる割合は上げられますが、期待値は変わりません。利益目標を入れても平均収支はマイナスのままで、ゲームを控除率0%の公正なコインにすると平均はほぼ0になります。負ける原因は賭け方ではなく控除率です。</p>
+
 <div class="related">
   <b>他のベッティングシステム</b><br>
   <a href="/betting/">検証室トップ</a>
@@ -224,7 +249,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>シミュレーションは、本文の設定と乱数シードを入れれば同じ結果を再現できます。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></div>
+  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>

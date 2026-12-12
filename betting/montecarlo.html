@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#101018">
-<title>モンテカルロ法（カジノ）シミュレーション｜数列の仕組みと期待値を実測する</title>
-<meta name="description" content="カジノのモンテカルロ法を、1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。[1,2,3]の数列の伸び方、破綻する条件、期待値がマイナスのままの理由を実測で確認。現金は一切扱いません。">
+<title>モンテカルロ法（カジノ）とは？ルーレットでの使い方と勝てない理由をシミュレーションで実測</title>
+<meta name="description" content="カジノのモンテカルロ法（1 2 3 の数列で両端の和を賭ける方法）の使い方と、ルーレットで勝てない理由を実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。数列の伸び方、破綻する条件、期待値がマイナスのままの理由を確認できます。現金は一切扱いません。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/montecarlo">
-<meta property="og:title" content="モンテカルロ法（カジノ）シミュレーション｜数列の仕組みと期待値を実測する">
+<meta property="og:title" content="モンテカルロ法（カジノ）とは？ルーレットでの使い方と勝てない理由をシミュレーションで実測">
 <meta property="og:image" content="https://shoubu-lab.com/og_gto.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://shoubu-lab.com/og_gto.jpg">
-<meta property="og:description" content="カジノのモンテカルロ法を、1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。[1,2,3]の数列の伸び方、破綻する条件、期待値がマイナスのままの理由を実測で確認。現金は一切扱いません。">
+<meta property="og:description" content="カジノのモンテカルロ法（1 2 3 の数列で両端の和を賭ける方法）の使い方と、ルーレットで勝てない理由を実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。数列の伸び方、破綻する条件、期待値がマイナスのままの理由を確認できます。現金は一切扱いません。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/betting/montecarlo">
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"モンテカルロ法（カジノ）シミュレーション｜数列の仕組みと期待値を実測する","description":"カジノのモンテカルロ法を、1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。[1,2,3]の数列の伸び方、破綻する条件、期待値がマイナスのままの理由を実測で確認。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/montecarlo","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-11-30T17:14:49+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"モンテカルロ法（カジノ）とは？ルーレットでの使い方と勝てない理由をシミュレーションで実測","description":"カジノのモンテカルロ法（1 2 3 の数列で両端の和を賭ける方法）の使い方と、ルーレットで勝てない理由を実測で解説。1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。数列の伸び方、破綻する条件、期待値がマイナスのままの理由を確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/montecarlo","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-12-13T09:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"モンテカルロ法（カジノ）とは、どんな賭け方ですか？","acceptedAnswer":{"@type":"Answer","text":"紙に 1 2 3 と書いて、両端を足した額を賭ける方法です。勝てば両端を消し、負ければ賭けた額を右端に書き足します。数列が消えたら1サイクル終了で、1 2 3（基準額1,000円）なら+6,000円の利益が確定します。"}},{"@type":"Question","name":"モンテカルロ法は、ルーレットでどう使いますか？","acceptedAnswer":{"@type":"Answer","text":"赤黒など配当1:1のゲームで、数列 1 2 3 の両端の和（最初は4単位）を賭けます。勝ったら両端を1個ずつ消し、負けたら賭けた額を右端に書き足します。配当2:1（ダズン・コラム）では、勝ったときに両端を2個ずつ消す変種を使います。"}},{"@type":"Question","name":"モンテカルロ法はルーレットで勝てないと言われるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"賭け金の決め方は期待値に影響しないからです。ヨーロピアン赤黒・初期資金100,000円・基準額1,000円・上限20,000円・最大200ゲームの実測（5,000セッション）では、平均収支は−8,613円で、理論値（−控除率2.70%×平均総ベット額341,092円＝−9,219円）とほぼ一致しました。"}},{"@type":"Question","name":"1サイクルで+6,000円が確定するなら、勝てるのではないですか？","acceptedAnswer":{"@type":"Answer","text":"サイクルが完了すれば確かに+6,000円です。しかし、テーブル上限や資金が尽きて途中で止まったサイクルは、そこまでの損失がそのまま残ります。上の条件では99.3%が破綻しました。小さな確定利益を積み上げ、完了しないサイクルで全部返す構造は、マーチンゲール法と同じです。"}},{"@type":"Question","name":"連敗したとき、賭け金はどれくらい増えますか？","acceptedAnswer":{"@type":"Answer","text":"連敗k回目の賭け金は(k＋3)×基準額で、1回ごとに基準額1つ分ずつ増えます。基準額1,000円なら、10回目で13,000円（累計損失85,000円）、20回目で23,000円（累計損失270,000円）です。マーチンゲール法の10回目512,000円より緩やかですが、累計損失は2乗で増えます。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"モンテカルロ法","item":"https://shoubu-lab.com/betting/montecarlo"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -65,7 +66,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ モンテカルロ法</div>
 <h1>モンテカルロ法 シミュレーション<br><span class="h1sub">— 数列の仕組みと、破綻するまでの実測</span></h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-11-30">2026年11月30日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
 <a data-j840 href="#sim-heading" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0;padding:0 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#08241a;background:var(--cyan,#3ddc97);box-shadow:0 4px 0 #1f9d63">シミュレーターをすぐ動かす ↓</a>
 <figure class="eye"><img src="/betting/img/dice-1024.webp" srcset="/betting/img/dice-640.webp 640w, /betting/img/dice-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="転がるサイコロのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 
@@ -77,7 +78,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 </div>
 
 <div class="lead">
-モンテカルロ法は、紙に <code>1 2 3</code> と書いて、<b>両端を足した額を賭ける</b>方法です。
+モンテカルロ法（カジノ）とは、紙に <code>1 2 3</code> と書いて、<b>両端を足した額を賭ける</b>方法です。
 勝てば両端を消し、負ければ賭けた額を右端に書き足す。数列が消えたら1サイクル終了で、利益が確定します。
 マーチンゲール法のように賭け金が倍々にはならないので「堅実」と紹介されがちですが、
 <b>期待値はやはりマイナスのまま</b>で、数列が伸びればテーブル上限に到達します。
@@ -221,6 +222,20 @@ k回目の賭け金は <code>(k+3) × 基準額</code> です。</p>
 上の実測では、マーチンゲール法の平均総ベット額が144,355円だったのに対し、モンテカルロ法は341,092円。
 期待損失は「総ベット額 × 控除率」なので、<b>ゆっくり賭けるほど、賭けた総額が増えて損失も増える</b>という結果になります。</p>
 
+<h2 id="h-faq">よくある質問</h2>
+<div class="stats"><div class="stat"><div class="v">+6,000円</div><div class="l">1:1のゲームで数列が消えたときの利益（基準額1,000円）</div></div><div class="stat"><div class="v neg">99.3%</div><div class="l">上限20,000円・200ゲームで破綻する割合（赤黒）</div></div><div class="stat"><div class="v neg">−8,613円</div><div class="l">1セッションの平均収支（理論値は−9,219円）</div></div><div class="stat"><div class="v">87.2%</div><div class="l">利益目標6,000円でプラス終了（それでも平均はマイナス）</div></div></div>
+<h3>モンテカルロ法（カジノ）とは、どんな賭け方ですか？</h3>
+<p>紙に 1 2 3 と書いて、両端を足した額を賭ける方法です。勝てば両端を消し、負ければ賭けた額を右端に書き足します。数列が消えたら1サイクル終了で、1 2 3（基準額1,000円）なら+6,000円の利益が確定します。</p>
+<h3>モンテカルロ法は、ルーレットでどう使いますか？</h3>
+<p>赤黒など配当1:1のゲームで、数列 1 2 3 の両端の和（最初は4単位）を賭けます。勝ったら両端を1個ずつ消し、負けたら賭けた額を右端に書き足します。配当2:1（ダズン・コラム）では、勝ったときに両端を2個ずつ消す変種を使います。</p>
+<h3>モンテカルロ法はルーレットで勝てないと言われるのはなぜですか？</h3>
+<p>賭け金の決め方は期待値に影響しないからです。ヨーロピアン赤黒・初期資金100,000円・基準額1,000円・上限20,000円・最大200ゲームの実測（5,000セッション）では、平均収支は−8,613円で、理論値（−控除率2.70%×平均総ベット額341,092円＝−9,219円）とほぼ一致しました。</p>
+<div class="tablebox"><table style="min-width:0;width:100%"><caption>連敗したときの賭け金（基準額1,000円・上の表の再掲）</caption><thead><tr><th scope="col">連敗</th><th scope="col">賭け金</th><th scope="col">累計損失</th></tr></thead><tbody><tr><td>1回目</td><td data-label="賭け金">4,000</td><td data-label="累計損失">4,000</td></tr><tr><td>5回目</td><td data-label="賭け金">8,000</td><td data-label="累計損失">30,000</td></tr><tr><td>10回目</td><td data-label="賭け金">13,000</td><td data-label="累計損失">85,000</td></tr><tr><td>20回目</td><td data-label="賭け金">23,000</td><td data-label="累計損失">270,000</td></tr></tbody></table></div>
+<h3>1サイクルで+6,000円が確定するなら、勝てるのではないですか？</h3>
+<p>サイクルが完了すれば確かに+6,000円です。しかし、テーブル上限や資金が尽きて途中で止まったサイクルは、そこまでの損失がそのまま残ります。上の条件では99.3%が破綻しました。小さな確定利益を積み上げ、完了しないサイクルで全部返す構造は、マーチンゲール法と同じです。</p>
+<h3>連敗したとき、賭け金はどれくらい増えますか？</h3>
+<p>連敗k回目の賭け金は(k＋3)×基準額で、1回ごとに基準額1つ分ずつ増えます。基準額1,000円なら、10回目で13,000円（累計損失85,000円）、20回目で23,000円（累計損失270,000円）です。マーチンゲール法の10回目512,000円より緩やかですが、累計損失は2乗で増えます。</p>
+
 <div class="related">
   <b>他のベッティングシステム</b><br>
   <a href="/betting/">検証室トップ</a>
@@ -265,7 +280,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>シミュレーションは、本文の設定と乱数シードを入れれば同じ結果を再現できます。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></div>
+  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>
