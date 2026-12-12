@@ -256,6 +256,9 @@
   }
   .gactions{display:flex;gap:10px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap;min-height:54px;}
   .gactions .gbtn{animation:riseIn .28s cubic-bezier(.2,1.5,.4,1) both;}
+  .gsizes,.gmain{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;max-width:560px;}
+  .gsizes{margin-bottom:2px;}
+  .gmain .gbtn,.gsizes .gbtn{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;}
   .gactions .gbtn:nth-child(2){animation-delay:.05s;} .gactions .gbtn:nth-child(3){animation-delay:.1s;} .gactions .gbtn:nth-child(4){animation-delay:.15s;}
   @keyframes riseIn{from{transform:skewX(-8deg) translateY(26px);opacity:0;}to{transform:skewX(-8deg) translateY(0);opacity:1;}}
   .gbtn{padding:12px 20px;font-size:14px;}
@@ -303,8 +306,10 @@
     .mode{padding:9px 13px;font-size:12px;}
     .ginfo{gap:5px;font-size:10.5px;}
     .ginfo .chip{padding:3px 8px;}
-    .tabs{gap:5px;margin:10px 0;}
-    .tab{padding:7px 10px;font-size:11.5px;}
+    .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0;}
+    .tab{padding:7px 2px;font-size:11px;text-align:center;min-width:0;}
+    .modebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+    .mode{min-width:0;padding-left:4px;padding-right:4px;}
     .sp{padding:6px 10px;font-size:11px;}
     .stat{padding:5px 10px;min-width:72px;}
     .stat .v{font-size:16px;}
@@ -328,6 +333,10 @@
     #cutin .ribbon{font-size:26px;letter-spacing:3px;padding:11px 0;}
     .potv{font-size:12.5px;}
     table.range td{height:22px;font-size:7.5px;}
+  }
+  @media(max-width:340px){
+    .mode{font-size:11px;letter-spacing:0;padding-left:2px;padding-right:2px;}
+    .tab{font-size:10px;letter-spacing:0;}
   }
 
   /* ===== 学びを深める本（楽天アフィリエイト・書籍のみ） ===== */
@@ -2617,13 +2626,17 @@ function heroButtons(ctx){
     const hero = G.players[0];
     const potTotal = G.pot + G.players.reduce((s, p) => s + p.bet, 0);
     const maxTo = hero.bet + hero.stack;
+    // K103(J1553)：成功例（mHOLD'EM・SunVy・Poker Chase 等）どおり「サイズ候補の1段＋主アクション1段（フォールド/コール/オールイン）」に分ける
+    const gsizes = document.createElement("div"); gsizes.className = "gsizes";
+    const gmain = document.createElement("div"); gmain.className = "gmain";
     const mk = (html, cls, act, small) => {
       const b = document.createElement("button");
       b.className = "gbtn " + cls + (small ? " szchip" : "");
       b.innerHTML = `<i>${html}</i>`;
       b.onclick = () => { SFX.click(); el.innerHTML = ""; resolve(act); };
-      el.appendChild(b);
+      (small ? gsizes : gmain).appendChild(b);
     };
+    el.appendChild(gsizes); el.appendChild(gmain);
     const chip = (label, to, type) => {
       to = Math.min(Math.max(Math.round(to), type === "bet" ? G.bb : ctx.curBet + ctx.lastRaise), maxTo);
       if (to >= maxTo) return; // オールインと同額ならオールインボタンに任せる
@@ -2681,6 +2694,7 @@ function heroButtons(ctx){
       }
       mk("オールイン", "allin", { type:"allin" });
     }
+    if (!gsizes.children.length) gsizes.remove();
   });
 }
 function actingOrder(street){
