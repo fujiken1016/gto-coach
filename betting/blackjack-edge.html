@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ブラックジャックの控除率はルールで0.4〜2.3%｜6:5・H17を計算","description":"ブラックジャックの控除率（ハウスエッジ）を、ルール別に厳密解と乱数で計算。基準0.40%、6:5だと1.76%、最も不利な組合せで2.30%。H17・DASなし・サレンダー・デッキ数の差と、100ハンド後の結果つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/blackjack-edge","inLanguage":"ja","datePublished":"2026-12-01T20:00:00+09:00","dateModified":"2026-12-02T12:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ブラックジャックの控除率はルールで0.4〜2.3%｜6:5・H17を計算","description":"ブラックジャックの控除率（ハウスエッジ）を、ルール別に厳密解と乱数で計算。基準0.40%、6:5だと1.76%、最も不利な組合せで2.30%。H17・DASなし・サレンダー・デッキ数の差と、100ハンド後の結果つき。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/blackjack-edge","inLanguage":"ja","datePublished":"2026-12-01T20:00:00+09:00","dateModified":"2026-12-13T23:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ブラックジャックのルール別控除率","item":"https://shoubu-lab.com/betting/blackjack-edge"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -102,12 +102,12 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ブラックジャックのルール別控除率</div>
 <h1>ブラックジャックのハウスエッジは、ルールでどれだけ変わる？6:5・H17・DAS・サレンダー・デッキ数を計算</h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-02">2026年12月2日</time></dd></div><div><dt>検証方法</dt><dd>厳密解と乱数で突き合わせ</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>厳密解と乱数で突き合わせ</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
 <figure class="eye"><img src="/betting/img/bj-1024.webp" srcset="/betting/img/bj-640.webp 640w, /betting/img/bj-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="ブラックジャックのテーブルに積まれたチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
 <b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
-表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。日本国内からオンラインカジノを利用すると賭博罪になります（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener" target="_blank">警察庁</a>）。のめり込みが心配な方は、公的な相談窓口を<a href="/disclaimer">免責事項</a>にまとめています。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
 </div>
 <div class="lead">
 ブラックジャックの控除率は、基本戦略で打っても、卓のルールで0.40%から2.30%まで開きます（6デッキの乱数による実測）。<b>配当を3:2から6:5に変えるだけで、控除率は約1.36ポイント上がります。</b>ルールを1つずつ変えた増減と、組合せの控除率を、厳密解と乱数で計算しました。
@@ -287,10 +287,10 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「必勝法」がなぜ成り立たないかを、本でも読みたい人へ</p>
 <p class="cta-card__tt"><a class="cta-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" data-aff="RAKUTEN_BETTING_BLACKJACK_EDGE_A_IMG"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7988/9784065437988_1_4.jpg?_ex=200x200" width="129" height="200" alt="ギャンブルのからくりの表紙" loading="lazy" decoding="async"></a><span style="white-space:nowrap">ギャンブルの</span><wbr><span style="white-space:nowrap">からくり</span></p>
 <p class="cta-card__by">谷岡一郎／講談社（ブルーバックス）</p>
-<p class="cta-card__by">2026年7月刊。楽天ブックスのレビュー <b>5点満点中3.0</b>（4件・12/1時点）</p>
+<p class="cta-card__by">2026年7月刊。楽天ブックスの商品ページの評価 <b>5点満点中3.0</b>（ブクログの4件・12/13時点）</p>
 <p class="cta-card__why"><b>向く人：</b>「必勝法」がなぜ成り立たないかを、確率・統計の側から筋道立てて読みたい人。<br><b>向かない人：</b>必勝法そのものを探している人。この本は「必勝法のウソ」を扱います。</p>
-<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/1時点）</span></a>
-<p class="cta-card__nt">価格は楽天ブックスの2026年12月1日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
+<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/13時点）</span></a>
+<p class="cta-card__nt">価格は楽天ブックスの2026年12月13日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
 </aside>
 
 <h2 id="h-faq">よくある質問</h2>
@@ -362,7 +362,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-12-01">2026年12月1日</time>　最終更新：<time datetime="2026-12-02">2026年12月2日</time></div>
+  <div>公開：<time datetime="2026-12-01">2026年12月1日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>
