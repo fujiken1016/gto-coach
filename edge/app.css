@@ -74,6 +74,8 @@ button{
 }
 button.ghost{background:transparent;color:var(--accent);}
 .out{margin-top:16px;background:#0b0b14;border:1px solid var(--d-line);border-radius:12px;padding:14px;}
+.out.reveal{animation:outin .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes outin{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .out .kv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--d-line);font-size:16px;}
 .out .kv:last-child{border-bottom:none;}
 .out .kv span:first-child{color:var(--d-text-muted);flex:1 1 9em;min-width:0;}

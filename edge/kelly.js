@@ -154,6 +154,7 @@
     }
     $('o-note').textContent = note;
     $('out').hidden = false;
+    (function(o){o.classList.remove('reveal');void o.offsetWidth;o.classList.add('reveal');var r=o.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)o.scrollIntoView({block:'nearest',behavior:'smooth'});})($('out')); /* J1726 */
     if (typeof gtag === 'function') {
       gtag('event', 'kelly_calc', { p: p, b: b, f: f, n: n });
     }

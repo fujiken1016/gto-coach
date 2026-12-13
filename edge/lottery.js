@@ -107,6 +107,7 @@
       '<div class="kv"><span>買う口数を増やすと</span><b>年数は縮むが総額は変わらない</b></div>';
     out.hidden = false;
     note.hidden = false;
+    (function(o){o.classList.remove('reveal');void o.offsetWidth;o.classList.add('reveal');var r=o.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)o.scrollIntoView({block:'nearest',behavior:'smooth'});})(out); /* J1726 結果の出現を見せる */
 
     if (typeof gtag === 'function') {
       gtag('event', 'sim_run', {
