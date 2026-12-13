@@ -122,10 +122,15 @@
     return (v > 0 ? '＋' : v < 0 ? '−' : '') + s;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function num(el, lo, hi, def) {
-    var v = parseFloat(String(el.value).replace(/,/g, ''));
-    if (!isFinite(v)) v = def;
-    return Math.min(hi, Math.max(lo, v));
+  // 入力欄の値を範囲内に直して返す。直したときは欄にも書き戻し、notes に理由を積む（黙って別の値で計算しない・J1621）。
+  function num(el, lo, hi, def, notes, name, intOnly) {
+    var raw = String(el.value).replace(/,/g, ''), v = parseFloat(raw), fx = null;
+    if (!isFinite(v)) { v = def; fx = name + 'が空（または数字でない）だったので ' + def + ' にしました'; }
+    else if (v < lo) { fx = name + 'は ' + lo + ' 以上で入れてください（' + lo + ' にしました）'; v = lo; }
+    else if (v > hi) { fx = name + 'は ' + hi.toLocaleString('ja-JP') + ' 以下で入れてください（' + hi.toLocaleString('ja-JP') + ' にしました）'; v = hi; }
+    else if (intOnly && v !== Math.round(v)) { v = Math.round(v); fx = name + 'は整数で入れてください（' + v + ' にしました）'; }
+    if (fx && notes) { notes.push(fx); try { el.value = v; } catch (e) { /* 書き戻せなくても計算は続ける */ } }
+    return v;
   }
   function stat(label, value, cls) {
     return '<div class="stat"><div class="v ' + (cls || '') + '">' + value + '</div><div class="l">' + label + '</div></div>';
@@ -135,9 +140,9 @@
     Object.keys(GAMES).forEach(function (k) { h += '<option value="' + k + '">' + esc(GAMES[k].name) + '</option>'; });
     return h + '<option value="custom">自分で入力（勝つ確率 % と配当）</option></select>';
   }
-  function params(el) {
+  function params(el, notes) {
     var g = el.querySelector('#kc-game'), p, b;
-    if (g.value === 'custom') { p = num(el.querySelector('#kc-p'), 0.01, 99.99, 48.65) / 100; b = num(el.querySelector('#kc-b'), 0.01, 1000, 1); }
+    if (g.value === 'custom') { p = num(el.querySelector('#kc-p'), 0.01, 99.99, 48.65, notes, '勝つ確率（%）') / 100; b = num(el.querySelector('#kc-b'), 0.01, 1000, 1, notes, '配当'); }
     else { p = GAMES[g.value].win; b = GAMES[g.value].pay; }
     return { g: g.value, p: p, b: b, label: g.value === 'custom' ? '勝つ確率 ' + (p * 100).toFixed(2) + '%・配当 ' + b + ':1' : GAMES[g.value].name };
   }
@@ -161,9 +166,9 @@
   }
 
   function run(el, initial) {
-    var pr = params(el), p = pr.p, b = pr.b;
-    var n = Math.round(num(el.querySelector('#kc-n'), 1, 100000, 100));
-    var t = num(el.querySelector('#kc-t'), 0, 1e6, 10), L = num(el.querySelector('#kc-l'), 0, 1e6, 20);
+    var notes = [], pr = params(el, notes), p = pr.p, b = pr.b;
+    var n = num(el.querySelector('#kc-n'), 1, 100000, 100, notes, '賭ける回数', true);
+    var t = num(el.querySelector('#kc-t'), 0, 1e6, 10, notes, '目標の収支'), L = num(el.querySelector('#kc-l'), 0, 1e6, 20, notes, '許容できる損失');
     var out = el.querySelector('#kc-out');
     var r = analyze(p, b, n, t, L), edge = -r.perBet;
     var ns = [10, 50, 100, 500, 1000, 5000, 10000], rows = '', j, rr, nn;
@@ -171,7 +176,7 @@
       nn = ns[j]; rr = (nn === n) ? r : analyze(p, b, nn);
       rows += '<tr' + (nn === n ? ' class="hit"' : '') + '><td>' + nn.toLocaleString('ja-JP') + ' 回</td><td' + (rr.pWin < 0.2 ? ' class="bad"' : '') + '>' + fmtPct(rr.pWin) + '</td><td>' + fmtU(rr.mean) + '</td><td>' + fmtU(rr.q05) + ' 〜 ' + fmtU(rr.q95) + '</td></tr>';
     }
-    out.innerHTML =
+    out.innerHTML = (notes.length ? '<div class="msg bust" role="alert">' + notes.map(esc).join('<br>') + '</div>' : '') +
       '<div class="stats">' +
       stat(n.toLocaleString('ja-JP') + ' 回賭けて勝ち越す（収支がプラスで終わる）確率', fmtPct(r.pWin), r.pWin >= 0.5 ? 'pos' : 'neg') +
       stat('期待収支（賭け金の何回分か・平均）', fmtU(r.mean) + ' 回分') +

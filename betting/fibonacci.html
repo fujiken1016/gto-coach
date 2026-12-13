@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィボナッチ法の破産確率と必要資金｜資金100単位で+10に届くのは87.3%、外れれば全額","description":"フィボナッチ法（負けたら数列を1つ進め、勝ったら2つ戻す）を、ヨーロピアンルーレットの赤黒で厳密に計算。資金100単位で+10に届く確率は87.3%、外れれば−100単位。資金別の失敗確率、失敗を5%以内にする必要資金、マーチンゲール・オスカー・ココモとの比較。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/fibonacci","inLanguage":"ja","datePublished":"2026-11-23T17:00:00+09:00","dateModified":"2026-11-23T17:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"フィボナッチ法の破産確率と必要資金｜資金100単位で+10に届くのは87.3%、外れれば全額","description":"フィボナッチ法（負けたら数列を1つ進め、勝ったら2つ戻す）を、ヨーロピアンルーレットの赤黒で厳密に計算。資金100単位で+10に届く確率は87.3%、外れれば−100単位。資金別の失敗確率、失敗を5%以内にする必要資金、マーチンゲール・オスカー・ココモとの比較。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/fibonacci","inLanguage":"ja","datePublished":"2026-11-23T17:00:00+09:00","dateModified":"2026-12-13T23:50:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"フィボナッチ法","item":"https://shoubu-lab.com/betting/fibonacci"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"フィボナッチ法とは、どんな賭け方ですか？","acceptedAnswer":{"@type":"Answer","text":"1,1,2,3,5,8…というフィボナッチ数列の数だけ賭けます。負けたら数列を1つ進め（賭け額が増える）、勝ったら数列を2つ戻します（最初より前には戻りません）。この記事では、合計の収支が目標に届くか、資金がなくなるまで続ける形で計算しています。"}},{"@type":"Question","name":"フィボナッチ法の破産確率は、何%ですか？","acceptedAnswer":{"@type":"Answer","text":"ヨーロピアンルーレットの赤黒で、目標を+10単位とすると、資金が尽きる確率は資金10単位で56.5%、50単位で21.5%、100単位で12.7%、200単位で7.1%、1,000単位で1.6%です（厳密計算）。"}},{"@type":"Question","name":"フィボナッチ法には、資金がいくら必要ですか？","acceptedAnswer":{"@type":"Answer","text":"目標を+10単位として、資金が尽きる確率を10%以内にするには132単位、5%以内には300単位、1%以内には1,798単位が必要です（ヨーロピアン赤黒）。アメリカン（00あり）では、それぞれ204単位、499単位、3,630単位です。0%にできる資金はありません。"}},{"@type":"Question","name":"フィボナッチ法とマーチンゲール法は、どちらが安全ですか？","acceptedAnswer":{"@type":"Answer","text":"同じ資金・同じ目標では、成功する確率はマーチンゲール法のほうがわずかに高く、資金100単位・目標+10で88.9%と87.3%です。ただし賭け総額の平均は82.4単位と147.0単位で、フィボナッチ法のほうが大きく、控除率が同じなので平均の収支もマイナスが大きくなります（-2.23と-3.97）。1回の賭け額の増え方は、フィボナッチ法のほうがゆるやかです。"}},{"@type":"Question","name":"フィボナッチ法を続けると、収支はプラスになりますか？","acceptedAnswer":{"@type":"Answer","text":"資金100単位・目標+10で毎回やり直して続けると、10セッション後にプラスで終わるのは、1回も失敗しない25.7%だけです。100セッションでは16.8%、平均の収支は-397単位です。"}}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
@@ -90,12 +90,12 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ フィボナッチ法</div>
 <h1><span class="ht">フィボナッチ法で、資金が尽きる確率は？</span><span class="ht">— 資金別・目標別の厳密な計算と、必要な資金</span></h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-11-23">2026年11月23日</time></dd></div><div><dt>検証方法</dt><dd>厳密計算</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>厳密計算</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
 <figure class="eye"><img src="/betting/img/steps-1024.webp" srcset="/betting/img/steps-640.webp 640w, /betting/img/steps-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="段々と大きくなる階段のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
 <b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
-表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。日本国内からオンラインカジノを利用すると賭博罪になります（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener" target="_blank">警察庁</a>）。のめり込みが心配な方は、公的な相談窓口を<a href="/disclaimer">免責事項</a>にまとめています。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
 </div>
 <div class="lead">
 フィボナッチ法は、「負けたら賭け額を数列の次の数へ、勝ったら2つ前の数へ」動かす賭け方です。<b>賭け額の増え方がマーチンゲール法（2倍）より緩やかなので、少ない資金でも長く粘れる</b>と説明されることがあります。
@@ -315,14 +315,16 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>賭け方で、控除率は変えられません。</li>
 </ul>
 
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
 <aside class="cta-card" data-aff="RAKUTEN_BETTING_FIBONACCI_A" aria-label="「必勝法」がなぜ成り立たないかを、本でも読みたい人へ（広告・PR）">
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「必勝法」がなぜ成り立たないかを、本でも読みたい人へ</p>
 <p class="cta-card__tt"><a class="cta-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" data-aff="RAKUTEN_BETTING_FIBONACCI_A_IMG"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7988/9784065437988_1_4.jpg?_ex=200x200" width="129" height="200" alt="ギャンブルのからくりの表紙" loading="lazy" decoding="async"></a><span style="white-space:nowrap">ギャンブルの</span><wbr><span style="white-space:nowrap">からくり</span></p>
 <p class="cta-card__by">谷岡一郎／講談社（ブルーバックス）</p>
-<p class="cta-card__by">2026年7月刊。楽天ブックスのレビュー <b>5点満点中3.0</b>（4件・12/1時点）</p>
+<p class="cta-card__by">2026年7月刊。楽天ブックスの商品ページの評価 <b>5点満点中3.0</b>（ブクログの4件・12/13時点）</p>
 <p class="cta-card__why"><b>向く人：</b>「必勝法」がなぜ成り立たないかを、確率・統計の側から筋道立てて読みたい人。<br><b>向かない人：</b>必勝法そのものを探している人。この本は「必勝法のウソ」を扱います。</p>
-<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/1時点）</span></a>
-<p class="cta-card__nt">価格は楽天ブックスの2026年12月1日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
+<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/13時点）</span></a>
+<p class="cta-card__nt">価格は楽天ブックスの2026年12月13日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
 </aside>
 
 <h2 id="h-faq">よくある質問</h2>
@@ -382,7 +384,7 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月4日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月13日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
