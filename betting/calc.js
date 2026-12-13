@@ -101,7 +101,7 @@
     var v = x * 100;
     if (x === 0) return '限りなく0%';
     if (x >= 0.99995) return '99.99%超';
-    if (v >= 10) return v.toFixed(1) + '%';
+    if (v >= 10) { var t = v.toFixed(1); return (t === '100.0' ? v.toFixed(2) : t) + '%'; }
     if (v >= 0.01) return v.toFixed(2) + '%';
     var e = v.toExponential(1).replace('e-', ' × 10⁻').replace(/⁻(\d+)/, function (m, d) {
       return '⁻' + d.split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }).join('');
@@ -110,7 +110,9 @@
   }
   function fmtInt(x) {
     if (x === Infinity) return '終わりなし';
-    if (x >= 1e12) return (x / 1e12).toFixed(1) + ' 兆';
+    if (x >= 1e20) return (x / 1e20).toFixed(1) + ' 垓';
+    if (x >= 1e16) return (x / 1e16).toFixed(1) + ' 京';
+    if (x >= 1e12) return (x / 1e12).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + ' 兆';
     if (x >= 1e8) return (x / 1e8).toFixed(1) + ' 億';
     return Math.round(x).toLocaleString('ja-JP');
   }
@@ -121,13 +123,21 @@
     Object.keys(GAMES).forEach(function (k) { h += '<option value="' + k + '">' + esc(GAMES[k].name) + '</option>'; });
     return h + '<option value="custom">自分で入力（勝つ確率 %）</option></select>';
   }
-  function num(el, lo, hi, def) {
-    var v = parseFloat(String(el.value).replace(/,/g, ''));
-    if (!isFinite(v)) v = def;
-    return Math.min(hi, Math.max(lo, v));
+  // 入力欄の値を範囲内に直して返す。直したときは欄にも書き戻し、notes に理由を積む（黙って別の値で計算しない・J1614）。
+  function num(el, lo, hi, def, notes, name, intOnly) {
+    var raw = String(el.value).replace(/,/g, ''), v = parseFloat(raw), fx = null;
+    if (!isFinite(v)) { v = def; fx = name + 'が空（または数字でない）だったので ' + def + ' にしました'; }
+    else if (v < lo) { fx = name + 'は ' + lo + ' 以上で入れてください（' + lo + ' にしました）'; v = lo; }
+    else if (v > hi) { fx = name + 'は ' + hi.toLocaleString('ja-JP') + ' 以下で入れてください（' + hi.toLocaleString('ja-JP') + ' にしました）'; v = hi; }
+    else if (intOnly && v !== Math.round(v)) { v = Math.round(v); fx = name + 'は整数で入れてください（' + v + ' にしました）'; }
+    if (fx && notes) { notes.push(fx); try { el.value = v; } catch (e) { /* 書き戻せなくても計算は続ける */ } }
+    return v;
   }
-  function winProb(gameEl, customEl) {
-    if (gameEl.value === 'custom') return num(customEl, 1, 99, 48.65) / 100;
+  function noteHtml(notes) {
+    return notes.length ? '<div class="msg bust" role="alert">' + notes.map(esc).join('<br>') + '</div>' : '';
+  }
+  function winProb(gameEl, customEl, notes) {
+    if (gameEl.value === 'custom') return num(customEl, 1, 99, 48.65, notes, '勝つ確率（%）') / 100;
     return GAMES[gameEl.value].win;
   }
   function stat(label, value, cls) {
@@ -151,28 +161,30 @@
     runRenpai(el, true);
   }
   function runRenpai(el, initial) {
-    var g = el.querySelector('#rp-game'), p = winProb(g, el.querySelector('#rp-custom')), q = 1 - p;
-    var n = Math.round(num(el.querySelector('#rp-n'), 1, 100000, 1000));
-    var k = Math.round(num(el.querySelector('#rp-k'), 1, 60, 10));
+    var notes = [], g = el.querySelector('#rp-game'), p = winProb(g, el.querySelector('#rp-custom'), notes), q = 1 - p;
+    var n = num(el.querySelector('#rp-n'), 1, 100000, 1000, notes, 'ゲーム回数', true);
+    var k = num(el.querySelector('#rp-k'), 1, 60, 10, notes, '連敗の長さ', true);
     var out = el.querySelector('#rp-out');
-    if (n * k > 4e7) { out.innerHTML = '<div class="msg bust">この組み合わせ（' + fmtInt(n) + '回 × ' + k + '連敗）は計算量が大きすぎます。回数を減らすか、連敗の長さを短くしてください。</div>'; return; }
+    if (n * k > 4e7) { out.innerHTML = noteHtml(notes) + '<div class="msg bust">この組み合わせ（' + fmtInt(n) + '回 × ' + k + '連敗）は計算量が大きすぎます。回数を減らすか、連敗の長さを短くしてください。</div>'; return; }
     var pr = runProb(q, n, k), w = waitMean(q, k), one = Math.pow(q, k), med = medianLongest(q, n);
     var label = g.value === 'custom' ? '勝つ確率 ' + (p * 100).toFixed(2) + '%' : GAMES[g.value].name;
+    var prTxt = n < k ? '0%（回数が連敗の長さより少ないので、起きません）' : fmtPct(pr);
+    var oneTxt = one >= 0.5 ? '' : '<br><small>（約 ' + fmtInt(1 / one) + ' 回に1回）</small>';
     var rows = '', ks = [3, 5, 7, 10, 12, 15, 20, 25, 30], j, kk, pp;
     for (j = 0; j < ks.length; j++) {
       kk = ks[j]; if (kk > n || n * kk > 4e7) continue;
       pp = runProb(q, n, kk);
       rows += '<tr' + (kk === k ? ' class="hit"' : '') + '><td>' + kk + ' 連敗以上</td><td' + (pp > 0.5 ? ' class="bad"' : '') + '>' + fmtPct(pp) + '</td><td>' + fmtInt(waitMean(q, kk)) + ' 回</td></tr>';
     }
-    out.innerHTML =
+    out.innerHTML = noteHtml(notes) +
       '<div class="stats">' +
-      stat(fmtInt(n) + ' 回の中で ' + k + ' 連敗以上が起きる確率', fmtPct(pr), pr >= 0.5 ? 'neg' : '') +
+      stat(fmtInt(n) + ' 回の中で ' + k + ' 連敗以上が起きる確率', n < k ? '0%' : fmtPct(pr), pr >= 0.5 ? 'neg' : '') +
       stat('初めて ' + k + ' 連敗するまでの平均ゲーム数', fmtInt(w) + ' 回') +
-      stat('ある地点から数えて ' + k + ' 連敗する確率', fmtPct(one) + '<br><small>（約 ' + fmtInt(1 / one) + ' 回に1回）</small>') +
+      stat('ある地点から数えて ' + k + ' 連敗する確率', fmtPct(one) + oneTxt) +
       stat(fmtInt(n) + ' 回での最長連敗（中央値）', med === null ? '—' : med + ' 連敗') +
       '</div>' +
       '<div class="msg ' + (pr >= 0.5 ? 'bust' : 'done') + '"><b>' + esc(label) + '</b>（1回に負ける確率 ' + (q * 100).toFixed(2) + '%）で ' + fmtInt(n) + ' 回続けると、' +
-      '<b>' + k + ' 連敗以上が一度でも起きる確率は ' + fmtPct(pr) + '</b> です。' +
+      '<b>' + k + ' 連敗以上が一度でも起きる確率は ' + prTxt + '</b> です。' +
       (pr >= 0.5 ? 'つまり「起きるほうが普通」です。「そんなに続くことはまずない」という感覚は、回数を重ねた場面では当てになりません。' :
         'ただし回数を増やすほどこの数字は上がり続けます。10倍の回数なら、いまの値より大きくなります。') + '</div>' +
       '<div class="tablebox"><table><thead><tr><th scope="col">連敗の長さ</th><th scope="col">' + fmtInt(n) + ' 回の中で起きる確率</th><th scope="col">初めて起きるまでの平均</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="scrollhint">※ 表は横にスクロールできます。</div>';
@@ -196,13 +208,13 @@
     runHasan(el, true);
   }
   function runHasan(el, initial) {
-    var g = el.querySelector('#hs-game'), p = winProb(g, el.querySelector('#hs-custom'));
-    var i = Math.round(num(el.querySelector('#hs-i'), 1, 100000, 20));
-    var N = Math.round(num(el.querySelector('#hs-n'), 0, 100000, 40));
+    var notes = [], g = el.querySelector('#hs-game'), p = winProb(g, el.querySelector('#hs-custom'), notes);
+    var i = num(el.querySelector('#hs-i'), 1, 100000, 20, notes, 'いまの資金', true);
+    var N = num(el.querySelector('#hs-n'), 0, 100000, 40, notes, '目標の資金', true);
     var out = el.querySelector('#hs-out'), r, label = g.value === 'custom' ? '勝つ確率 ' + (p * 100).toFixed(2) + '%' : GAMES[g.value].name;
-    if (N > 0 && N <= i) { out.innerHTML = '<div class="msg bust">目標の資金は、いまの資金より大きい値にしてください（目標なしにするなら 0）。</div>'; return; }
+    if (N > 0 && N <= i) { out.innerHTML = noteHtml(notes) + '<div class="msg bust">目標の資金は、いまの資金より大きい値にしてください（目標なしにするなら 0）。</div>'; return; }
     r = ruin(p, i, N);
-    var html = '', scales = [1, 2, 5, 10], rows = '', s, ri, rn, rr;
+    var html = noteHtml(notes), scales = [1, 2, 5, 10], rows = '', s, ri, rn, rr;
     if (N > 0) {
       html += '<div class="stats">' +
         stat('目標（' + N + ' 回分）に先に届く確率', fmtPct(r.win), r.win >= 0.5 ? 'pos' : 'neg') +

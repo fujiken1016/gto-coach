@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"マーチンゲール法 シミュレーション｜破産確率・必要資金・期待値を実測する","description":"マーチンゲール法を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。何連敗でいくら必要か、破産確率は何%か、期待値がなぜマイナスのままなのかを数式と実測データで確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/martingale","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-11-30T22:13:02+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"マーチンゲール法 シミュレーション｜破産確率・必要資金・期待値を実測する","description":"マーチンゲール法を1ゲームずつ、または1,000セッション一括で試せる無料シミュレーター。何連敗でいくら必要か、破産確率は何%か、期待値がなぜマイナスのままなのかを数式と実測データで確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/martingale","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-12-13T22:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"マーチンゲール法","item":"https://shoubu-lab.com/betting/martingale"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <style>/*J1153 K95：3枚の数式カード（.stats は2列）の3枚目が左半分だけで右が空いていた＝奇数の最後のカードを全幅に（このページのみ・app.css 共有は不変）*/
@@ -69,7 +69,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ マーチンゲール法</div>
 <h1>マーチンゲール法 シミュレーション<br><span class="h1sub">— 必要資金・破産確率・期待値を実測する</span></h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-11-30">2026年11月30日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>ブラウザ内の乱数シミュレーション（1回プレイと1,000回一括試行）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
 <a data-j840 href="#sim-heading" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin:14px 0;padding:0 16px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;color:#08241a;background:var(--cyan,#3ddc97);box-shadow:0 4px 0 #1f9d63">シミュレーターをすぐ動かす ↓</a>
 <figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 
@@ -102,7 +102,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 確率はヨーロピアンルーレットの赤／黒（勝率 18/37 ≒ 48.65%）で計算しています。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th scope="col">何回目</th><th scope="col">その回の賭け金</th><th scope="col">そこまでの累計投入</th><th scope="col">直前までの累計損失</th><th scope="col">そこまで全敗する確率</th></tr></thead>
+<thead><tr><th scope="col">何回目</th><th scope="col">その回の賭け金</th><th scope="col">そこまでの累計投入</th><th scope="col">直前までの累計損失</th><th scope="col">この回まで進む確率（直前まで全敗）</th></tr></thead>
 <tbody>
 <tr><td>1回目</td><td>1,000</td><td>1,000</td><td>0</td><td>100%</td></tr>
 <tr><td>2回目</td><td>2,000</td><td>3,000</td><td>1,000</td><td>51.35%</td></tr>
@@ -121,7 +121,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 </div>
 <div class="scrollhint">※ 表は横にスクロールできます。</div>
 
-<p>ここで見てほしいのは<b>「その回の賭け金」の列と、右端の「そこまで全敗する確率」の列の対比</b>です（スマホでは表を右にスクロールして見てください）。
+<p>ここで見てほしいのは<b>「その回の賭け金」の列と、右端の「この回まで進む確率（直前まで全敗）」の列の対比</b>です（スマホでは表を右にスクロールして見てください）。
 1,000円を取りに行くために、11回目には100万円を賭けている。
 そしてその状況は「0.13%しか起きない」ほど珍しくもありません。
 <b>0.13% は、だいたい784回に1回</b>です。サイクルは1回ごとに独立なので、100サイクルで少なくとも1回は約12%、500サイクルなら約47%、1,000サイクルなら約72%の確率で出会います。「滅多に起きない」わけではなく、回数しだいで普通に起きる出来事です。</p>
@@ -324,7 +324,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>シミュレーションは、本文の設定と乱数シードを入れれば同じ結果を再現できます。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></div>
+  <div>公開：<time datetime="2026-09-02">2026年9月2日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>

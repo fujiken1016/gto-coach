@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ココモ法とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"直前2回の賭け金を足した額を次に賭ける方法で、勝ったら最初に戻ります。1,000円・1,000円・2,000円・3,000円・5,000円とフィボナッチ数列のように増え、増え方は約1.618倍です。"}},{"@type":"Question","name":"ココモ法の使い方は？","acceptedAnswer":{"@type":"Answer","text":"最初の2回は基準額を賭け、負けたら直前2回の賭け金の和を賭け、勝ったら基準額に戻ります。使うのは配当3倍（2:1）のダズンやコラムで、1:1の賭けでは勝っても損失を取り返しきれません。"}},{"@type":"Question","name":"ココモ法の早見表は、どこを見ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"このページの「ココモ法の早見表」で、何回目に勝つといくら投入していくら増えるかを見られます。12回目で初めて勝つ場合は、累計投入が376,000円、純益は+56,000円です。"}},{"@type":"Question","name":"ココモ法で必要な資金はいくらですか？","acceptedAnswer":{"@type":"Answer","text":"基準額1,000円で10回目に初めて勝つ場合、累計投入は143,000円、12回目なら376,000円です。ダズンの勝率は約32.4%なので、10連敗は約2%の確率で起きます。"}},{"@type":"Question","name":"ココモ法を改良すれば、期待値はプラスになりますか？","acceptedAnswer":{"@type":"Answer","text":"なりません。賭け金の増やし方を変えても、期待収支は「−控除率×総ベット額」から動きません。改良で変わるのは、連敗に耐えられる回数と損益のばらつきの形です。"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ココモ法の早見表とシミュレーション","description":"ココモ法（ここもほう）の賭け金の早見表と使い方を、基準額1,000円の12回目まで掲載。直前2回の賭け金を足す仕組み、3倍配当専用の理由、連敗の起きやすさ、必要資金と破綻条件を、1,000セッション一括の無料シミュレーターで確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/cocomo","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-12-12T21:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ココモ法の早見表とシミュレーション","description":"ココモ法（ここもほう）の賭け金の早見表と使い方を、基準額1,000円の12回目まで掲載。直前2回の賭け金を足す仕組み、3倍配当専用の理由、連敗の起きやすさ、必要資金と破綻条件を、1,000セッション一括の無料シミュレーターで確認できます。現金は一切扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/cocomo","inLanguage":"ja","datePublished":"2026-09-02T14:50:23+09:00","dateModified":"2026-12-13T22:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ココモ法","item":"https://shoubu-lab.com/betting/cocomo"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -99,7 +99,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p><p>表の読み方（自前の計算・2026年12月12日時点）：「何回目」は、勝つまでに賭け続けた回数です。たとえば5回目に初めて勝つと、そこまでの累計投入は12,000円、純益は+3,000円で、勝ったら最初の1,000円に戻ります。前提は基準額1,000円、ダズン（配当3倍・勝率12/37＝約32.4%）です。1:1の賭けには使えません。</p>
 <div class="tablebox">
 <table>
-<thead><tr><th scope="col">何回目</th><th scope="col">賭け金</th><th scope="col">そこまでの累計投入</th><th scope="col">そこで勝ったときの純益</th><th scope="col">そこまで全敗する確率</th></tr></thead>
+<thead><tr><th scope="col">何回目</th><th scope="col">賭け金</th><th scope="col">そこまでの累計投入</th><th scope="col">そこで勝ったときの純益</th><th scope="col">この回まで進む確率（直前まで全敗）</th></tr></thead>
 <tbody>
 <tr><td>1回目</td><td>1,000</td><td>1,000</td><td class="good">+2,000</td><td>100%</td></tr>
 <tr><td>2回目</td><td>1,000</td><td>2,000</td><td class="good">+1,000</td><td>67.57%</td></tr>
@@ -111,6 +111,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <tr><td>8回目</td><td>21,000</td><td>54,000</td><td class="good">+9,000</td><td>6.43%</td></tr>
 <tr><td>9回目</td><td>34,000</td><td>88,000</td><td class="good">+14,000</td><td>4.34%</td></tr>
 <tr><td>10回目</td><td>55,000</td><td>143,000</td><td class="good">+22,000</td><td>2.94%</td></tr>
+<tr><td>11回目</td><td>89,000</td><td>232,000</td><td class="good">+35,000</td><td>1.98%</td></tr>
 <tr><td>12回目</td><td>144,000</td><td class="bad">376,000</td><td class="good">+56,000</td><td>1.34%</td></tr>
 </tbody>
 </table>
@@ -196,10 +197,10 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「必勝法」がなぜ成り立たないかを、本でも読みたい人へ</p>
 <p class="cta-card__tt"><a class="cta-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" data-aff="RAKUTEN_BETTING_COCOMO_A_IMG"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7988/9784065437988_1_4.jpg?_ex=200x200" width="129" height="200" alt="ギャンブルのからくりの表紙" loading="lazy" decoding="async"></a><span style="white-space:nowrap">ギャンブルの</span><wbr><span style="white-space:nowrap">からくり</span></p>
 <p class="cta-card__by">谷岡一郎／講談社（ブルーバックス）</p>
-<p class="cta-card__by">2026年7月刊。楽天ブックスのレビュー <b>5点満点中3.0</b>（4件・12/1時点）</p>
+<p class="cta-card__by">2026年7月刊。楽天ブックスの商品ページの評価 <b>5点満点中3.0</b>（ブクログの4件・12/13時点）</p>
 <p class="cta-card__why"><b>向く人：</b>「必勝法」がなぜ成り立たないかを、確率・統計の側から筋道立てて読みたい人。<br><b>向かない人：</b>必勝法そのものを探している人。この本は「必勝法のウソ」を扱います。</p>
-<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/1時点）</span></a>
-<p class="cta-card__nt">価格は楽天ブックスの2026年12月1日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
+<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/13時点）</span></a>
+<p class="cta-card__nt">価格は楽天ブックスの2026年12月13日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
 </aside>
 
 <h2 id="faq">よくある質問</h2>
