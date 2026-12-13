@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"パイゴウ（パイガオ）ポーカーの控除率2.73%（手数料込み・筆者実装）","description":"パイゴウ（パイガオ）ポーカーの控除率を、筆者が実装したハウスウェイ同士で、8.25兆組すべて数えた。勝ち28.6%・引き分け41.5%・負け29.9%、手数料5%込みで2.73%（読み方で2.73〜2.91%）。WoOの表との差も書いた。","mainEntityOfPage":"https://shoubu-lab.com/betting/pai-gow-poker","inLanguage":"ja","datePublished":"2026-12-03T05:00:00+09:00","dateModified":"2026-12-03T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"パイゴウ（パイガオ）ポーカーの控除率2.73%（手数料込み・筆者実装）","description":"パイゴウ（パイガオ）ポーカーの控除率を、筆者が実装したハウスウェイ同士で、8.25兆組すべて数えた。勝ち28.6%・引き分け41.5%・負け29.9%、手数料5%込みで2.73%（読み方で2.73〜2.91%）。WoOの表との差も書いた。","mainEntityOfPage":"https://shoubu-lab.com/betting/pai-gow-poker","inLanguage":"ja","datePublished":"2026-12-03T05:00:00+09:00","dateModified":"2026-12-13T23:50:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"パイゴウポーカーの控除率","item":"https://shoubu-lab.com/betting/pai-gow-poker"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -102,12 +102,12 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ パイゴウポーカーの控除率</div>
 <h1>パイゴウ（パイガオ）ポーカーの控除率は2.73%：筆者が実装したハウスウェイ同士を、全数で数えた</h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-03">2026年12月3日</time></dd></div><div><dt>検証方法</dt><dd>別実装・乱数・小さい山札の総当たりと一致（筆者実装のハウスウェイ・8.25兆組）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-1326年12月13日</time></dd></div><div><dt>検証方法</dt><dd>別実装・乱数・小さい山札の総当たりと一致（筆者実装のハウスウェイ・8.25兆組）</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
 <figure class="eye"><img src="/betting/img/pgp-1024.webp" srcset="/betting/img/pgp-640.webp 640w, /betting/img/pgp-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（緑のフェルトの卓に積まれた、無地の緑色のチップの束と、背の高い赤いチップの束。手前に赤と白のチップが1枚ずつ）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
 <b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
-表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。日本国内からオンラインカジノを利用すると賭博罪になります（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener" target="_blank">警察庁</a>）。のめり込みが心配な方は、公的な相談窓口を<a href="/disclaimer">免責事項</a>にまとめています。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
 </div>
 <div class="lead">
 <p><b>ハウスウェイ同士で比べると、1回の勝負は、28.6%で勝ち、41.5%で引き分け（プッシュ）、29.9%で負けます。</b>1を賭けたときの払戻は、勝ち+0.95（手数料5%込み）・引き分け0・負け−1で、平均は−0.027、控除率は2.73%です（ディーラーが親のとき）。</p>
@@ -306,10 +306,10 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「必勝法」がなぜ成り立たないかを、本でも読みたい人へ</p>
 <p class="cta-card__tt"><a class="cta-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" data-aff="RAKUTEN_BETTING_PAI_GOW_POKER_A_IMG"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7988/9784065437988_1_4.jpg?_ex=200x200" width="129" height="200" alt="ギャンブルのからくりの表紙" loading="lazy" decoding="async"></a><span style="white-space:nowrap">ギャンブルの</span><wbr><span style="white-space:nowrap">からくり</span></p>
 <p class="cta-card__by">谷岡一郎／講談社（ブルーバックス）</p>
-<p class="cta-card__by">2026年7月刊。楽天ブックスのレビュー <b>5点満点中3.0</b>（4件・12/1時点）</p>
+<p class="cta-card__by">2026年7月刊。楽天ブックスの商品ページの評価 <b>5点満点中3.0</b>（ブクログの4件・12/13時点）</p>
 <p class="cta-card__why"><b>向く人：</b>「必勝法」がなぜ成り立たないかを、確率・統計の側から筋道立てて読みたい人。<br><b>向かない人：</b>必勝法そのものを探している人。この本は「必勝法のウソ」を扱います。</p>
-<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/1時点）</span></a>
-<p class="cta-card__nt">価格は楽天ブックスの2026年12月1日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
+<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/13時点）</span></a>
+<p class="cta-card__nt">価格は楽天ブックスの2026年12月13日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
 </aside>
 
 <h2 id="h-faq">よくある質問</h2>
@@ -334,7 +334,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li>100回の合計が0を超える確率は36%です。</li>
 </ul>
 <p>次の1アクションは、手数料のある別のゲームと並べることです。<a href="/betting/baccarat">バカラの確率と控除率</a>は、バンカーの勝ち分から5%を引く方式で、控除率は1.06%です。ディーラーとの1対1のポーカー系なら、<a href="/betting/casino-holdem">カジノホールデムの控除率</a>・<a href="/betting/three-card-poker">スリーカードポーカー</a>があります。連敗の長さは<a href="/betting/renpai">連敗確率の計算機</a>、仮想の資金が尽きるまでの回数は<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。</p>
-<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
 
 
 <div class="related">

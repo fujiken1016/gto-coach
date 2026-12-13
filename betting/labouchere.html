@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ラブシェール法の必要資金｜失敗5%以内は174単位（数列1,2,3）","description":"キャンセレーション法（ラブシェール法）を、ヨーロピアンの赤黒で計算。数列1,2,3（目標+6単位）で、資金40単位の失敗は17.2%、失敗を5%以内にするには174単位。資金別の失敗確率と必要資金を厳密解と乱数で確認。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/labouchere","inLanguage":"ja","datePublished":"2026-11-23T20:30:00+09:00","dateModified":"2026-11-23T20:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ラブシェール法の必要資金｜失敗5%以内は174単位（数列1,2,3）","description":"キャンセレーション法（ラブシェール法）を、ヨーロピアンの赤黒で計算。数列1,2,3（目標+6単位）で、資金40単位の失敗は17.2%、失敗を5%以内にするには174単位。資金別の失敗確率と必要資金を厳密解と乱数で確認。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/labouchere","inLanguage":"ja","datePublished":"2026-11-23T20:30:00+09:00","dateModified":"2026-12-13T23:50:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"キャンセレーション法","item":"https://shoubu-lab.com/betting/labouchere"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"キャンセレーション法（ラブシェール法）とは、どんな賭け方ですか？","acceptedAnswer":{"@type":"Answer","text":"まず数列を決めます（例：1,2,3）。賭け額は、数列の両端の数の和です（例：1＋3＝4）。勝てば両端を消し、負ければ賭けた額を数列の右端に足します。数列がすべて消えたら終了で、そのとき収支は最初の数列の合計（例：+6）になります。"}},{"@type":"Question","name":"ラブシェール法とキャンセレーション法は、同じものですか？","acceptedAnswer":{"@type":"Answer","text":"同じ賭け方を指します。数列を消していくのでキャンセレーション法、考案者とされる人物の名前でラブシェール（Labouchère）法とも呼ばれます。勝ちを数列に足す「逆ラブシェール」は別の賭け方で、この記事では扱いません。"}},{"@type":"Question","name":"キャンセレーション法で、資金が足りなくなる確率は何%ですか？","acceptedAnswer":{"@type":"Answer","text":"ヨーロピアンルーレットの赤黒・数列1,2,3（目標+6単位）で、資金40単位なら失敗は17.2%、100単位なら8.1%、1,000単位でも1.05%です。資金40単位までは厳密計算、それ以上は乱数2億回の実測です。"}},{"@type":"Question","name":"キャンセレーション法には、資金がいくら必要ですか？","acceptedAnswer":{"@type":"Answer","text":"数列1,2,3（目標+6単位）で、失敗を10%以内にするには78単位、5%以内には174単位、1%以内には1,053単位が必要です（ヨーロピアン赤黒）。目標の13倍・29倍・176倍です。"}},{"@type":"Question","name":"キャンセレーション法は、勝率が何%あれば終わりますか？","acceptedAnswer":{"@type":"Answer","text":"赤黒のような配当1:1の賭けでは、勝率が1/3（約33.3%）を超えると、数列がいずれ消えます。数が2つ以上あるとき、勝つと数が2つ減り、負けると1つ増えるためです。ヨーロピアンの勝率は48.6%で超えていますが、数列が消える前に必要な資金が膨らむことがあります。"}}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
@@ -90,12 +90,12 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ キャンセレーション法</div>
 <h1>キャンセレーション法（ラブシェール法）に、資金はいくら必要？<br><span class="h1sub">— 失敗確率と必要資金を、厳密計算と乱数2億回で</span></h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-11-23">2026年11月23日</time></dd></div><div><dt>検証方法</dt><dd>厳密計算＋乱数2億回</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-1326年12月13日</time></dd></div><div><dt>検証方法</dt><dd>厳密計算＋乱数2億回</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/">検証室トップ（賭け方5法と計算機）</a></p></aside>
 <figure class="eye"><img src="/betting/img/steps-1024.webp" srcset="/betting/img/steps-640.webp 640w, /betting/img/steps-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="段々と大きくなる階段のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
 <b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
-表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。日本国内からオンラインカジノを利用すると賭博罪になります（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener" target="_blank">警察庁</a>）。のめり込みが心配な方は、公的な相談窓口を<a href="/disclaimer">免責事項</a>にまとめています。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
 </div>
 <div class="lead">
 キャンセレーション法（ラブシェール法）は、「目標の利益を数列に分けて、1つずつ消していく」賭け方です。数列が全部消えれば、必ず目標の利益で終わると説明されることがあります。
@@ -246,14 +246,16 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <li><b>これは、確率の仕組みを知るための解説で、賭けを勧めるものではありません。</b>賭け方で、控除率は変えられません。</li>
 </ul>
 
+<p>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
 <aside class="cta-card" data-aff="RAKUTEN_BETTING_LABOUCHERE_A" aria-label="「必勝法」がなぜ成り立たないかを、本でも読みたい人へ（広告・PR）">
 <p class="cta-card__hd"><span class="cta-pr">広告・PR</span>「必勝法」がなぜ成り立たないかを、本でも読みたい人へ</p>
 <p class="cta-card__tt"><a class="cta-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener" tabindex="-1" data-aff="RAKUTEN_BETTING_LABOUCHERE_A_IMG"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7988/9784065437988_1_4.jpg?_ex=200x200" width="129" height="200" alt="ギャンブルのからくりの表紙" loading="lazy" decoding="async"></a><span style="white-space:nowrap">ギャンブルの</span><wbr><span style="white-space:nowrap">からくり</span></p>
 <p class="cta-card__by">谷岡一郎／講談社（ブルーバックス）</p>
-<p class="cta-card__by">2026年7月刊。楽天ブックスのレビュー <b>5点満点中3.0</b>（4件・12/1時点）</p>
+<p class="cta-card__by">2026年7月刊。楽天ブックスの商品ページの評価 <b>5点満点中3.0</b>（ブクログの4件・12/13時点）</p>
 <p class="cta-card__why"><b>向く人：</b>「必勝法」がなぜ成り立たないかを、確率・統計の側から筋道立てて読みたい人。<br><b>向かない人：</b>必勝法そのものを探している人。この本は「必勝法のウソ」を扱います。</p>
-<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/1時点）</span></a>
-<p class="cta-card__nt">価格は楽天ブックスの2026年12月1日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
+<a class="cta-btn" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143606?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18676571%2F&amp;link_type=text" target="_blank" rel="nofollow sponsored noopener"><span class="l1">楽天ブックスで詳細を見る</span><span class="l2">1,320円（12/13時点）</span></a>
+<p class="cta-card__nt">価格は楽天ブックスの2026年12月13日時点の表示で、変わることがあります。楽天アフィリエイトのリンクを含み、購入されると運営者に紹介料が入ることがあります。</p>
 </aside>
 
 <h2 id="h-faq">よくある質問</h2>
@@ -312,7 +314,7 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月4日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月13日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
