@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#101018">
-<title>クレイジー4ポーカーの控除率3.419%｜降りる手・3倍の手とSuper Bonusを全数で計算</title>
-<meta name="description" content="クレイジー4ポーカー（Crazy 4 Poker）の控除率を、全3.99兆通りで厳密に数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。アンテ＋プレイの＋0.314とSuper Bonusの−0.348、降りる境目のK-Q-8-4、Queens Upの4表も。">
+<title>クレイジー4ポーカーの控除率3.419%（アンテ1あたり）｜降りる境目と3倍の手</title>
+<meta name="description" content="クレイジー4ポーカーの控除率を全3.99兆通りで数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。降りる境目はK-Q-8-4です。">
 <link rel="canonical" href="https://shoubu-lab.com/betting/crazy-4-poker">
-<meta property="og:title" content="クレイジー4ポーカーの控除率3.419%｜降りる手・3倍の手とSuper Bonusを全数で計算">
+<meta property="og:title" content="クレイジー4ポーカーの控除率3.419%（アンテ1あたり）｜降りる境目と3倍の手">
 <meta property="og:image" content="https://shoubu-lab.com/og_crazy_4_poker.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://shoubu-lab.com/og_crazy_4_poker.jpg">
-<meta property="og:description" content="クレイジー4ポーカー（Crazy 4 Poker）の控除率を、全3.99兆通りで厳密に数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。アンテ＋プレイの＋0.314とSuper Bonusの−0.348、降りる境目のK-Q-8-4、Queens Upの4表も。">
+<meta property="og:description" content="クレイジー4ポーカーの控除率を全3.99兆通りで数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。降りる境目はK-Q-8-4です。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://shoubu-lab.com/betting/crazy-4-poker">
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"クレイジー4ポーカーの控除率3.419%｜降りる手・3倍の手とSuper Bonusを全数で計算","description":"クレイジー4ポーカー（Crazy 4 Poker）の控除率を、全3.99兆通りで厳密に数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。アンテ＋プレイの＋0.314とSuper Bonusの−0.348、降りる境目のK-Q-8-4、Queens Upの4表も。","mainEntityOfPage":"https://shoubu-lab.com/betting/crazy-4-poker","inLanguage":"ja","datePublished":"2026-12-12T05:00:00+09:00","dateModified":"2026-12-12T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"クレイジー4ポーカーの控除率3.419%（アンテ1あたり）｜降りる境目と3倍の手","description":"クレイジー4ポーカーの控除率を全3.99兆通りで数えました。最適に打つと、Super Bonus込みでアンテ1あたり3.419%、賭けた額あたり1.090%。降りる境目はK-Q-8-4です。","mainEntityOfPage":"https://shoubu-lab.com/betting/crazy-4-poker","inLanguage":"ja","datePublished":"2026-12-12T05:00:00+09:00","dateModified":"2026-12-12T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"クレイジー4ポーカーの控除率","item":"https://shoubu-lab.com/betting/crazy-4-poker"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -247,9 +247,10 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <p><b>参考にした資料</b></p>
 <ul class="src">
 <li>Wizard of Odds「Crazy 4 Poker」（wizardofodds.com/games/crazy-4-poker/、サイトの表示では最終更新2026年8月3日）。規則・払戻・Queens Upの4表・戻り表・損益の分布・簡易の打ち方の記述に使いました（2026年12月12日に確認）。</li>
-<li>coololdgames.com「Crazy 4 Poker」の解説ページ。Super Bonusが必須であること、Aのペア以上で3倍までプレイを賭けられることを確認しました（2026年12月12日に確認）。</li>
-<li>Riverwind Casinoの「How to Play Crazy 4 Poker」。アンテとSuper Bonusを同額で賭けること、Queens Upが任意であることを確認しました（2026年12月12日に確認）。</li>
+<li>coololdgames.com「Crazy 4 Poker」の解説ページ。Super Bonusが必須であること、Aのペア以上で3倍までプレイを賭けられることを確認しました（2026年12月12日に確認・13日に再確認）。</li>
+<li>Riverwind Casinoの「How to Play Crazy 4 Poker」。アンテとSuper Bonusを同額で賭けること、Queens Upが任意であることを確認しました（2026年12月12日に確認・13日に再確認）。</li>
 </ul>
+<p>coololdgamesとRiverwind Casinoは、規則の文言の確認だけに使いました。賭けのサービスを案内する面が含まれうるため、アドレスは載せていません（Wizard of Oddsのアドレスだけは、数字の照合先として書いています）。</p>
 <ul>
 <li>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。未成年の人は、賭博に誘われても断ってください。</li>
 <li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁の説明</a>）。この記事は、特定の卓やサイトを案内するものではありません。</li>
@@ -260,21 +261,16 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <ul class="faq">
 <li><span class="fq">控除率はいくらですか？</span><br>Super Bonus込みで最適に打つと、アンテ1あたり3.419%です。降りた分も含めた平均の損失です。平均の賭け額は3.136なので、賭けた額あたりでは1.090%です。規則の版は、WoOの記述（Super Bonusは必須・ディーラーはK高以上で開く）です。</li>
 <li><span class="fq">Super Bonusは、賭けなくてもよいですか？</span><br>WoOとほかの2つの解説では、アンテと同額を必ず賭けるものとされています。この記事の控除率も、必須の版です。降りると、Super Bonusも失います。卓によって規則が違うことがあるので、実際の規則は、各卓で確認が必要です。</li>
-<li><span class="fq">どんなときに降りますか？</span><br>高札のうち、<span style="white-space:nowrap">K-Q-8-4</span>より弱い手を降ります。ペア以上は、2のペアでも降りません。降りるのは、全体の23.51%です。境目の<span style="white-space:nowrap">K-Q-8-4</span>と<span style="white-space:nowrap">K-Q-7-6</span>は、5枚目で割れます。</li>
+<li><span class="fq">どんなときに降りますか？</span><br><span style="white-space:nowrap">K-Q-8-4</span>より弱い高札を降ります。ペア以上は、2のペアでも降りません。降りるのは、全体の23.51%です。境目の<span style="white-space:nowrap">K-Q-8-4</span>と<span style="white-space:nowrap">K-Q-7-6</span>は、5枚目で降りる手と打つ手に割れます。</li>
 <li><span class="fq">3倍にするのは、どんなときですか？</span><br>Aのペア以上です（482,424通り）。3倍にしないと、控除率は33.7%に上がります。それ以外は1倍です。</li>
 <li><span class="fq">Queens Upは、賭けたほうがよいですか？</span><br>この記事は、賭けを勧めるものではありません。数字だけ書くと、払戻表で控除率が3.06%から6.78%まで開きます。アンテ・プレイとは別に決まる賭けです。</li>
 <li><span class="fq">100ハンド続けると、プラスで終われますか？</span><br>最適に打って、アンテ1を毎回賭けた100ハンドの合計がプラスで終わるのは44.2%です。平均は−3.4で、中央値は−4です。</li>
 </ul>
 
 <h2 id="h-end">まとめと次の一歩</h2>
-<figure class="tiles "><div class="tl"><p class="tn">3.419%</p><p class="tt">アンテ1あたり</p></div><div class="tl"><p class="tn">1.090%</p><p class="tt">賭けた額あたり</p></div><div class="tl"><p class="tn">23.5%</p><p class="tt">5枚を見て降りる</p></div><figcaption>※最適に打ったとき。全3,986,646,103,440通りの厳密な値</figcaption></figure>
-<ul>
-<li>最適に打つと、控除率はアンテ1あたり3.419%・賭けた額あたり1.090%です。平均の賭け額は3.136です。</li>
-<li>アンテとプレイは客が＋0.314で、Super Bonusが−0.348です。必須のSuper Bonusが、控除率の本体です。</li>
-<li>降りるのは高札の53.1%だけで、境目は<span style="white-space:nowrap">K-Q-8-4</span>です。3倍にするのは、Aのペア以上だけで、使わないと34%まで上がります。</li>
-<li>100ハンド続けて、プラスで終わるのは44.2%です。平均は、マイナスです。</li>
-</ul>
-<p>次の1アクションは、同じ「アンテ1あたり」で、別のゲームと並べることです。降りる判断がある<a href="/betting/four-card-poker">フォーカードポーカー</a>・<a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデム</a>・<a href="/betting/three-card-poker">スリーカードポーカー</a>・<a href="/betting/casino-holdem">カジノホールデム</a>を、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>や<a href="/edge/">還元率ランキング</a>で比べられます。</p>
+<p>数字の結論は、「結果」の節（<a href="#h-res">アンテ1あたり3.419%、賭けた額あたり1.090%</a>）にまとめています。次の1アクションは、同じ「アンテ1あたり」で、別のゲームと並べることです。</p>
+<div class="tablebox fit txt sd"><table><caption>※降りる判断があるゲーム（同じ「アンテ1あたり」で比べる）</caption><thead><tr><th scope="col">ゲーム（控除率の記事）</th><th scope="col">降りる判断</th></tr></thead><tbody><tr><th scope="row"><a href="/betting/four-card-poker">フォーカードポーカー</a></th><td>あり</td></tr><tr><th scope="row"><a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデム</a></th><td>あり</td></tr><tr><th scope="row"><a href="/betting/three-card-poker">スリーカードポーカー</a></th><td>あり</td></tr><tr><th scope="row"><a href="/betting/casino-holdem">カジノホールデム</a></th><td>あり</td></tr></tbody></table></div>
+<p>全体の並べ比べは、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>や<a href="/edge/">還元率ランキング</a>にあります。</p>
 
 
 <div class="related">
