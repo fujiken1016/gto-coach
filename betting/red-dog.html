@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>レッドドッグの控除率2.80%（6デッキ）｜上乗せはスプレッド7以上が境目・全数で検証</title>
+<meta name="description" content="レッドドッグを1〜8デッキの全数（分数）で厳密に数えました。控除率はアンテあたり3.155%（1デッキ）〜2.751%（8デッキ）。上乗せが得になるのはスプレッド7以上だけ。出典で2.3%と3.2%に割れる理由、100ハンド後の結果も。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/red-dog">
+<meta property="og:title" content="レッドドッグの控除率2.80%（6デッキ）｜上乗せはスプレッド7以上が境目・全数で検証">
+<meta property="og:image" content="https://shoubu-lab.com/og_red_dog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_red_dog.jpg">
+<meta property="og:description" content="レッドドッグを1〜8デッキの全数（分数）で厳密に数えました。控除率はアンテあたり3.155%（1デッキ）〜2.751%（8デッキ）。上乗せが得になるのはスプレッド7以上だけ。出典で2.3%と3.2%に割れる理由、100ハンド後の結果も。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/red-dog">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"レッドドッグの控除率2.80%（6デッキ）｜上乗せはスプレッド7以上が境目・全数で検証","description":"レッドドッグを1〜8デッキの全数（分数）で厳密に数えました。控除率はアンテあたり3.155%（1デッキ）〜2.751%（8デッキ）。上乗せが得になるのはスプレッド7以上だけ。出典で2.3%と3.2%に割れる理由、100ハンド後の結果も。","mainEntityOfPage":"https://shoubu-lab.com/betting/red-dog","inLanguage":"ja","datePublished":"2026-12-14T05:00:00+09:00","dateModified":"2026-12-14T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"レッドドッグの控除率","item":"https://shoubu-lab.com/betting/red-dog"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
+<link rel="stylesheet" href="/betting/gm.css?v=j1434">
+<style>
+/* /betting/red-dog 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.wrap1 th[scope=row],.bt2 .tablebox.wrap1 th[scope=col]{white-space:normal;min-width:0;vertical-align:middle}.bt2 .tablebox.wrap1 td{white-space:normal}.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}.bt2 .tablebox.gr table{min-width:0;width:100%;table-layout:fixed}.bt2 .tablebox.gr th,.bt2 .tablebox.gr td{padding:0;text-align:center;font-size:14px;line-height:1.2;height:36px;white-space:nowrap}.bt2 .tablebox.gr th[scope=row]{width:2.6em;min-width:0;font-size:14px;text-align:center}.bt2 .tablebox.gr thead th{height:34px}.bt2 .tablebox.gr::before{display:none}.bt2 .tablebox.gr td.a3{background:color-mix(in srgb,var(--mint) 34%,transparent);color:#fff;font-weight:700}.bt2 .tablebox.gr td.a1{background:color-mix(in srgb,var(--gold) 26%,transparent);color:#fff}.bt2 .tablebox.gr td.a0{background:rgba(255,255,255,.05);color:var(--sub)}.bt2 .tablebox.gr td.mx{opacity:.62;font-style:italic}.bt2 .gkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;font-size:14px;line-height:1.6}.bt2 .gkey span{display:inline-flex;align-items:center;gap:6px}.bt2 .gkey i{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-style:normal;font-size:14px}.bt2 .tablebox.rn td,.bt2 .tablebox.rn th[scope=col]:not(:first-child){text-align:right}.bt2 .tablebox.rn td{white-space:nowrap}.bt2 .tablebox.rn th[scope=row]{min-width:0;width:2.6em;text-align:center}.bt2 .tablebox.rn th,.bt2 .tablebox.rn td{padding-left:8px;padding-right:8px}.bt2 .tablebox.rn th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.n2 td:nth-child(2),.bt2 .tablebox.n2 th[scope=col]:nth-child(2){text-align:right}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ レッドドッグの控除率</div>
+<h1>レッドドッグの控除率は6デッキで2.80%（スプレッド7以上で上乗せ）</h1>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div><div><dt>検証方法</dt><dd>1〜8デッキの全数（分数）＋乱数40億ハンド×5・WoOとWikipediaの値と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<figure class="eye"><img src="/betting/img/rd-1024.webp" srcset="/betting/img/rd-640.webp 640w, /betting/img/rd-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（暗い緑のフェルトの卓に積まれた、無地の赤いチップの束）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>レッドドッグ（エーシー・デューシー）の控除率は、6デッキで、アンテ（最初の賭け金）1あたり2.798%です。</b>最適な上乗せは、最初の2枚の間にあるカードの数（スプレッド）が7以上のときだけで、上乗せするのは17.8%のハンドです。</p>
+<p>1デッキなら3.155%、8デッキなら2.751%です。ブラックジャックと逆で、デッキが増えるほど、控除率は下がります。</p>
+<p>出典によって、2.3%台と3.1%台に割れて見えるのは、割る金額が違うためです。アンテで割るか、上乗せを含めた賭けた額で割るかの違いで、同じ計算が両方に載っています。</p>
+<figure class="tiles "><div class="tl"><p class="tn">2.798%</p><p class="tt">控除率（6デッキ・アンテあたり）</p></div><div class="tl"><p class="tn">2.375%</p><p class="tt">同・賭けた額あたり</p></div><div class="tl"><p class="tn">54.2%</p><p class="tt">スプレッド7で3枚目が間に入る確率</p></div><figcaption>※6デッキの全数の値。上乗せはスプレッド7以上</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（12項目）</summary><ol>
+<li><a href="#h-rule">ルールと、この記事の数え方</a></li>
+<li><a href="#h-res">結果：デッキ数が増えるほど下がる（3.155%〜2.751%）</a></li>
+<li><a href="#h-raise">上乗せの境目はスプレッド7以上</a></li>
+<li><a href="#h-str">毎回上乗せだと21.7%まで悪化</a></li>
+<li><a href="#h-ctr">控除率はどこから来るか</a></li>
+<li><a href="#h-src">出典で割れる2.3%と3.2%：割る金額の違い</a></li>
+<li><a href="#h-cmp">他のゲームと並べると</a></li>
+<li><a href="#h-ses">100ハンド続けたら</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-ref">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">ルールと、この記事の数え方</h2>
+<p><b>レッドドッグは、最初に2枚を表向きに配り、3枚目がその2枚の間の数字に入るかを当てるゲームです。</b>Aが最も強く、2が最も弱い札です。スートは関係ありません。</p>
+<div class="tablebox fit txt wrap1"><table><caption>※配当は、元の賭け金（アンテ）と上乗せのどちらにも同じ倍率で払う。「5対1」は、賭け金1に対して5が増える意味（元返しを含めると6倍）</caption><thead><tr><th scope="col">最初の2枚</th><th scope="col">起きること</th></tr></thead><tbody><tr><th scope="row">同じ数字（ペア）</th><td>上乗せはできない。3枚目も同じ数字なら11対1。それ以外は引き分け（賭け金は戻る）</td></tr><tr><th scope="row">連続した数字（5と6など）</th><td>3枚目は配らず、引き分け（賭け金は戻る）</td></tr><tr><th scope="row">間に1枚ある（5と7など）＝スプレッド1</th><td>上乗せできる。3枚目が間なら5対1</td></tr><tr><th scope="row">スプレッド2</th><td>3枚目が間なら4対1</td></tr><tr><th scope="row">スプレッド3</th><td>3枚目が間なら2対1</td></tr><tr><th scope="row">スプレッド4〜11</th><td>3枚目が間なら1対1</td></tr></tbody></table></div>
+<figure class="tiles t3"><div class="tl"><p class="tn">2枚</p><p class="tt">最初に表向きに配る</p></div><div class="tl"><p class="tn">1枚</p><p class="tt">3枚目（上乗せのあとに配る）</p></div><div class="tl"><p class="tn">11</p><p class="tt">スプレッドの最大（2とA）</p></div><figcaption>※間に入るかどうかだけで、勝ち負けが決まる</figcaption></figure>
+<ul>
+<li>スプレッドは、2枚の間にある数字の種類の数です。5と7なら1、2とAなら11です。</li>
+<li>上乗せ（レイズ）は、スプレッドが見えたあとに、アンテと同額までできます。上乗せには、アンテと同じ配当がつきます。</li>
+<li>3枚目が間に入れば勝ちです。最初の2枚と同じ数字、または外側なら、アンテも上乗せも失います。</li>
+<li>規則と配当は、Wizard of Odds（WoO）の記述に合わせています。ペアで3枚目が一致したときの11対1も、同じです。日本語の解説は、元返しを含めて「6倍・5倍・3倍・2倍・12倍」と書くことが多く、同じ配当です。</li>
+<li>実際の卓の規則（配当の表・ペアの扱い）は、確認していません。配当が違えば、控除率も変わります。</li>
+</ul>
+
+<h2 id="h-res">結果：デッキ数が増えるほど下がる（3.155%〜2.751%）</h2>
+<p><b>アンテあたりの控除率は、1デッキで3.155%、8デッキで2.751%です。</b>デッキが増えると、ペアが出たあとに3枚目が同じ数字になる確率が上がり（1デッキ4.0%、6デッキ7.1%）、11対1が効いてきます。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">1デッキ</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:90.15%"></i></span><span class="bv2">3.155%</span></div></div><div class="bg2"><p class="bn2">2デッキ</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:87.90%"></i></span><span class="bv2">3.077%</span></div></div><div class="bg2"><p class="bn2">4デッキ</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:82.39%"></i></span><span class="bv2">2.884%</span></div></div><div class="bg2"><p class="bn2">6デッキ</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:79.94%"></i></span><span class="bv2">2.798%</span></div></div><div class="bg2"><p class="bn2">8デッキ</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:78.60%"></i></span><span class="bv2">2.751%</span></div></div><figcaption>※棒は3.5%が満点。スプレッド7以上で上乗せしたときの全数</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※賭け金（アンテ）1あたりの控除率が「ハウスエッジ」、実際に賭けた額（アンテ＋上乗せ）1あたりが「賭けた額あたり」。上乗せは、スプレッド7以上のときだけ。分数で数えた全数</caption><thead><tr><th scope="col">デッキ数</th><th scope="col">アンテあたり（%）</th><th scope="col">賭けた額あたり（%）</th><th scope="col">上乗せする割合（%）</th></tr></thead><tbody><tr><th scope="row">1デッキ</th><td data-label="アンテあたり（%）">3.155</td><td data-label="賭けた額あたり（%）">2.672</td><td data-label="上乗せする割合（%）">18.10</td></tr><tr><th scope="row">2デッキ</th><td data-label="アンテあたり（%）">3.077</td><td data-label="賭けた額あたり（%）">2.609</td><td data-label="上乗せする割合（%）">17.92</td></tr><tr><th scope="row">4デッキ</th><td data-label="アンテあたり（%）">2.884</td><td data-label="賭けた額あたり（%）">2.447</td><td data-label="上乗せする割合（%）">17.84</td></tr><tr><th scope="row">6デッキ</th><td data-label="アンテあたり（%）">2.798</td><td data-label="賭けた額あたり（%）">2.375</td><td data-label="上乗せする割合（%）">17.81</td></tr><tr><th scope="row">8デッキ</th><td data-label="アンテあたり（%）">2.751</td><td data-label="賭けた額あたり（%）">2.335</td><td data-label="上乗せする割合（%）">17.79</td></tr></tbody></table></div>
+<ul>
+<li>1デッキと8デッキの差は、0.404ポイントです。1デッキでは、ペアのあとに同じ数字が2枚しか残らないので、11対1が当たりにくくなります。</li>
+<li>1,000デッキまで増やすと2.596%で、8デッキからさらに0.155ポイント下がります。</li>
+<li>賭けた額（アンテ＋上乗せ）あたりでは、6デッキで2.375%です。上乗せで賭けた額が1.178倍に増えるため、同じ損失が、より大きな賭けた額で割られます。</li>
+<li>最適な上乗せは、全デッキ数で、スプレッド7以上でした。デッキ数が変わっても、境目は動きません。</li>
+</ul>
+
+<h2 id="h-raise">上乗せの境目：スプレッド7以上だけ得になる</h2>
+<p><b>上乗せ1あたりの平均損益がプラスになるのは、スプレッド7以上だけです。</b>7で＋0.084、11で＋0.703です。6デッキの数字で、スプレッド6は−0.071と、マイナスです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">スプレッド5</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">−0.23</span></div></div><div class="bg2"><p class="bn2">スプレッド6</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">−0.07</span></div></div><div class="bg2"><p class="bn2">スプレッド7</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:10.48%"></i></span><span class="bv2">＋0.08</span></div></div><div class="bg2"><p class="bn2">スプレッド8</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:29.84%"></i></span><span class="bv2">＋0.24</span></div></div><div class="bg2"><p class="bn2">スプレッド9</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:49.19%"></i></span><span class="bv2">＋0.39</span></div></div><div class="bg2"><p class="bn2">スプレッド10</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:68.55%"></i></span><span class="bv2">＋0.55</span></div></div><div class="bg2"><p class="bn2">スプレッド11</p><div class="br2"><span class="bl2">平均損益</span><span class="bt2x"><i style="width:87.90%"></i></span><span class="bv2">＋0.70</span></div></div><figcaption>※上乗せ1（賭け金1）あたりの平均損益。棒はプラスの値だけ（0.8が満点）。5・6はマイナスなので棒なし</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※6デッキ。スプレッドが決まったあとの、3枚目が間に入る確率と、上乗せ1（賭け金1に対して）あたりの平均損益。「出る確率」は、最初の2枚がそのスプレッドになる確率。平均損益がプラスなのは、7以上だけ</caption><thead><tr><th scope="col">スプレッド</th><th scope="col">配当</th><th scope="col">出る確率（%）</th><th scope="col">3枚目が間に入る確率（%）</th><th scope="col">上乗せ1あたりの平均損益</th></tr></thead><tbody><tr><th scope="row">スプレッド1</th><td data-label="配当">5対1</td><td data-label="出る確率（%）">13.06</td><td data-label="3枚目が間に入る確率（%）">7.74</td><td data-label="上乗せ1あたりの平均損益">−0.535</td></tr><tr><th scope="row">スプレッド2</th><td data-label="配当">4対1</td><td data-label="出る確率（%）">11.87</td><td data-label="3枚目が間に入る確率（%）">15.48</td><td data-label="上乗せ1あたりの平均損益">−0.226</td></tr><tr><th scope="row">スプレッド3</th><td data-label="配当">2対1</td><td data-label="出る確率（%）">10.69</td><td data-label="3枚目が間に入る確率（%）">23.23</td><td data-label="上乗せ1あたりの平均損益">−0.303</td></tr><tr><th scope="row">スプレッド4</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">9.50</td><td data-label="3枚目が間に入る確率（%）">30.97</td><td data-label="上乗せ1あたりの平均損益">−0.381</td></tr><tr><th scope="row">スプレッド5</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">8.31</td><td data-label="3枚目が間に入る確率（%）">38.71</td><td data-label="上乗せ1あたりの平均損益">−0.226</td></tr><tr><th scope="row">スプレッド6</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">7.12</td><td data-label="3枚目が間に入る確率（%）">46.45</td><td data-label="上乗せ1あたりの平均損益">−0.071</td></tr><tr><th scope="row">スプレッド7</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">5.94</td><td data-label="3枚目が間に入る確率（%）">54.19</td><td data-label="上乗せ1あたりの平均損益">＋0.084</td></tr><tr><th scope="row">スプレッド8</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">4.75</td><td data-label="3枚目が間に入る確率（%）">61.94</td><td data-label="上乗せ1あたりの平均損益">＋0.239</td></tr><tr><th scope="row">スプレッド9</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">3.56</td><td data-label="3枚目が間に入る確率（%）">69.68</td><td data-label="上乗せ1あたりの平均損益">＋0.394</td></tr><tr><th scope="row">スプレッド10</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">2.37</td><td data-label="3枚目が間に入る確率（%）">77.42</td><td data-label="上乗せ1あたりの平均損益">＋0.548</td></tr><tr><th scope="row">スプレッド11</th><td data-label="配当">1対1</td><td data-label="出る確率（%）">1.19</td><td data-label="3枚目が間に入る確率（%）">85.16</td><td data-label="上乗せ1あたりの平均損益">＋0.703</td></tr></tbody></table></div>
+<ul>
+<li>スプレッド1の配当は5対1ですが、間に入る確率は7.74%で、平均損益は−0.535です。配当が高くても、上乗せ1あたりの平均損益は、マイナスです。</li>
+<li>スプレッド4〜6は、配当が1対1に下がり、間に入る確率が50%に届かないので、平均損益はマイナスです。スプレッド6でも、間に入る確率は46.45%です。</li>
+<li>スプレッド7では、間に入る確率が54.19%で、1対1の配当なら、初めて50%を超えます。スプレッド11では85.16%です。</li>
+<li>上乗せしたときに勝つ確率の平均は、64.5%です。すべてのハンドで見た、3枚目が間に入って勝つ確率は、26.3%です。</li>
+</ul>
+
+<h2 id="h-str">上乗せの方針を変えると：毎回上乗せは21.7%</h2>
+<p><b>6デッキで毎回上乗せすると、アンテあたりの控除率は21.71%で、最適の7.8倍です。</b>上乗せしない場合も、7.97%で、最適より高くなります。</p>
+<div class="tablebox fit cmp kv"><table><caption>※6デッキ。アンテあたりの控除率。「しきい値」は、そのスプレッド以上で上乗せする戦略。最適は7以上</caption><thead><tr><th scope="col">戦略</th><th scope="col">アンテあたり（%）</th><th scope="col">上乗せする割合（%）</th></tr></thead><tbody><tr><th scope="row">スプレッド7以上で上乗せ（最適）</th><td data-label="アンテあたり（%）">2.798</td><td data-label="上乗せする割合（%）">17.8</td></tr><tr><th scope="row">毎回上乗せ</th><td data-label="アンテあたり（%）">21.709</td><td data-label="上乗せする割合（%）">78.4</td></tr><tr><th scope="row">上乗せしない</th><td data-label="アンテあたり（%）">7.968</td><td data-label="上乗せする割合（%）">0.0</td></tr><tr><th scope="row">しきい値5（5以上で上乗せ）</th><td data-label="アンテあたり（%）">5.180</td><td data-label="上乗せする割合（%）">33.2</td></tr><tr><th scope="row">しきい値6（6以上で上乗せ）</th><td data-label="アンテあたり（%）">3.303</td><td data-label="上乗せする割合（%）">24.9</td></tr><tr><th scope="row">しきい値8（8以上で上乗せ）</th><td data-label="アンテあたり（%）">3.296</td><td data-label="上乗せする割合（%）">11.9</td></tr><tr><th scope="row">しきい値9（9以上で上乗せ）</th><td data-label="アンテあたり（%）">4.429</td><td data-label="上乗せする割合（%）">7.1</td></tr></tbody></table></div>
+<ul>
+<li>しきい値が6だと3.303%、8だと3.296%で、最適の7に近いほど低くなります。</li>
+<li>上乗せしない場合は、勝っても、アンテの配当しかもらえません。スプレッドが広いときに上乗せしない損失が、積み上がります。</li>
+<li>毎回上乗せは、スプレッド1〜6でも、平均損益がマイナスの上乗せを積むので、控除率が大きく悪化します。</li>
+</ul>
+
+<h2 id="h-ctr">控除率はどこから来るか</h2>
+<p><b>控除率は、スプレッド1〜6の負けが、スプレッド7以上の勝ちと、ペアの11対1を上回る分です。</b>6デッキで、スプレッド7〜11の合計寄与は＋10.340ポイント、スプレッド1〜6の合計は−18.912ポイントです。</p>
+<div class="tablebox fit cmp rn"><table><caption>※6デッキ・スプレッド7以上で上乗せ。ペアは3枚目が同じ数字で11対1、連続は引き分け。各行は、最初の2枚がその形になる確率×その形での平均損益（アンテ1あたり）の合計。プラスは増える側、マイナスは減る側</caption><thead><tr><th scope="col">スプレッド</th><th scope="col">寄与（アンテあたり・%）</th></tr></thead><tbody><tr><th scope="row">ペア</th><td>＋5.773</td></tr><tr><th scope="row">連続</th><td>0.000</td></tr><tr><th scope="row">1</th><td>−6.993</td></tr><tr><th scope="row">2</th><td>−2.681</td></tr><tr><th scope="row">3</th><td>−3.240</td></tr><tr><th scope="row">4</th><td>−3.615</td></tr><tr><th scope="row">5</th><td>−1.877</td></tr><tr><th scope="row">6</th><td>−0.506</td></tr><tr><th scope="row">7</th><td>＋0.996</td></tr><tr><th scope="row">8</th><td>＋2.267</td></tr><tr><th scope="row">9</th><td>＋2.803</td></tr><tr><th scope="row">10</th><td>＋2.604</td></tr><tr><th scope="row">11</th><td>＋1.670</td></tr><tr><th scope="row">合計</th><td>−2.798</td></tr></tbody></table></div>
+<ul>
+<li>最初の2枚がペアになる確率は7.40%で、3枚目も一致して11対1になるのは0.525%です。この寄与は＋5.773ポイントです。</li>
+<li>連続した数字の引き分けは14.25%、ペアの3枚目が外れた引き分けと合わせて、全体の引き分けは21.12%です。損益にはなりません。</li>
+<li>上乗せするスプレッド7以上の確率は、合わせて17.81%です。1ハンドの標準偏差は、アンテ1あたり1.595です。</li>
+</ul>
+
+<h2 id="h-src">出典で割れる2.3%と3.2%：割る金額の違い</h2>
+<p><b>Wizard of Oddsの「ハウスエッジ」は、アンテで割った値で、Wikipedia英語版の「Risk」は、アンテと上乗せの合計で割った値です。</b>同じ計算を、2通りの分母で書いたものです。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">Wizard of Odds（1デッキ）</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:90.14%"></i></span><span class="bv2">3.155%</span></div></div><div class="bg2"><p class="bn2">Wikipedia（1デッキ・Risk）</p><div class="br2"><span class="bl2">賭けた額あたり</span><span class="bt2x"><i style="width:76.34%"></i></span><span class="bv2">2.672%</span></div></div><div class="bg2"><p class="bn2">Wizard of Odds（8デッキ）</p><div class="br2"><span class="bl2">アンテあたり</span><span class="bt2x"><i style="width:78.60%"></i></span><span class="bv2">2.751%</span></div></div><div class="bg2"><p class="bn2">Wikipedia（8デッキ・Risk）</p><div class="br2"><span class="bl2">賭けた額あたり</span><span class="bt2x"><i style="width:66.71%"></i></span><span class="bv2">2.335%</span></div></div><figcaption>※棒は3.5%が満点。当方の全数は、4つとも小数第3位まで一致</figcaption></figure>
+<div class="tablebox fit txt wrap1 n2"><table><caption>※出典ごとの控除率。「アンテあたり」と「賭けた額あたり」の2通りの表記がある。2026年12月14日に各ページを開いて確認</caption><thead><tr><th scope="col">出典</th><th scope="col">控除率の表記（%）</th><th scope="col">当記事の値（同じ数え方）</th></tr></thead><tbody><tr><th scope="row">Wizard of Odds（1デッキ）</th><td>3.155</td><td>3.155%（アンテあたり）</td></tr><tr><th scope="row">Wizard of Odds（8デッキ）</th><td>2.751</td><td>2.751%（アンテあたり）</td></tr><tr><th scope="row">Wikipedia英語版（1デッキ・Risk）</th><td>2.672</td><td>2.672%（賭けた額あたり）</td></tr><tr><th scope="row">Wikipedia英語版（8デッキ・Risk）</th><td>2.335</td><td>2.335%（賭けた額あたり）</td></tr><tr><th scope="row">日本語の解説（japan-101.com）</th><td>還元率「約97%」（控除率で約3）</td><td>6デッキ2.80%（アンテあたり）・2.37%（賭けた額あたり）</td></tr></tbody></table></div>
+<ul>
+<li>同じ損失でも、上乗せが入ると、賭けた額が増えます。6デッキでは、1ハンドあたりの賭けた額が平均1.178になるので、2.798%が2.375%に見えます。</li>
+<li>どちらの分母が「正しい」というものではありません。ほかのゲームの控除率と比べるときは、「1回の賭けあたり」にそろえます。</li>
+<li>日本語の解説の「還元率約97%」は、控除率で約3%のことです。元の記事に、計算の前提（デッキ数・上乗せの有無・分母）は書かれていませんでした。</li>
+</ul>
+
+<h2 id="h-cmp">他のゲームと並べると</h2>
+<p><b>レッドドッグは、アンテあたり2.80%で、バカラのバンカー（1.06%）より高く、ルーレットの赤黒（2.70%）に近い値です。</b>上乗せの判断が必要なぶん、同じ控除率でも、1ハンドの標準偏差は大きくなります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">バカラ バンカー</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:30.29%"></i></span><span class="bv2">1.06%</span></div></div><div class="bg2"><p class="bn2">トラント・エ・カラント</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:31.29%"></i></span><span class="bv2">1.095%</span></div></div><div class="bg2"><p class="bn2">レッドドッグ（賭けた額あたり）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:67.85%"></i></span><span class="bv2">2.37%</span></div></div><div class="bg2"><p class="bn2">レッドドッグ（アンテあたり）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:79.94%"></i></span><span class="bv2">2.80%</span></div></div><div class="bg2"><p class="bn2">ルーレット（ヨーロピアン）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:77.14%"></i></span><span class="bv2">2.70%</span></div></div><figcaption>※棒は3.5%が満点。6デッキ・7以上で上乗せ</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※1回の賭けあたりの控除率。別の記事の数字。デッキ数や規則は、各記事に書いた前提</caption><thead><tr><th scope="col">ゲームと賭け</th><th scope="col">控除率（%）</th><th scope="col">特別な結果の扱い</th></tr></thead><tbody><tr><th scope="row">レッドドッグ（6デッキ・アンテあたり）</th><td data-label="控除率（%）">2.80</td><td data-label="特別な結果の扱い">ペアの3枚目一致は11対1</td></tr><tr><th scope="row">レッドドッグ（6デッキ・賭けた額あたり）</th><td data-label="控除率（%）">2.37</td><td data-label="特別な結果の扱い">スプレッド7以上で上乗せ</td></tr><tr><th scope="row">トラント・エ・カラント（黒・赤）</th><td data-label="控除率（%）">1.095</td><td data-label="特別な結果の扱い">31点の引き分けを半分負け</td></tr><tr><th scope="row">バカラ バンカー（5%の手数料込み・8デッキ）</th><td data-label="控除率（%）">1.06</td><td data-label="特別な結果の扱い">―</td></tr><tr><th scope="row">バカラ プレイヤー（8デッキ）</th><td data-label="控除率（%）">1.24</td><td data-label="特別な結果の扱い">―</td></tr><tr><th scope="row">ルーレット 赤黒（ヨーロピアン）</th><td data-label="控除率（%）">2.70</td><td data-label="特別な結果の扱い">0で全部負け</td></tr></tbody></table></div>
+<ul>
+<li>同点（ペア・連続）を引き分けにするしくみは、<a href="/betting/casino-war">カジノウォー</a>や<a href="/betting/trente-et-quarante">トラント・エ・カラント</a>の「同点の扱い」と同じ型です。レッドドッグは、同点が21.1%で、戻ります。</li>
+<li>バカラは<a href="/betting/baccarat">バカラの確率</a>、ルーレットは<a href="/betting/roulette-edge">ルーレットの控除率</a>で数えた値です。</li>
+<li>ゲームごとの控除率は、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>と<a href="/edge/">還元率ランキング</a>で並べて見られます。</li>
+</ul>
+
+<h2 id="h-ses">100ハンド続けたら</h2>
+<p><b>毎回アンテ1で、スプレッド7以上のときだけ上乗せして100ハンド続けると、合計がプラスで終わるのは40.3%です。</b>平均は−2.8ですが、標準偏差が16.0あるので、結果は大きく散らばります。</p>
+<figure class="tiles "><div class="tl"><p class="tn">26.8%</p><p class="tt">1ハンドでプラス</p></div><div class="tl"><p class="tn">40.3%</p><p class="tt">100ハンドでプラス</p></div><div class="tl"><p class="tn">28.3%</p><p class="tt">1,000ハンドでプラス</p></div><figcaption>※アンテ1・6デッキ。各ハンドが独立（毎回新しい山）という前提の厳密な畳み込み</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※毎回アンテ1（6デッキ・スプレッド7以上で上乗せ）で続けたときの合計の損益（アンテの何倍か）。各ハンドは独立（毎回新しい山）という前提の厳密な畳み込み。「5%点」は、そこ以下になる確率が5%の値</caption><thead><tr><th scope="col">ハンド数</th><th scope="col">プラスで終わる確率（%）</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">5%点</th><th scope="col">95%点</th></tr></thead><tbody><tr><th scope="row">1ハンド</th><td data-label="プラスで終わる確率（%）">26.8</td><td data-label="平均">−0.03</td><td data-label="標準偏差">1.60</td><td data-label="5%点">−2</td><td data-label="95%点">2</td></tr><tr><th scope="row">10ハンド</th><td data-label="プラスで終わる確率（%）">38.9</td><td data-label="平均">−0.28</td><td data-label="標準偏差">5.04</td><td data-label="5%点">−7</td><td data-label="95%点">9</td></tr><tr><th scope="row">100ハンド</th><td data-label="プラスで終わる確率（%）">40.3</td><td data-label="平均">−2.8</td><td data-label="標準偏差">16.0</td><td data-label="5%点">−28</td><td data-label="95%点">24</td></tr><tr><th scope="row">1,000ハンド</th><td data-label="プラスで終わる確率（%）">28.3</td><td data-label="平均">−28.0</td><td data-label="標準偏差">50.4</td><td data-label="5%点">−110</td><td data-label="95%点">56</td></tr></tbody></table></div>
+<ul>
+<li>1ハンドでプラスは26.8%、損益ゼロ（引き分け）は21.1%です。</li>
+<li>100ハンドの5%点は−28、95%点は＋24です。平均の−2.8より、ばらつきのほうがずっと大きくなります。</li>
+<li>1,000ハンドでは、平均−28.0に対して標準偏差50.4で、プラスで終わるのは28.3%です。</li>
+<li>連続で負ける確率は<a href="/betting/renpai">連敗確率の計算機</a>、勝ち越す確率は<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>、資金が尽きる確率は<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。</li>
+</ul>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>この記事は、最初の2枚と3枚目の、13種類×13種類×13種類の組合せを、分数で全部数えました。</b>確率は、デッキに残る枚数から、戻さずに配る厳密な値です。</p>
+<ol>
+<li>最初の2枚（順序つき）の確率は、枚数が同じ数字なら（枚数−1）を使って、数えます。</li>
+<li>ペアなら、3枚目が一致する確率で11対1の損益を足します。連続なら引き分けです。</li>
+<li>スプレッドがあるときは、間にある数字の枚数÷残りの枚数で、勝つ確率を出し、上乗せの期待値がプラスなら、上乗せします。</li>
+</ol>
+<figure class="tiles t3"><div class="tl"><p class="tn">13×13×13</p><p class="tt">数字の組合せ（分数で全部）</p></div><div class="tl"><p class="tn">5</p><p class="tt">デッキ数（1・2・4・6・8）</p></div><div class="tl"><p class="tn">40億×5</p><p class="tt">乱数のハンド数</p></div><figcaption>※違いは、いずれも誤差の範囲</figcaption></figure>
+<div class="tablebox fit txt wrap1"><table><caption>※当方の計算と、別実装・乱数・外部の値との照合（2026年12月14日時点）</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">全数（分数）：1・2・4・6・8デッキのアンテあたり控除率</th><td>Wizard of Oddsの5つと一致（小数第3位まで）</td></tr><tr><th scope="row">同：賭けた額あたり</th><td>Wikipedia英語版の5つ（Risk）と一致（小数第3位まで）</td></tr><tr><th scope="row">全数：確率の合計</th><td>各デッキ数で1（分数で完全に一致）</td></tr><tr><th scope="row">乱数：1デッキ・40億ハンド</th><td>平均損益−3.1513%（全数 −3.1554%・差は標準誤差の1.7倍）</td></tr><tr><th scope="row">乱数：2デッキ・40億ハンド</th><td>平均損益−3.0780%（全数 −3.0766%・差は標準誤差の0.6倍）</td></tr><tr><th scope="row">乱数：4デッキ・40億ハンド</th><td>平均損益−2.8816%（全数 −2.8838%・差は標準誤差の0.9倍）</td></tr><tr><th scope="row">乱数：6デッキ・40億ハンド</th><td>平均損益−2.7940%（全数 −2.7978%・差は標準誤差の1.5倍）</td></tr><tr><th scope="row">乱数：8デッキ・40億ハンド</th><td>平均損益−2.7464%（全数 −2.7509%・差は標準誤差の1.8倍）</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>全数と乱数は、どちらも「ペアは3枚目が一致で11対1」という、同じ規則の読みに基づきます。規則の読み違いは、WoOとWikipediaの値との照合でしか防げません。</li>
+<li>各ハンドが独立（毎回新しい山）という前提で、連続で配る山の偏りは入れていません。</li>
+<li>実際の卓の規則（配当の表・ペアの扱い・賭け額の上限）は、確認していません。</li>
+<li>乱数のうち、40億ハンドの差は、すべて標準誤差の1.8倍以内で、全数と一致しています。</li>
+</ul>
+
+<h2 id="h-ref">参考資料</h2>
+<p><b>規則はWoOの記述に合わせ、ほかの2ページで確認しました。</b>数字は、すべて当方の計算です。</p>
+<ul class="src">
+<li>Wizard of Odds「Red Dog」（wizardofodds.com/games/red-dog/）。規則・配当・スプレッド7以上で上乗せ・デッキ数別のハウスエッジを確認しました（2026年12月14日に確認）。</li>
+<li>Wikipedia英語版「Red dog (card game)」。規則と配当表、アンテあたりとRiskの2列のハウスエッジ表を確認しました（2026年12月14日に確認）。</li>
+<li>japan-101.com「レッドドッグとは？」。元返しを含む倍率の表記（6倍・5倍・3倍・2倍・12倍）と、「還元率約97%」の記述を確認しました（2026年12月14日に確認）。</li>
+</ul>
+<ul>
+<li>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。未成年の人は、賭博に誘われても断ってください。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁の説明</a>）。この記事は、特定の卓やサイトを案内するものではありません。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a> https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">控除率はいくらですか？</span><br>6デッキで、アンテ1あたり2.798%です（スプレッド7以上で上乗せした場合の厳密値）。1デッキは3.155%、8デッキは2.751%です。賭けた額（アンテ＋上乗せ）で割ると、6デッキで2.375%です。</li>
+<li><span class="fq">いつ上乗せするのが得ですか？</span><br>スプレッドが7以上のときです。上乗せ1あたりの平均損益は、スプレッド7で＋0.084、スプレッド6で−0.071です（6デッキ）。1〜5デッキでも、境目は同じ7でした。ただし、これは平均の話で、賭けを勧めるものではありません。</li>
+<li><span class="fq">スプレッド1は配当が5対1なのに、上乗せしないのですか？</span><br>スプレッド1で、3枚目が間に入る確率は7.74%しかなく、上乗せ1あたりの平均損益は−0.535です。配当が高くても、確率が低いため、平均ではマイナスになります。</li>
+<li><span class="fq">出典によって、控除率が違うのはなぜですか？</span><br>割る金額が違うからです。Wizard of Oddsはアンテで割り、Wikipedia英語版の「Risk」は、アンテと上乗せの合計で割ります。8デッキなら、2.751%と2.335%で、同じ損失です。</li>
+<li><span class="fq">ペアが出たときは、どうなりますか？</span><br>上乗せはできません。3枚目が同じ数字なら11対1で、それ以外は引き分けです。6デッキで、最初の2枚がペアになる確率は7.40%で、3枚目も一致するのは0.525%です。</li>
+<li><span class="fq">100ハンド続けると、プラスで終われますか？</span><br>毎回アンテ1で、スプレッド7以上のときだけ上乗せすると、100ハンドの合計がプラスで終わるのは40.3%です。平均は−2.8、標準偏差は16.0です。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">2.798%</p><p class="tt">6デッキ・アンテあたり</p></div><div class="tl"><p class="tn">7以上</p><p class="tt">上乗せが得なスプレッド</p></div><div class="tl"><p class="tn">40.3%</p><p class="tt">100ハンドでプラス</p></div><figcaption>※6デッキの全数の値</figcaption></figure>
+<ul>
+<li>控除率は、1デッキで3.155%、6デッキで2.798%、8デッキで2.751%です（アンテあたり）。</li>
+<li>上乗せが平均でプラスになるのは、スプレッド7以上だけです。毎回上乗せすると、21.7%まで悪くなります。</li>
+<li>2.3%台と3.1%台の違いは、アンテで割るか、賭けた額で割るかの違いです。</li>
+<li>100ハンド続けて、プラスで終わるのは40.3%です。</li>
+</ul>
+<p>次の1アクションは、同じ「1回の賭けあたり」で、別のゲームと並べることです。<a href="/betting/trente-et-quarante">トラント・エ・カラント</a>・<a href="/betting/casino-war">カジノウォー</a>・<a href="/betting/baccarat">バカラの確率</a>を、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>で比べられます。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/crazy-4-poker">クレイジー4ポーカーの控除率</a>
+  <a href="/betting/trente-et-quarante">トラント・エ・カラントの控除率</a>
+  <a href="/betting/red-dog">レッドドッグの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-12-14">2026年12月14日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
