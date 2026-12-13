@@ -116,9 +116,9 @@
   }
 
   function render() {
-    var cap = Math.max(1000, Number($('cap').value) || 100000);
-    var bet = Math.max(10, Number($('bet').value) || 1000);
-    var n   = Math.max(1, Number($('n').value) || 100);
+    var cap = Math.min(1e8, Math.max(1000, Number($('cap').value) || 100000));
+    var bet = Math.min(1e7, Math.max(10, Number($('bet').value) || 1000));
+    var n   = Math.min(100000, Math.max(1, Math.floor(Number($('n').value)) || 100));
     var a = byId(gA.value), b = byId(gB.value);
     var ra = calcOne(a, cap, bet, n), rb = calcOne(b, cap, bet, n);
     var worst = Math.max(ra.loss, rb.loss) || 1;
@@ -129,7 +129,7 @@
         '<div class="bar' + cls + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
         '<div class="kv"><span>賭けた総額</span><b>' + yen(r.total) + '</b></div>' +
         '<div class="kv"><span>期待損失</span><b>' + yen(r.loss) + '</b></div>' +
-        '<div class="kv"><span>' + n + '回後の期待残高</span><b>' + yen(r.left) + '</b></div>' +
+        '<div class="kv"><span>' + n + '回後の期待残高</span><b>' + (r.left > 0 ? yen(r.left) : '0円（資金は尽きる見込み）') + '</b></div>' +
         '<div class="kv"><span>資金が半分になる回数（期待値）</span><b>' + r.half.toLocaleString('ja-JP') + '回</b></div>' +
         '<div class="kv"><span>資金が尽きる回数（期待値）</span><b>' + r.zero.toLocaleString('ja-JP') + '回</b></div>';
     }
