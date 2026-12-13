@@ -91,10 +91,13 @@
 
   function fmtMult(m) {
     if (!isFinite(m)) return '—';
-    if (m >= 1e9) return '約 ' + m.toExponential(2) + ' 倍';
+    if (m >= 1e9) {
+      var e = Math.floor(Math.log10(m)), c = m / Math.pow(10, e);
+      return '約 ' + c.toFixed(1) + '×10の' + e + '乗 倍';
+    }
     if (m >= 100) return '約 ' + Math.round(m).toLocaleString('ja-JP') + ' 倍';
     if (m >= 0.01) return '約 ' + m.toFixed(2) + ' 倍';
-    return '約 ' + m.toExponential(2) + ' 倍';
+    return '0.01倍未満';
   }
 
   function run() {
@@ -102,8 +105,12 @@
     var b = parseFloat($('b').value);
     var f = parseFloat($('f').value) / 100;
     var n = parseInt($('n').value, 10);
-    if (!(p > 0 && p < 1) || !(b > 0) || !(f >= 0 && f < 1) || !(n >= 1)) {
-      alert('入力を確認してください（p は0〜100の間、b は0より大きい値、f は0以上100未満、n は1以上）。');
+    var bad = !(p > 0 && p < 1) ? 'p' : !(b > 0) ? 'b' : !(f >= 0 && f < 1) ? 'f' : !(n >= 1) ? 'n' : null;
+    if (bad) {
+      var msg = { p: '勝つ確率は0より大きく100未満で入れてください（例：55）', b: '配当は0より大きい数で入れてください（例：1）', f: '張る比率は0以上100未満で入れてください（例：10）', n: '試行回数は1以上で入れてください（例：100）' }[bad];
+      $('out').hidden = true;                    // 古い結果を残さない（今の入力とずれた数字が見えたままになるのを防ぐ）
+      if (window.fx) { window.fx.shake($(bad)); window.fx.toast(msg, { err: true, long: true }); }
+      $(bad).focus();
       return;
     }
     var q = 1 - p;
@@ -118,11 +125,12 @@
     $('o-fstar').textContent = fstar > 0 ? pct(fstar) + '（資金の割合）' : '0%（賭けないのが最適）';
     $('o-gstar').textContent = fstar > 0 ? gstar.toFixed(5) + ' /回' : '0.00000 /回';
     $('o-gf').textContent = gf.toFixed(5) + ' /回';
-    $('o-fzero').textContent = fz ? pct(fz) : '該当なし（この条件では正の成長域がありません）';
+    $('o-fzero').textContent = fz ? pct(fz) : (edge <= 0 ? 'なし（エッジが0以下）' : 'なし（100%未満では戻りません）');
     $('o-mult').textContent = fmtMult(mult) + '（' + n + '回後）';
 
     var w = fz ? Math.max(0, Math.min(100, (f / fz) * 100)) : (f > 0 ? 100 : 0);
     $('bar1').style.width = w.toFixed(1) + '%';
+    $('bar1').parentNode.className = 'bar' + (gf <= 0 ? ' b2' : '');
 
     var note;
     if (edge <= 0) {

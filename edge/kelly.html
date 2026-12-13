@@ -50,6 +50,7 @@
 .sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
 @media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
 </style>
+<style id="j1604">.out .kv b{white-space:normal;overflow-wrap:anywhere;text-align:right}</style>
 <style id="j936-typo">
 /* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
 h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
@@ -72,6 +73,7 @@ h1,h2,h3,caption,figcaption,th,td,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__
 <b>このページについて</b>：確率と期待値の学習ツールです。
 現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。
 画面の数値はすべてシミュレーション上のものです。賭博の勧誘やオンラインカジノ等への誘導は一切行いません。
+日本国内からオンラインカジノを利用すると賭博罪になります（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html" rel="noopener" target="_blank">警察庁</a>）。のめり込みが心配な方は、公的な相談窓口を<a href="/disclaimer">免責事項</a>にまとめています。
 </div>
 
 <div class="warn">
@@ -145,7 +147,8 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
 <div class="stats"><div class="stat"><div class="v">g(f) = 0</div><div class="l">この比率を越えると、長期では資金が減る</div></div><div class="stat"><div class="v">e^(n·g(f))</div><div class="l">n回後の資金（中央値の目安）。平均値ではない</div></div></div>
 
 <p>勝率と配当を入れると、ケリー比率・そのときの成長率・自分で決めた比率での成長率・
-成長率がちょうどゼロになる比率（ここを越えると長期では減る）を計算します。</p>
+成長率がちょうどゼロになる比率（ここを越えると長期では減る）を計算します。
+配当 b は「儲けが賭け金の何倍か」です。競馬のように「オッズ3.0倍＝賭け金が3倍で戻る」と表示される場合は、<b>オッズ − 1</b>（この例なら 2）を入れてください。</p>
 
 <div class="calc">
   <div class="row">
@@ -154,7 +157,7 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
       <input id="p" type="number" inputmode="decimal" value="55" min="0.1" max="99.9" step="0.1">
     </div>
     <div class="field">
-      <label for="b">勝ったときの配当 b（賭け金の何倍が返るか／1倍＝イーブンマネー）</label>
+      <label for="b">勝ったときの配当 b（儲けが賭け金の何倍か。賭け金そのものは含みません／1＝イーブンマネー）</label>
       <input id="b" type="number" inputmode="decimal" value="1" min="0.01" max="1000" step="0.01">
     </div>
   </div>
@@ -177,7 +180,8 @@ g′(f) ＝ p·b / (1 + b·f) − q / (1 − f) ＝ 0<br>
     <div class="kv"><span>あなたの f での成長率 g(f)</span><b id="o-gf">—</b></div>
     <div class="kv"><span>成長率がゼロになる比率</span><b id="o-fzero">—</b></div>
     <div class="kv"><span>n回後の資金（中央値の目安）</span><b id="o-mult">—</b></div>
-    <div class="bar"><i id="bar1" style="width:0%"></i></div>
+    <div class="bar" role="img" aria-label="あなたの f が、成長率がゼロになる比率のどこにあるか"><i id="bar1" style="width:0%"></i></div>
+    <p class="small" style="margin:0 0 6px">↑ 棒＝あなたの f が「成長率がゼロになる比率」のどこにあるか（右端に届くと長期では増えません。黄色になったら減る側です）</p>
     <p class="small" id="o-note">—</p>
   </div>
 </div>
@@ -344,6 +348,6 @@ document.addEventListener('click',function(e){
 </footer>
 
 </div>
-<script src="/edge/kelly.js" defer></script>
+<script src="/edge/kelly.js?v=j1604" defer></script>
 <script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
 </html>

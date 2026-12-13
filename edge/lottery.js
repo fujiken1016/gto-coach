@@ -88,18 +88,20 @@
 
   function render() {
     var l = LOTS.filter(function (x) { return x.id === sel.value; })[0];
-    var k = Math.max(1, Number($('kuchi').value) || 1);
+    var k = Math.max(1, Math.floor(Number($('kuchi').value)) || 1);
     var price = Math.max(1, Number($('price').value) || 200);
     var perYear = Math.max(1, Number($('peryear').value) || 104);
-    var tries = l.combos / k;             // 1等を1回引くまでの抽せん回数（期待値）
+    var all = k >= l.combos;              // 口数が組合せの数以上＝全部の組合せを1回で買い占める
+    var tries = all ? 1 : l.combos / k;   // 1等を1回引くまでの抽せん回数（期待値）
     var years = tries / perYear;
-    var spend = l.combos * price;         // 口数を増やしても期待支出は変わらない
-    var yearsTxt = years >= 1 ? num(years) + '年' : Math.round(years * 12) + 'か月';
+    var spend = tries * k * price;        // 口数を増やしても期待支出は変わらない（買い占める口数を超えた分だけ増える）
+    var yearsTxt = years >= 1 ? num(years) + '年' : (years * 12 < 1 ? '1か月未満' : Math.round(years * 12) + 'か月');
+    var triesTxt = all ? '1回（全組合せを買える口数）' : num(tries) + '回';
 
     out.innerHTML =
       '<div class="kv"><span>1等の確率（1口）</span><b>1 / ' + num(l.combos) + '</b></div>' +
-      '<div class="kv"><span>1回の抽せんで買う口数</span><b>' + num(k) + '口（' + num(k * l.price) + '円）</b></div>' +
-      '<div class="kv"><span>1等を1回引くまでの抽せん回数</span><b>' + num(tries) + '回</b></div>' +
+      '<div class="kv"><span>1回の抽せんで買う口数</span><b>' + num(k) + '口（' + num(k * price) + '円）</b></div>' +
+      '<div class="kv"><span>1等を1回引くまでの抽せん回数</span><b>' + triesTxt + '</b></div>' +
       '<div class="kv"><span>同（年数に直すと）</span><b>' + yearsTxt + '</b></div>' +
       '<div class="kv"><span>そこまでに買う総額</span><b>' + num(spend) + '円</b></div>' +
       '<div class="kv"><span>買う口数を増やすと</span><b>年数は縮むが総額は変わらない</b></div>';
