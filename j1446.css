@@ -1,0 +1,24 @@
+/* J1446 (2026-12-13) 大手並べ比較の差を直す層（PokerNews／Calculator.net／keisan／東洋経済・375px）
+   差：文章の列が右揃え（行頭がガタガタ）・表の見出しと値の孤立字・カード行のラベルが55%を占有して値が細く折れる */
+table td.tx,table th.tx{text-align:left;white-space:normal;word-break:auto-phrase;text-wrap-style:balance;min-width:11em}
+.tablebox th,.tablebox td{word-break:auto-phrase}
+.tablebox th{text-wrap-style:balance}
+@media(max-width:560px){
+  .bt2 .tablebox.kv tbody td[data-label]::before{flex:0 1 auto;max-width:55%}
+  .bt2 .tablebox.kv tbody td[data-label]{text-wrap-style:balance}
+}
+.out .kv span:first-child{text-wrap-style:balance;word-break:auto-phrase}
+.related a{text-wrap-style:balance;word-break:auto-phrase}
+/* h1：手本は 26px/1.4（keisan・Calculator.net は 26px で h2 22px。うちは 30〜32px で長い題が6行→4行に） */
+@media(max-width:560px){h1{font-size:26px;line-height:1.4;letter-spacing:0}}
+/* J1446-2：横スクロール表の見出し（caption）と「横にスクロールできます」の案内が、表を動かすと一緒に流れて読めなくなる → 左に貼り付ける（sticky） */
+@media(max-width:639px){
+  .tablebox caption{position:sticky;left:0;width:calc(100vw - 30px);max-width:100%;box-sizing:border-box;white-space:normal;word-break:auto-phrase;text-wrap-style:pretty}
+  .tablebox::before{position:sticky;left:0}
+}
+/* フッターのリンク列：折り返すと行末に「｜」だけが残る → 区切り文字（HTML の「｜」）を消し、リンクごとの余白＋中央寄せの折り返しに */
+footer div:has(>a+a):not(#_){display:flex;flex-wrap:wrap;justify-content:center;column-gap:2px}
+footer div:has(>a+a):not(#_)>a{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;box-sizing:border-box}
+/* フッターの文：「本／サイト」のように語の途中で折れない */
+footer div:not(:has(>a+a)){word-break:auto-phrase;text-wrap-style:pretty}
+.tablebox .nw,.tablebox.fit th.nw{white-space:nowrap}

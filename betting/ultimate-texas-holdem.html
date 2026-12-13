@@ -56,6 +56,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 @media(max-width:360px){.tn{font-size:20px}}
 </style>
 <!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
 <style>
 /* /betting/ultimate-texas-holdem 専用（共通の app.css は変更しない） */
 .bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
@@ -139,7 +140,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">ルールと、この記事の数え方</h2>
 <p><b>ウルティメットテキサスホールデムは、ディーラーと1対1で勝負する、テキサスホールデム型のゲームです。</b>賭けられる時期が早いほど、倍率が大きくなります。</p>
-<div class="tablebox fit txt sd"><table><caption>※1回の流れ。降りられるのは、最後（5枚が全部開いたあと）だけ。ディーラーの2枚は、最後に開く</caption><thead><tr><th scope="col">時点</th><th scope="col">できること</th></tr></thead><tbody><tr><th scope="row">①開始前</th><td>アンテとブラインドを同額賭ける</td></tr><tr><th scope="row">②最初の2枚</th><td>自分の2枚が見える。何もしないか、アンテの4倍（3倍の卓もある）を賭ける</td></tr><tr><th scope="row">③フロップ</th><td>場の3枚が開く。②で何もしなかったときだけ、アンテの2倍を賭ける</td></tr><tr><th scope="row">④リバー</th><td>場の5枚が開く。ここまで何もしなかったときだけ、アンテの1倍を賭ける。賭けないと降りて、アンテとブラインドを失う</td></tr></tbody></table></div>
+<div class="tablebox fit txt sd"><table><caption>※1回の流れ。降りられるのは、最後（5枚が全部開いたあと）だけ。ディーラーの2枚は、最後に開く</caption><thead><tr><th scope="col">時点</th><th scope="col" class="tx">できること</th></tr></thead><tbody><tr><th scope="row">①開始前</th><td class="tx">アンテとブラインドを同額賭ける</td></tr><tr><th scope="row">②最初の2枚</th><td class="tx">自分の2枚が見える。何もしないか、アンテの4倍（3倍の卓もある）を賭ける</td></tr><tr><th scope="row">③フロップ</th><td class="tx">場の3枚が開く。②で何もしなかったときだけ、アンテの2倍を賭ける</td></tr><tr><th scope="row">④リバー</th><td class="tx">場の5枚が開く。ここまで何もしなかったときだけ、アンテの1倍を賭ける。賭けないと降りて、アンテとブラインドを失う</td></tr></tbody></table></div>
 <div class="tablebox fit txt sd"><table><caption>※ブラインドの払戻（標準の表）。自分の最終の役（7枚から作る5枚）で決まり、勝ったときだけ払われる。アンテと、上乗せの賭け金（プレイ）は、勝てば1対1</caption><thead><tr><th scope="col">最終の役</th><th scope="col">払戻</th></tr></thead><tbody><tr><th scope="row">ロイヤルフラッシュ</th><td>500対1</td></tr><tr><th scope="row">ストレートフラッシュ</th><td>50対1</td></tr><tr><th scope="row">フォーカード</th><td>10対1</td></tr><tr><th scope="row">フルハウス</th><td>3対1</td></tr><tr><th scope="row">フラッシュ</th><td>3対2</td></tr><tr><th scope="row">ストレート</th><td>1対1</td></tr><tr><th scope="row">それ以外</th><td>引き分け</td></tr></tbody></table></div>
 <div class="tablebox fit cmp nokv"><table style="min-width:0"><caption>※勝ち負けと、ディーラーの資格（ペア以上）による、3つの賭けの扱い。資格がなく、ディーラーが勝ったときも、アンテだけは戻る</caption><thead><tr><th scope="col">結果</th><th scope="col">ブラインド</th><th scope="col">アンテ</th><th scope="col">プレイ</th></tr></thead><tbody><tr><th scope="row">勝ち（資格あり）</th><td>役の払戻</td><td>勝ち</td><td>勝ち</td></tr><tr><th scope="row">勝ち（資格なし）</th><td>役の払戻</td><td>戻る</td><td>勝ち</td></tr><tr><th scope="row">負け（資格あり）</th><td>負け</td><td>負け</td><td>負け</td></tr><tr><th scope="row">負け（資格なし）</th><td>負け</td><td>戻る</td><td>負け</td></tr><tr><th scope="row">引き分け</th><td>戻る</td><td>戻る</td><td>戻る</td></tr></tbody></table></div>
 <ul>
@@ -379,7 +380,7 @@ document.addEventListener('click',function(e){
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>
-    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
   </div>
 </footer>
 

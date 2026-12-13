@@ -92,6 +92,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 .bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
 .bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}</style>
 <!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
 <link rel="stylesheet" href="/betting/gm.css?v=j1434">
 </head>
 <body class="bt2">
@@ -134,7 +135,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-rule">ルールと、この記事の数え方</h2>
 <p><b>ドラゴンタイガーは、ドラゴンとタイガーに1枚ずつ札を配り、高いランクのほうが勝つ、1回で終わるゲームです。</b>賭けるのは、配る前です。</p>
-<div class="tablebox fit txt sd"><table><caption>※この記事で数える賭け。払戻は「1を賭けたときの増え方」で、n対1＝当たればn増え、賭けた1も戻る</caption><thead><tr><th scope="col">賭け</th><th scope="col">払戻と、当たり・引き分け</th></tr></thead><tbody><tr><th scope="row">ドラゴン／タイガー</th><td>1対1。高いランクの側に賭ける。引き分けのときは、賭け金の半分を失う（WoOが計算の前提にする規則）</td></tr><tr><th scope="row">タイ（引き分け）</th><td>8〜11対1（卓による）。2枚のランクが同じ。スートは問わない</td></tr><tr><th scope="row">スーテッドタイ</th><td>50対1。2枚のランクもスートも同じ</td></tr><tr><th scope="row">ビッグ／スモール</th><td>1対1。ドラゴン（またはタイガー）の札が8〜K（ビッグ）またはA〜6（スモール）。7は負け。どちらの札を選んでも、当たる確率は6/13</td></tr></tbody></table></div>
+<div class="tablebox fit txt sd"><table><caption>※この記事で数える賭け。払戻は「1を賭けたときの増え方」で、n対1＝当たればn増え、賭けた1も戻る</caption><thead><tr><th scope="col">賭け</th><th scope="col" class="tx">払戻と、当たり・引き分け</th></tr></thead><tbody><tr><th scope="row">ドラゴン／タイガー</th><td class="tx">1対1。高いランクの側に賭ける。引き分けのときは、賭け金の半分を失う（WoOが計算の前提にする規則）</td></tr><tr><th scope="row">タイ（引き分け）</th><td class="tx">8〜11対1（卓による）。2枚のランクが同じ。スートは問わない</td></tr><tr><th scope="row">スーテッドタイ</th><td class="tx">50対1。2枚のランクもスートも同じ</td></tr><tr><th scope="row">ビッグ／スモール</th><td class="tx">1対1。ドラゴン（またはタイガー）の札が8〜K（ビッグ）またはA〜6（スモール）。7は負け。どちらの札を選んでも、当たる確率は6/13</td></tr></tbody></table></div>
 <ul>
 <li>払戻は卓によって違います。Wizard of Odds（以下WoO）は、タイの払戻を、提供元によって8対1・10対1・11対1と書いています（2026年12月3日に確認）。</li>
 <li>引き分けのときの、ドラゴン・タイガーの賭けの扱いも、卓で違うことがあります。WoOは、半分を失う前提で3.73%を出しています。この記事も、まずこの規則で数えます。</li>
@@ -241,7 +242,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-how">数え方と確かめ方</h2>
 <p><b>この記事は、8組416枚・1回に2枚を配る、1対1の勝負として数えています。</b>4つの方法で、同じ数字を出しました。</p>
-<div class="tablebox fit txt sd"><table><caption>※4つの方法の、8組・引き分け（31/415）についての結果</caption><thead><tr><th scope="col">方法</th><th scope="col">内容と、引き分けの割合</th></tr></thead><tbody><tr><th scope="row">A：個数から</th><td>残り枚数のランク別の個数で、分数のまま厳密に。31/415</td></tr><tr><th scope="row">B：総当たり</th><td>札を1枚ずつ作り、順序つきの全172,640通りを数える。1・2・4・6・8組すべて、Aと分数で一致。12,896/172,640</td></tr><tr><th scope="row">C：乱数（C言語）</th><td>8組を400万回切り、8.32億ハンドを配る。7.469%</td></tr><tr><th scope="row">D：別実装（Python）</th><td>切り方も数え方も別。2万山・416万ハンド。7.47%</td></tr></tbody></table></div>
+<div class="tablebox fit txt sd"><table><caption>※4つの方法の、8組・引き分け（31/415）についての結果</caption><thead><tr><th scope="col">方法</th><th scope="col" class="tx">内容と、引き分けの割合</th></tr></thead><tbody><tr><th scope="row">A：個数から</th><td class="tx">残り枚数のランク別の個数で、分数のまま厳密に。31/415</td></tr><tr><th scope="row">B：総当たり</th><td class="tx">札を1枚ずつ作り、順序つきの全172,640通りを数える。1・2・4・6・8組すべて、Aと分数で一致。12,896/172,640</td></tr><tr><th scope="row">C：乱数（C言語）</th><td class="tx">8組を400万回切り、8.32億ハンドを配る。7.469%</td></tr><tr><th scope="row">D：別実装（Python）</th><td class="tx">切り方も数え方も別。2万山・416万ハンド。7.47%</td></tr></tbody></table></div>
 <ol>
 <li>方法Aと方法Bは、1・2・4・6・8組のすべてで、引き分け・スーテッド・勝ちの割合が、分数のまま一致しました。</li>
 <li>乱数は、8組を400万回切り、引き分けは7.469%（厳密値7.470%）でした。標準誤差の0.5倍以内です。ドラゴンの勝ちも0.5倍以内でした。</li>
@@ -354,7 +355,7 @@ document.addEventListener('click',function(e){
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>
-    <a href="/privacy">プライバシーポリシー</a>｜<a href="/disclaimer">免責事項</a>｜<a href="/about">運営者情報</a>｜<a href="/contact">お問い合わせ</a>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
   </div>
 </footer>
 
