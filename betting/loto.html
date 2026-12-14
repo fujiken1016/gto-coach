@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>ロト6・ロト7・ミニロトの当せん確率｜1等は610万分の1・1,030万分の1・17万分の1</title>
+<meta name="description" content="ロト6・ロト7・ミニロトの当せん確率を、全組合せを数えて求めました。1等はそれぞれ6,096,454分の1・10,295,472分の1・169,911分の1。等級別の確率、何回買うと当たるか、連番・奇数偶数の偏りも。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/loto">
+<meta property="og:title" content="ロト6・ロト7・ミニロトの当せん確率｜1等は610万分の1・1,030万分の1・17万分の1">
+<meta property="og:image" content="https://shoubu-lab.com/og_loto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_loto.jpg">
+<meta property="og:description" content="ロト6・ロト7・ミニロトの当せん確率を、全組合せを数えて求めました。1等はそれぞれ6,096,454分の1・10,295,472分の1・169,911分の1。等級別の確率、何回買うと当たるか、連番・奇数偶数の偏りも。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/loto">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ロト6・ロト7・ミニロトの当せん確率｜1等は610万分の1・1,030万分の1・17万分の1","description":"ロト6・ロト7・ミニロトの当せん確率を、全組合せを数えて求めました。1等はそれぞれ6,096,454分の1・10,295,472分の1・169,911分の1。等級別の確率、何回買うと当たるか、連番・奇数偶数の偏りも。","mainEntityOfPage":"https://shoubu-lab.com/betting/loto","inLanguage":"ja","datePublished":"2026-12-15T05:00:00+09:00","dateModified":"2026-12-15T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ロトの当せん確率","item":"https://shoubu-lab.com/betting/loto"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
+<link rel="stylesheet" href="/betting/gm.css?v=j1434">
+<style>
+/* /betting/loto 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.wrap1 th[scope=row],.bt2 .tablebox.wrap1 th[scope=col]{white-space:normal;min-width:0;vertical-align:middle}.bt2 .tablebox.wrap1 td{white-space:normal}.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}.bt2 .tablebox.gr table{min-width:0;width:100%;table-layout:fixed}.bt2 .tablebox.gr th,.bt2 .tablebox.gr td{padding:0;text-align:center;font-size:14px;line-height:1.2;height:36px;white-space:nowrap}.bt2 .tablebox.gr th[scope=row]{width:2.6em;min-width:0;font-size:14px;text-align:center}.bt2 .tablebox.gr thead th{height:34px}.bt2 .tablebox.gr::before{display:none}.bt2 .tablebox.gr td.a3{background:color-mix(in srgb,var(--mint) 34%,transparent);color:#fff;font-weight:700}.bt2 .tablebox.gr td.a1{background:color-mix(in srgb,var(--gold) 26%,transparent);color:#fff}.bt2 .tablebox.gr td.a0{background:rgba(255,255,255,.05);color:var(--sub)}.bt2 .tablebox.gr td.mx{opacity:.62;font-style:italic}.bt2 .gkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;font-size:14px;line-height:1.6}.bt2 .gkey span{display:inline-flex;align-items:center;gap:6px}.bt2 .gkey i{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-style:normal;font-size:14px}.bt2 .tablebox.rn td,.bt2 .tablebox.rn th[scope=col]:not(:first-child){text-align:right}.bt2 .tablebox.rn td{white-space:nowrap}.bt2 .tablebox.rn th[scope=row]{min-width:0;width:2.6em;text-align:center}.bt2 .tablebox.rn th,.bt2 .tablebox.rn td{padding-left:8px;padding-right:8px}.bt2 .tablebox.rn th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.n2 td:nth-child(2),.bt2 .tablebox.n2 th[scope=col]:nth-child(2){text-align:right}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ロトの当せん確率</div>
+<h1>ロト6・ロト7・ミニロトの当せん確率：何かが当たるのは2.7%・3.8%・2.0%</h1>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-15">2026年12月15日</time></dd></div><div><dt>検証方法</dt><dd>全数（C言語で全組合せを列挙）＋別実装（組合せの式）＋乱数・Wikipedia3ページの記述と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<figure class="eye"><img src="/betting/img/lottery-1024.webp" srcset="/betting/img/lottery-640.webp 640w, /betting/img/lottery-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="色つきの丸い玉が散らばる、無地の背景のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>ロト6の1等は6,096,454分の1、ロト7は10,295,472分の1、ミニロトは169,911分の1です。</b>全組合せを数えて確かめました。</p>
+<p>1等以外も含めて、何かが当たる確率は、ロト6が2.72%、ロト7が3.83%、ミニロトが1.99%です。</p>
+<p>数字の選び方で、当たりやすさは変わりません。連番を含む組合せは、ロト6の過半数（54.7%）ですが、これは組合せの数が多いだけです。</p>
+<figure class="tiles "><div class="tl"><p class="tn">610万分の1</p><p class="tt">ロト6の1等</p></div><div class="tl"><p class="tn">1,030万分の1</p><p class="tt">ロト7の1等</p></div><div class="tl"><p class="tn">17万分の1</p><p class="tt">ミニロトの1等</p></div><figcaption>※全数の値（6,096,454・10,295,472・169,911）</figcaption></figure>
+</div>
+
+<nav class="toc" aria-label="目次"><p class="tocT">目次</p><ol>
+<li><a href="#h-rule">3つのくじの決まり</a></li>
+<li><a href="#h-tier">等級ごとの当せん確率</a></li>
+<li><a href="#h-any">何かが当たる確率と、買う回数</a></li>
+<li><a href="#h-bias">数字の選び方で確率は変わるか</a></li>
+<li><a href="#h-all">全組合せを買うと</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-ref">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></nav>
+
+
+<h2 id="h-rule">3つのくじの決まり</h2>
+<p><b>ロト6・ロト7・ミニロトは、数字を選ぶ宝くじです。</b>本数字のほかに、等級を決めるボーナス数字があります。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※くじごとの決まり。1口の価格は、Wikipediaの各ページの記載（2026年12月15日確認）</caption><thead><tr><th scope="col">くじ</th><th scope="col">選ぶ数</th><th scope="col">本数字</th><th scope="col">ボーナス</th><th scope="col">1口</th><th scope="col">全組合せ</th></tr></thead><tbody><tr><th scope="row">ロト6</th><td data-label="選ぶ数">1〜43</td><td data-label="本数字">6個</td><td data-label="ボーナス">1個</td><td data-label="1口">200円</td><td data-label="全組合せ">6,096,454</td></tr><tr><th scope="row">ロト7</th><td data-label="選ぶ数">1〜37</td><td data-label="本数字">7個</td><td data-label="ボーナス">2個</td><td data-label="1口">300円</td><td data-label="全組合せ">10,295,472</td></tr><tr><th scope="row">ミニロト</th><td data-label="選ぶ数">1〜31</td><td data-label="本数字">5個</td><td data-label="ボーナス">1個</td><td data-label="1口">200円</td><td data-label="全組合せ">169,911</td></tr></tbody></table></div>
+<ul>
+<li>1等は、本数字がすべて一致したときです。ボーナス数字は関係しません。</li>
+<li>確率は、選んだ数字が当せん数字と何個合うかで決まります。選んだ数字のうち、どの数字が一致しても同じです。</li>
+<li>この記事の数字は、1口あたりの確率です。賞金額の予想は扱いません。</li>
+</ul>
+
+<h2 id="h-tier">等級ごとの当せん確率</h2>
+<p><b>等級が1つ下がるごとに、当たる確率は6〜46倍になります。</b>最下位の等級でも、ロト6の5等は39回に1回ほどです。</p>
+<h3>ロト6</h3>
+<div class="tablebox fit txt wrap1"><table style="min-width:0"><caption>※ロト6。本数字の欄は、一致した個数。「＋ボーナス」は、ボーナス数字も1個一致したとき。組合せ数は、全6,096,454通りのうちの数</caption><thead><tr><th scope="col">等級</th><th scope="col">本数字</th><th scope="col">組合せ数</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">1等</th><td>6個（全部）</td><td>1</td><td>0.0000164%</td></tr><tr><th scope="row">2等</th><td>5個＋ボーナス</td><td>6</td><td>0.0000984%</td></tr><tr><th scope="row">3等</th><td>5個一致</td><td>216</td><td>0.0035430%</td></tr><tr><th scope="row">4等</th><td>4個一致</td><td>9,990</td><td>0.1639%</td></tr><tr><th scope="row">5等</th><td>3個一致</td><td>155,400</td><td>2.5490%</td></tr></tbody></table></div>
+<h3>ロト7</h3>
+<div class="tablebox fit txt wrap1"><table style="min-width:0"><caption>※ロト7。本数字の欄は、一致した個数。「＋ボーナス」は、ボーナス数字も1個以上一致したとき。組合せ数は、全10,295,472通りのうちの数</caption><thead><tr><th scope="col">等級</th><th scope="col">本数字</th><th scope="col">組合せ数</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">1等</th><td>7個（全部）</td><td>1</td><td>0.0000097%</td></tr><tr><th scope="row">2等</th><td>6個＋ボーナス</td><td>14</td><td>0.0001360%</td></tr><tr><th scope="row">3等</th><td>6個一致</td><td>196</td><td>0.0019037%</td></tr><tr><th scope="row">4等</th><td>5個一致</td><td>9,135</td><td>0.0887%</td></tr><tr><th scope="row">5等</th><td>4個一致</td><td>142,100</td><td>1.3802%</td></tr><tr><th scope="row">6等</th><td>3個＋ボーナス</td><td>242,550</td><td>2.3559%</td></tr></tbody></table></div>
+<h3>ミニロト</h3>
+<div class="tablebox fit txt wrap1"><table style="min-width:0"><caption>※ミニロト。本数字の欄は、一致した個数。「＋ボーナス」は、ボーナス数字も1個一致したとき。組合せ数は、全169,911通りのうちの数</caption><thead><tr><th scope="col">等級</th><th scope="col">本数字</th><th scope="col">組合せ数</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">1等</th><td>5個（全部）</td><td>1</td><td>0.0005885%</td></tr><tr><th scope="row">2等</th><td>4個＋ボーナス</td><td>5</td><td>0.0029427%</td></tr><tr><th scope="row">3等</th><td>4個一致</td><td>125</td><td>0.0736%</td></tr><tr><th scope="row">4等</th><td>3個一致</td><td>3,250</td><td>1.9128%</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">ロト6：最下位等</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:84.97%"></i></span><span class="bv2">2.55%</span></div></div><div class="bg2"><p class="bn2">ロト7：最下位等</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:78.53%"></i></span><span class="bv2">2.36%</span></div></div><div class="bg2"><p class="bn2">ミニロト：最下位等</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:63.76%"></i></span><span class="bv2">1.91%</span></div></div><figcaption>※最下位の等級に当たる確率。棒の長さは3%を100として表示</figcaption></figure>
+<p>最下位の等級は、ロト6の5等が2.55%、ロト7の6等が2.36%、ミニロトの4等が1.91%です。1等と最下位等の確率の差は、ミニロトで3,250倍、ロト6で155,400倍、ロト7で242,550倍です。</p>
+
+<h2 id="h-any">何かが当たる確率と、買う回数</h2>
+<p><b>どれかの等級に当たる確率は、ロト6が2.72%、ロト7が3.83%、ミニロトが1.99%です。</b>1回買って当たるのは、およそ37回・26回・50回に1回です。</p>
+<figure class="tiles neu"><div class="tl"><p class="tn">2.72%</p><p class="tt">ロト6：何かに当たる</p></div><div class="tl"><p class="tn">3.83%</p><p class="tt">ロト7：何かに当たる</p></div><div class="tl"><p class="tn">1.99%</p><p class="tt">ミニロト：何かに当たる</p></div><figcaption>※全数の値。1口あたり</figcaption></figure>
+<p>1等だけに絞ると、何回買えば当たるかは、次のとおりです。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※同じくじを、毎回1口ずつn回買ったとき、1等に1回以上当たる確率（毎回独立として計算）</caption><thead><tr><th scope="col">購入回数</th><th scope="col">ロト6</th><th scope="col">ロト7</th><th scope="col">ミニロト</th></tr></thead><tbody><tr><th scope="row">1回</th><td data-label="ロト6">0.00002%</td><td data-label="ロト7">0.00001%</td><td data-label="ミニロト">0.00059%</td></tr><tr><th scope="row">100回</th><td data-label="ロト6">0.00164%</td><td data-label="ロト7">0.00097%</td><td data-label="ミニロト">0.05884%</td></tr><tr><th scope="row">1,000回</th><td data-label="ロト6">0.01640%</td><td data-label="ロト7">0.00971%</td><td data-label="ミニロト">0.587%</td></tr><tr><th scope="row">10,000回</th><td data-label="ロト6">0.164%</td><td data-label="ロト7">0.09708%</td><td data-label="ミニロト">5.716%</td></tr><tr><th scope="row">100,000回</th><td data-label="ロト6">1.627%</td><td data-label="ロト7">0.967%</td><td data-label="ミニロト">44.49%</td></tr></tbody></table></div>
+<ul>
+<li>ロト6を1,000回買っても、1等に当たる確率は0.01640%です。</li>
+<li>1等に当たる確率が50%になるのは、ロト6でおよそ4,225,740回、ロト7で7,136,277回、ミニロトで117,773回買ったときです。</li>
+<li>前回の抽せんの結果は、次の抽せんの確率に影響しません。毎回、同じ確率で抽せんされます。</li>
+</ul>
+
+<h2 id="h-bias">数字の選び方で確率は変わるか</h2>
+<p><b>どの組合せも、1等に当たる確率は同じです。</b>1・2・3・4・5・6も、ばらばらに選んだ6個も、6,096,454分の1です。</p>
+<p>よく言われる偏りも、全組合せを数えると、次のようになります。</p>
+<figure class="tiles neu"><div class="tl"><p class="tn">54.7%</p><p class="tt">ロト6：連番を含む組合せ</p></div><div class="tl"><p class="tn">74.5%</p><p class="tt">ロト7：連番を含む組合せ</p></div><div class="tl"><p class="tn">12.1%</p><p class="tt">ロト6：全部が31以下</p></div><figcaption>※全組合せに占める割合。連番は、隣り合う数字が1組でもあること</figcaption></figure>
+<ul>
+<li>連番を含む組合せは、ロト6で半分以上です。連番は「珍しい」手ではありません。</li>
+<li>全部が31以下の組合せは、ロト6で12.1%、ロト7で25.5%です。誕生日の数字だけで選ぶと、この範囲に入ります。</li>
+<li>どちらも、組合せの数の割合です。当たりやすさとは別の話です。</li>
+</ul>
+<div class="tablebox fit cmp kv"><table><caption>※当せん数字に含まれる奇数の個数の確率。全組合せを数えた値</caption><thead><tr><th scope="col">奇数の個数</th><th scope="col">ロト6</th><th scope="col">ロト7</th></tr></thead><tbody><tr><th scope="row">0個</th><td data-label="ロト6">0.89%</td><td data-label="ロト7">0.31%</td></tr><tr><th scope="row">1個</th><td data-label="ロト6">7.34%</td><td data-label="ロト7">3.43%</td></tr><tr><th scope="row">2個</th><td data-label="ロト6">22.68%</td><td data-label="ロト7">14.23%</td></tr><tr><th scope="row">3個</th><td data-label="ロト6">33.60%</td><td data-label="ロト7">28.80%</td></tr><tr><th scope="row">4個</th><td data-label="ロト6">25.20%</td><td data-label="ロト7">30.72%</td></tr><tr><th scope="row">5個</th><td data-label="ロト6">9.07%</td><td data-label="ロト7">17.28%</td></tr><tr><th scope="row">6個</th><td data-label="ロト6">1.22%</td><td data-label="ロト7">4.74%</td></tr><tr><th scope="row">7個</th><td data-label="ロト6">―</td><td data-label="ロト7">0.49%</td></tr></tbody></table></div>
+<p>奇数と偶数の個数が、3対3に近い組合せが多いのは、その組合せの数が多いからです。1つ1つの組合せの確率は、どれも変わりません。</p>
+<p>ロト6の本数字6個の合計も、真ん中あたりに集まります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">89以下</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:23.21%"></i></span><span class="bv2">7.0%</span></div></div><div class="bg2"><p class="bn2">90〜109</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:50.14%"></i></span><span class="bv2">15.0%</span></div></div><div class="bg2"><p class="bn2">110〜129</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:81.98%"></i></span><span class="bv2">24.6%</span></div></div><div class="bg2"><p class="bn2">130〜149</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:86.51%"></i></span><span class="bv2">26.0%</span></div></div><div class="bg2"><p class="bn2">150〜169</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:59.17%"></i></span><span class="bv2">17.8%</span></div></div><div class="bg2"><p class="bn2">170〜189</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:25.37%"></i></span><span class="bv2">7.6%</span></div></div><div class="bg2"><p class="bn2">190以上</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:6.95%"></i></span><span class="bv2">2.1%</span></div></div><figcaption>※ロト6の全組合せのうち、本数字6個の合計がその範囲に入る割合。棒の長さは30%を100として表示</figcaption></figure>
+<p>合計の平均は132で、最小は21（1〜6）、最大は243（38〜43）です。110〜154に入る組合せは56.0%です。端の合計が出にくいのも、組合せの数が少ないからです。</p>
+
+<h2 id="h-all">全組合せを買うと</h2>
+<p><b>全組合せを1口ずつ買うと、ロト6で12億1,929万円、ロト7で30億8,864万円かかります。</b>1等は必ず含まれますが、賞金額との比較は、別の話です。</p>
+<figure class="tiles neu"><div class="tl"><p class="tn">12.19億円</p><p class="tt">ロト6の全組合せ</p></div><div class="tl"><p class="tn">30.89億円</p><p class="tt">ロト7の全組合せ</p></div><div class="tl"><p class="tn">3,398万円</p><p class="tt">ミニロトの全組合せ</p></div><figcaption>※組合せ数×1口の価格。ロト6・ミニロトは200円、ロト7は300円</figcaption></figure>
+<p>ロト6の1等は、Wikipediaによると、2億円（キャリーオーバーがあるときは最大6億円）です。全組合せの購入額は、この約2倍から6倍です。実際には、1等のほかにも、等級ごとに賞金が分配されます。この記事では、賞金の計算には立ち入りません。</p>
+<p>ほかのゲームの、購入額に対する戻りの割合は、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>で比べられます。</p>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>全数は、選べるすべての組合せを1つずつ列挙して、等級に分けました。</b>当せん数字を固定し、すべての組合せがどの等級に入るかを数えています。</p>
+<ol>
+<li>1〜Nの数字から、K個を選ぶすべての組合せを、小さい順に列挙します。</li>
+<li>本数字と一致する個数、ボーナス数字と一致する個数を数え、等級に分けます。</li>
+<li>同時に、連番の有無・奇数の個数・合計・31以下かどうかを数えます。</li>
+</ol>
+<figure class="tiles t3"><div class="tl"><p class="tn">6,096,454</p><p class="tt">ロト6の全組合せ</p></div><div class="tl"><p class="tn">10,295,472</p><p class="tt">ロト7の全組合せ</p></div><div class="tl"><p class="tn">169,911</p><p class="tt">ミニロトの全組合せ</p></div><figcaption>※すべて、全数と組合せの式が一致</figcaption></figure>
+<div class="tablebox fit txt wrap1"><table><caption>※当方の計算と、別実装・乱数・外部の値との照合（2026年12月15日時点）</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">全数：C言語で全組合せを列挙</th><td>6,096,454・10,295,472・169,911通りを1つずつ数え、等級ごとの組合せ数を求めた</td></tr><tr><th scope="row">別実装：組合せの式（math.comb）</th><td>等級別の組合せ数・連番・奇数の個数・31以下が、全数と一致</td></tr><tr><th scope="row">外部：Wikipedia（ロト6・ロト7・ミニロト）</th><td>1等〜最下位等の確率の分子（6/216/9,990/155,400、14/196/9,135/142,100/242,550、169,911が分母）と一致</td></tr><tr><th scope="row">乱数：各300万回の抽せん</th><td>連番を含む確率はロト6・ロト7・ミニロトで、全数との差が0.1ポイント以内。31以下のみの確率も同様</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>みずほ銀行の公式ページは、自動取得ができず（アクセス拒否）、この記事の確認には使っていません。決まりは、Wikipediaの記載で確認しています。</li>
+<li>賞金額・配分・キャリーオーバー・還元率は、扱っていません。</li>
+<li>2026年12月15日時点の決まりです。決まりが変わった場合は、公式の案内を確認してください。</li>
+<li>1口の中に複数の組合せを含む買い方（クイックピックの重複など）は、考えていません。</li>
+</ul>
+
+<h2 id="h-ref">参考資料</h2>
+<p><b>決まりと確率の分子は、3つのページで確認しました。</b>連番・合計などの数字は、すべて当方の計算です。</p>
+<ul class="src">
+<li>Wikipedia「ロト6」（ja.wikipedia.org/wiki/ロト6）。等級の条件、確率の分子、1口200円を確認しました（2026年12月15日に確認）。</li>
+<li>Wikipedia「ロト7」（ja.wikipedia.org/wiki/ロト7）。ボーナス数字2個、等級の条件、確率の分子、1口300円を確認しました（2026年12月15日に確認）。</li>
+<li>Wikipedia「ミニロト」（ja.wikipedia.org/wiki/ミニロト）。等級の条件、確率の分母、1口200円を確認しました（2026年12月15日に確認）。</li>
+</ul>
+<ul>
+<li>宝くじは、20歳以上の人が買う決まりです。賭け事で無理をしないでください。日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/gambling/index.html">警察庁</a>）。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">ロト6の1等が当たる確率は？</span><br>6,096,454分の1です。43個の数字から6個を選ぶ組合せの数の逆数で、約610万分の1にあたります。</li>
+<li><span class="fq">ロト7とミニロトの1等は？</span><br>ロト7は10,295,472分の1、ミニロトは169,911分の1です。ロト7は37個から7個、ミニロトは31個から5個を選びます。</li>
+<li><span class="fq">どれかの等級に当たる確率は？</span><br>ロト6が2.72%、ロト7が3.83%、ミニロトが1.99%です。</li>
+<li><span class="fq">連番や1・2・3・4・5・6は当たりにくい？</span><br>いいえ。どの組合せも、1等の確率は同じです。連番を含む組合せは、ロト6の半分以上を占めます。</li>
+<li><span class="fq">前回の当せん数字は、次に出にくい？</span><br>関係ありません。抽せんは毎回独立で、前の結果は次の確率に影響しません。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">610万分の1</p><p class="tt">ロト6の1等</p></div><div class="tl"><p class="tn">1,030万分の1</p><p class="tt">ロト7の1等</p></div><div class="tl"><p class="tn">17万分の1</p><p class="tt">ミニロトの1等</p></div><figcaption>※全数の値</figcaption></figure>
+<ul>
+<li>1等の確率は、全組合せの数の逆数です。ロト6は6,096,454分の1、ロト7は10,295,472分の1、ミニロトは169,911分の1です。</li>
+<li>どれかの等級に当たるのは、ロト6が2.7%、ロト7が3.8%、ミニロトが2.0%です。</li>
+<li>どの組合せも、当たる確率は同じです。連番や奇数・偶数の偏りは、組合せの数の違いにすぎません。</li>
+<li>前回の結果は、次の抽せんの確率に影響しません。</li>
+</ul>
+<p>次の1アクションは、同じ見方でほかの確率を並べることです。<a href="/betting/keno">キノ</a>の当たる確率、<a href="/betting/renpai">連敗確率の計算</a>、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>を、あわせて読めます。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/crazy-4-poker">クレイジー4ポーカーの控除率</a>
+  <a href="/betting/trente-et-quarante">トラント・エ・カラントの控除率</a>
+  <a href="/betting/red-dog">レッドドッグの控除率</a>
+  <a href="/betting/andar-bahar">アンダルバハールの控除率</a>
+  <a href="/betting/teen-patti">ティーンパッティの役の確率</a>
+  <a href="/betting/chinchiro">チンチロの役の確率と親子の期待値</a>
+  <a href="/betting/loto">ロト6・ロト7・ミニロトの当せん確率</a>
+  <a href="/betting/chinchiro">チンチロの役の確率と親子の期待値</a>
+  <a href="/betting/loto">ロト6・ロト7・ミニロトの当せん確率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-11-12">2026年11月12日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
