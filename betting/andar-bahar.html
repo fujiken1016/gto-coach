@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>アンダルバハールの控除率2.15%と3.00%｜先に配る側の勝率51.5%を全数で検証</title>
+<meta name="description" content="アンダルバハールを全数（分数）で厳密に数えました。先に配る側の勝率は429/833（51.50%）。標準の配当ではアンダル2.149%・バハール3.001%。何枚目で決まるか、枚数当てサイドベットの公平な配当、100回後の結果も。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/andar-bahar">
+<meta property="og:title" content="アンダルバハールの控除率2.15%と3.00%｜先に配る側の勝率51.5%を全数で検証">
+<meta property="og:image" content="https://shoubu-lab.com/og_andar_bahar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_andar_bahar.jpg">
+<meta property="og:description" content="アンダルバハールを全数（分数）で厳密に数えました。先に配る側の勝率は429/833（51.50%）。標準の配当ではアンダル2.149%・バハール3.001%。何枚目で決まるか、枚数当てサイドベットの公平な配当、100回後の結果も。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/andar-bahar">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"アンダルバハールの控除率2.15%と3.00%｜先に配る側の勝率51.5%を全数で検証","description":"アンダルバハールを全数（分数）で厳密に数えました。先に配る側の勝率は429/833（51.50%）。標準の配当ではアンダル2.149%・バハール3.001%。何枚目で決まるか、枚数当てサイドベットの公平な配当、100回後の結果も。","mainEntityOfPage":"https://shoubu-lab.com/betting/andar-bahar","inLanguage":"ja","datePublished":"2026-12-14T05:00:00+09:00","dateModified":"2026-12-14T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"アンダルバハールの控除率","item":"https://shoubu-lab.com/betting/andar-bahar"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
+<link rel="stylesheet" href="/betting/gm.css?v=j1434">
+<style>
+/* /betting/andar-bahar 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.wrap1 th[scope=row],.bt2 .tablebox.wrap1 th[scope=col]{white-space:normal;min-width:0;vertical-align:middle}.bt2 .tablebox.wrap1 td{white-space:normal}.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}.bt2 .tablebox.gr table{min-width:0;width:100%;table-layout:fixed}.bt2 .tablebox.gr th,.bt2 .tablebox.gr td{padding:0;text-align:center;font-size:14px;line-height:1.2;height:36px;white-space:nowrap}.bt2 .tablebox.gr th[scope=row]{width:2.6em;min-width:0;font-size:14px;text-align:center}.bt2 .tablebox.gr thead th{height:34px}.bt2 .tablebox.gr::before{display:none}.bt2 .tablebox.gr td.a3{background:color-mix(in srgb,var(--mint) 34%,transparent);color:#fff;font-weight:700}.bt2 .tablebox.gr td.a1{background:color-mix(in srgb,var(--gold) 26%,transparent);color:#fff}.bt2 .tablebox.gr td.a0{background:rgba(255,255,255,.05);color:var(--sub)}.bt2 .tablebox.gr td.mx{opacity:.62;font-style:italic}.bt2 .gkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;font-size:14px;line-height:1.6}.bt2 .gkey span{display:inline-flex;align-items:center;gap:6px}.bt2 .gkey i{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-style:normal;font-size:14px}.bt2 .tablebox.rn td,.bt2 .tablebox.rn th[scope=col]:not(:first-child){text-align:right}.bt2 .tablebox.rn td{white-space:nowrap}.bt2 .tablebox.rn th[scope=row]{min-width:0;width:2.6em;text-align:center}.bt2 .tablebox.rn th,.bt2 .tablebox.rn td{padding-left:8px;padding-right:8px}.bt2 .tablebox.rn th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.n2 td:nth-child(2),.bt2 .tablebox.n2 th[scope=col]:nth-child(2){text-align:right}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ アンダルバハールの控除率</div>
+<h1>アンダルバハールの控除率はアンダル2.15%・バハール3.00%</h1>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-14">2026年12月14日</time></dd></div><div><dt>検証方法</dt><dd>全数（分数）＋別実装＋実カード乱数80億ラウンド・外部2ページの値と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<figure class="eye"><img src="/betting/img/rd-1024.webp" srcset="/betting/img/rd-640.webp 640w, /betting/img/rd-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（暗い緑のフェルトの卓に積まれた、無地の赤いチップの束）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>アンダルバハールで、先に配る側（アンダル）が勝つ確率は、ちょうど429/833（51.50%）です。</b>あとの側（バハール）は48.50%で、差は3.00ポイントです。</p>
+<p>標準の配当（アンダル0.9倍・バハール1倍）だと、控除率はアンダルが2.149%、バハールが3.001%です。先に配る側が有利なぶん、配当を下げて釣り合わせています。</p>
+<p>決着までの枚数は、平均でちょうど13枚、半分のラウンドは11枚目までに終わります。1枚目でいきなり決まるのは、17回に1回です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">51.50%</p><p class="tt">先に配る側（アンダル）の勝率</p></div><div class="tl"><p class="tn">2.149%</p><p class="tt">アンダル0.9倍の控除率</p></div><div class="tl"><p class="tn">3.001%</p><p class="tt">バハール1倍の控除率</p></div><figcaption>※全数（分数）の値。配当はサービスごとに違う</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（11項目）</summary><ol>
+<li><a href="#h-rule">ルールと、この記事の数え方</a></li>
+<li><a href="#h-win">先に配る側が51.5%になる理由</a></li>
+<li><a href="#h-edge">配当しだいで控除率はどう変わるか</a></li>
+<li><a href="#h-len">何枚目で決まるか</a></li>
+<li><a href="#h-side">枚数当てのサイドベットの公平な配当</a></li>
+<li><a href="#h-ses">100回続けたら</a></li>
+<li><a href="#h-run">同じ側が続くのはどのくらいあるか</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-ref">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">ルールと、この記事の数え方</h2>
+<p><b>アンダルバハールは、場札と同じ数字のカードが、アンダルとバハールのどちらに先に配られるかを当てるゲームです。</b>インド発祥のカードゲームで、ライブカジノにも入っています。</p>
+<div class="tablebox fit txt wrap1"><table><caption>※Wizard of Odds・onlinegamblers.org・日本語解説の記述に共通する部分。配当と、どちらの側に先に配るかは、ゲームごとに違う</caption><thead><tr><th scope="col">場面</th><th scope="col">起きること</th></tr></thead><tbody><tr><th scope="row">1枚目（場札）</th><td>ディーラーが1枚だけ表向きにする（ジョーカーカードと呼ぶ）。その数字が「当たり」になる</td></tr><tr><th scope="row">配り方</th><td>残りの札を、アンダルとバハールに1枚ずつ交互に配る（先に配るのはアンダル）</td></tr><tr><th scope="row">勝ち負け</th><td>場札と同じ数字が先に出た側の勝ち。スートは関係ない</td></tr><tr><th scope="row">賭け</th><td>アンダルかバハールのどちらかに賭ける。ほかに、何枚目で決まるかを当てるサイドベットがある</td></tr></tbody></table></div>
+<figure class="tiles t3"><div class="tl"><p class="tn">52枚</p><p class="tt">1デッキ（ジョーカーなし）</p></div><div class="tl"><p class="tn">3枚</p><p class="tt">場札と同じ数字の、残りの枚数</p></div><div class="tl"><p class="tn">51枚</p><p class="tt">配る対象（場札を除く）</p></div><figcaption>※当たりの数字は、場札を引いた時点で決まる</figcaption></figure>
+<ul>
+<li>場札を除いた51枚の中に、同じ数字が3枚あります。その3枚のうち、先に出る1枚の位置だけで、勝敗が決まります。</li>
+<li>奇数枚目で出ればアンダル、偶数枚目で出ればバハールの勝ちです。</li>
+<li>先に配るのがアンダルかバハールかは、ゲームによって違います。この記事では、先に配る側を「アンダル」と呼びます。</li>
+<li>配当の表（アンダル0.9倍・バハール1倍）は、onlinegamblers.orgとjapan-101.comの記述に合わせました。Ezugiのように、規則が少し違うサービスもあります。</li>
+<li>実際のサービスの規則は、確認していません。規則や配当が違えば、控除率も変わります。</li>
+</ul>
+
+<h2 id="h-win">先に配る側が51.5%になる理由</h2>
+<p><b>先に配る側が有利なのは、1枚目で決まる分（17回に1回）が、先に配る側にだけ入るからです。</b>2枚目以降は、むしろあとの側のほうが、わずかに多く勝ちます。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">先に配る側（アンダル）</p><div class="br2"><span class="bl2">勝つ確率</span><span class="bt2x"><i style="width:51.50%"></i></span><span class="bv2">51.50%</span></div></div><div class="bg2"><p class="bn2">あとの側（バハール）</p><div class="br2"><span class="bl2">勝つ確率</span><span class="bt2x"><i style="width:48.50%"></i></span><span class="bv2">48.50%</span></div></div><figcaption>※棒は100%が満点。全数（分数）の値</figcaption></figure>
+<ul>
+<li>正確な値は、アンダルが429/833、バハールが404/833です。</li>
+<li>1枚目で決まる確率は5.88%（1/17）で、これは全部、先に配る側の勝ちです。</li>
+<li>2枚目以降だけを見ると、先に配る側の勝率は48.47%で、あとの側がわずかに上回ります。1枚目の分が、そのぶんを上回って、全体で先に配る側が有利になります。</li>
+</ul>
+
+<h2 id="h-edge">配当しだいで控除率はどう変わるか</h2>
+<p><b>標準の配当では、控除率はアンダル2.149%、バハール3.001%です。</b>先に配る側は0.9倍に下げ、あとの側は1倍のままにして、釣り合わせています。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">アンダル（0.9倍）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:61.40%"></i></span><span class="bv2">2.149%</span></div></div><div class="bg2"><p class="bn2">バハール（1倍）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:85.75%"></i></span><span class="bv2">3.001%</span></div></div><div class="bg2"><p class="bn2">アンダル（0.95倍）</p><div class="br2"><span class="bl2">控除率</span><span class="bt2x"><i style="width:0.00%"></i></span><span class="bv2">−0.426%</span></div></div><figcaption>※棒は3.5%が満点。全数（分数）から計算</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※賭け1あたりの控除率（%）。マイナスは、お客さんの側が有利になる計算。先に配る側の勝率は429/833、あとの側は404/833（全数）</caption><thead><tr><th scope="col">配当の組み合わせ</th><th scope="col">先に配る側（アンダル）</th><th scope="col">あとの側（バハール）</th></tr></thead><tbody><tr><th scope="row">アンダル0.9倍・バハール1倍（標準）</th><td data-label="先に配る側（アンダル）">2.149</td><td data-label="あとの側（バハール）">3.001</td></tr><tr><th scope="row">アンダル0.95倍・バハール1倍</th><td data-label="先に配る側（アンダル）">−0.426</td><td data-label="あとの側（バハール）">3.001</td></tr><tr><th scope="row">どちらも1倍</th><td data-label="先に配る側（アンダル）">−3.001</td><td data-label="あとの側（バハール）">3.001</td></tr><tr><th scope="row">どちらも0.95倍</th><td data-label="先に配る側（アンダル）">−0.426</td><td data-label="あとの側（バハール）">5.426</td></tr></tbody></table></div>
+<ul>
+<li>損益がちょうど0になる配当は、アンダルが0.9417倍（404/429）、バハールが1.0619倍（429/404）です。</li>
+<li>アンダルを1倍にすると、お客さんの側が3.001%有利になります。サービスは、それを避けるために、0.9倍や0.95倍に下げます。</li>
+<li>日本語の解説にある、還元率97.85%（アンダル）と97.00%（バハール）は、控除率で2.15%と3.00%にあたります。当記事の全数と、小数第2位まで一致しました。</li>
+<li>アンダル0.95倍だと、控除率は−0.426%まで下がります。表の2行目のように、サービスによって、配当は違います。</li>
+</ul>
+
+<h2 id="h-len">何枚目で決まるか</h2>
+<p><b>決着までの枚数は、平均でちょうど13枚です。</b>真ん中の値（中央値）は11枚で、半分のラウンドは11枚目までに終わります。</p>
+<figure class="fg"><div class="bg2"><p class="bn2">1〜5枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:100.00%"></i></span><span class="bv2">27.1%</span></div></div><div class="bg2"><p class="bn2">6〜10枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:86.82%"></i></span><span class="bv2">21.7%</span></div></div><div class="bg2"><p class="bn2">11〜15枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:67.61%"></i></span><span class="bv2">16.9%</span></div></div><div class="bg2"><p class="bn2">16〜20枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:50.80%"></i></span><span class="bv2">12.7%</span></div></div><div class="bg2"><p class="bn2">21〜25枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:36.40%"></i></span><span class="bv2">9.1%</span></div></div><div class="bg2"><p class="bn2">26〜30枚目</p><div class="br2"><span class="bl2">決まる確率</span><span class="bt2x"><i style="width:24.39%"></i></span><span class="bv2">6.1%</span></div></div><figcaption>※棒は25%が満点。6つの範囲だけを表示し、31枚目以降は下の表に載せた</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※51枚（場札を除く）のうち、場札と同じ数字が最初に出る位置の確率。「先に配る側が勝つ」は、そのうち奇数枚目で決まる分</caption><thead><tr><th scope="col">決まる枚数</th><th scope="col">決まる確率（%）</th><th scope="col">先に配る側が勝つ確率（%）</th></tr></thead><tbody><tr><th scope="row">1〜5枚目</th><td data-label="決まる確率（%）">27.11</td><td data-label="先に配る側が勝つ確率（%）">16.27</td></tr><tr><th scope="row">6〜10枚目</th><td data-label="決まる確率（%）">21.70</td><td data-label="先に配る側が勝つ確率（%）">8.68</td></tr><tr><th scope="row">11〜15枚目</th><td data-label="決まる確率（%）">16.90</td><td data-label="先に配る側が勝つ確率（%）">10.15</td></tr><tr><th scope="row">16〜20枚目</th><td data-label="決まる確率（%）">12.70</td><td data-label="先に配る側が勝つ確率（%）">5.08</td></tr><tr><th scope="row">21〜25枚目</th><td data-label="決まる確率（%）">9.10</td><td data-label="先に配る側が勝つ確率（%）">5.46</td></tr><tr><th scope="row">26〜30枚目</th><td data-label="決まる確率（%）">6.10</td><td data-label="先に配る側が勝つ確率（%）">2.43</td></tr><tr><th scope="row">31〜35枚目</th><td data-label="決まる確率（%）">3.70</td><td data-label="先に配る側が勝つ確率（%）">2.22</td></tr><tr><th scope="row">36〜40枚目</th><td data-label="決まる確率（%）">1.90</td><td data-label="先に配る側が勝つ確率（%）">0.75</td></tr><tr><th scope="row">41〜45枚目</th><td data-label="決まる確率（%）">0.70</td><td data-label="先に配る側が勝つ確率（%）">0.42</td></tr><tr><th scope="row">46〜49枚目</th><td data-label="決まる確率（%）">0.10</td><td data-label="先に配る側が勝つ確率（%）">0.03</td></tr></tbody></table></div>
+<ul>
+<li>6〜10枚目が最も多く、21.7%です。1枚目と2〜5枚目を足した、1〜5枚目でも27.1%あります。</li>
+<li>26枚目より後に決まるのは、12.5%です。長引くことは、あまりありません。</li>
+<li>標準偏差は9.67枚です。最大の49枚目で決まる確率は、0.005%です。</li>
+<li>決着が遅いほど、どちらの側が勝つかは、五分五分に近づきます。たとえば、31枚目以降では、先に配る側が勝つのは53.8です。</li>
+</ul>
+
+<h2 id="h-side">枚数当てのサイドベットの公平な配当</h2>
+<p><b>サイドベットは、場札と同じ数字が何枚目に出るかを当てる賭けで、公平な配当は、範囲が後になるほど大きくなります。</b>1〜5枚目で2.69対1、46〜49枚目で1,040対1です。</p>
+<figure class="tiles t3"><div class="tl"><p class="tn">27.1%</p><p class="tt">1〜5枚目で決まる確率</p></div><div class="tl"><p class="tn">0.10%</p><p class="tt">46〜49枚目で決まる確率</p></div><div class="tl"><p class="tn">1,040対1</p><p class="tt">46〜49枚目の公平な配当</p></div><figcaption>※全数（分数）。実際の配当は、サイドベットの表で決まる</figcaption></figure>
+<div class="tablebox fit cmp kv"><table><caption>※「公平な配当」は、賭け1に対して、期待値がちょうど0になる配当（倍率は増える分）。実際の配当表は、サービスごとに違う</caption><thead><tr><th scope="col">範囲（何枚目で決まるか）</th><th scope="col">当たる確率（%）</th><th scope="col">公平な配当（対1）</th></tr></thead><tbody><tr><th scope="row">1〜5枚目</th><td data-label="当たる確率（%）">27.11</td><td data-label="公平な配当（対1）">2.69</td></tr><tr><th scope="row">6〜10枚目</th><td data-label="当たる確率（%）">21.70</td><td data-label="公平な配当（対1）">3.61</td></tr><tr><th scope="row">11〜15枚目</th><td data-label="当たる確率（%）">16.90</td><td data-label="公平な配当（対1）">4.92</td></tr><tr><th scope="row">16〜20枚目</th><td data-label="当たる確率（%）">12.70</td><td data-label="公平な配当（対1）">6.87</td></tr><tr><th scope="row">21〜25枚目</th><td data-label="当たる確率（%）">9.10</td><td data-label="公平な配当（対1）">9.99</td></tr><tr><th scope="row">26〜30枚目</th><td data-label="当たる確率（%）">6.10</td><td data-label="公平な配当（対1）">15.40</td></tr><tr><th scope="row">31〜35枚目</th><td data-label="当たる確率（%）">3.70</td><td data-label="公平な配当（対1）">26.05</td></tr><tr><th scope="row">36〜40枚目</th><td data-label="当たる確率（%）">1.90</td><td data-label="公平な配当（対1）">51.72</td></tr><tr><th scope="row">41〜45枚目</th><td data-label="当たる確率（%）">0.70</td><td data-label="公平な配当（対1）">142.62</td></tr><tr><th scope="row">46〜49枚目</th><td data-label="当たる確率（%）">0.10</td><td data-label="公平な配当（対1）">1,040.25</td></tr></tbody></table></div>
+<ul>
+<li>サービスの配当が、この公平な配当を下回った分が、そのサイドベットの控除率です。</li>
+<li>日本語の解説（japan-101.com）は、サイドベット全体の還元率を、平均で約96%と書いています。控除率で約4%で、アンダルやバハールより高めです。</li>
+<li>同じ記事の、1〜5枚目で約27.1%という確率は、当記事の全数と一致しました。配当の表そのものは、確認していません。</li>
+<li>一番後ろの範囲（46〜49枚目）は、確率が0.10%と低く、公平な配当は1,040対1です。当たらない時間が、長く続きます。</li>
+</ul>
+
+<h2 id="h-ses">100回続けたら</h2>
+<p><b>毎回1賭けて、アンダル（0.9倍）に100回続けると、合計がプラスで終わるのは42.1%です。</b>平均は−2.1、標準偏差は9.5です。</p>
+<figure class="tiles "><div class="tl"><p class="tn">51.5%</p><p class="tt">アンダル：1回でプラス</p></div><div class="tl"><p class="tn">42.1%</p><p class="tt">アンダル：100回でプラス</p></div><div class="tl"><p class="tn">34.4%</p><p class="tt">バハール：100回でプラス</p></div><figcaption>※毎回1賭ける。各回は独立（毎回新しい山）という前提の厳密な二項分布</figcaption></figure>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※毎回1賭ける。アンダル（0.9倍）に賭け続けたときの合計の損益。二項分布の厳密な値。各回は独立（毎回新しい山）という前提</caption><thead><tr><th scope="col">回数</th><th scope="col">プラスで終わる確率（%）</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">5%点</th><th scope="col">95%点</th></tr></thead><tbody><tr><th scope="row">1回</th><td data-label="プラスで終わる確率（%）">51.5</td><td data-label="平均">−0.02</td><td data-label="標準偏差">0.95</td><td data-label="5%点">−1</td><td data-label="95%点">1</td></tr><tr><th scope="row">10回</th><td data-label="プラスで終わる確率（%）">41.4</td><td data-label="平均">−0.21</td><td data-label="標準偏差">3.00</td><td data-label="5%点">−4</td><td data-label="95%点">5</td></tr><tr><th scope="row">100回</th><td data-label="プラスで終わる確率（%）">42.1</td><td data-label="平均">−2.1</td><td data-label="標準偏差">9.5</td><td data-label="5%点">−18</td><td data-label="95%点">14</td></tr><tr><th scope="row">1,000回</th><td data-label="プラスで終わる確率（%）">23.4</td><td data-label="平均">−21.5</td><td data-label="標準偏差">30.0</td><td data-label="5%点">−71</td><td data-label="95%点">28</td></tr></tbody></table></div>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※同じ条件で、バハール（1倍）に賭け続けたとき</caption><thead><tr><th scope="col">回数</th><th scope="col">プラスで終わる確率（%）</th><th scope="col">平均</th><th scope="col">標準偏差</th><th scope="col">5%点</th><th scope="col">95%点</th></tr></thead><tbody><tr><th scope="row">1回</th><td data-label="プラスで終わる確率（%）">48.5</td><td data-label="平均">−0.03</td><td data-label="標準偏差">1.00</td><td data-label="5%点">−1</td><td data-label="95%点">1</td></tr><tr><th scope="row">10回</th><td data-label="プラスで終わる確率（%）">34.1</td><td data-label="平均">−0.30</td><td data-label="標準偏差">3.16</td><td data-label="5%点">−6</td><td data-label="95%点">4</td></tr><tr><th scope="row">100回</th><td data-label="プラスで終わる確率（%）">34.4</td><td data-label="平均">−3.0</td><td data-label="標準偏差">10.0</td><td data-label="5%点">−20</td><td data-label="95%点">14</td></tr><tr><th scope="row">1,000回</th><td data-label="プラスで終わる確率（%）">16.3</td><td data-label="平均">−30.0</td><td data-label="標準偏差">31.6</td><td data-label="5%点">−82</td><td data-label="95%点">22</td></tr></tbody></table></div>
+<ul>
+<li>バハール（1倍）は、100回続けて、プラスで終わるのが34.4%、ちょうど0で終わるのが7.6%です。控除率が高いぶん、アンダルより低くなります。</li>
+<li>1,000回続けると、アンダルでプラスで終わるのは23.4%、バハールでは16.3%です。回数が増えるほど、控除率の差が効いてきます。</li>
+<li>100回の5%点は、アンダルで−18、95%点で＋14です。平均の−2.1より、ばらつきのほうがずっと大きくなります。</li>
+<li>連続で負ける確率は<a href="/betting/renpai">連敗確率の計算機</a>、勝ち越す確率は<a href="/betting/kachikoshi">勝ち越し確率の計算機</a>、資金が尽きる確率は<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。</li>
+</ul>
+
+<h2 id="h-run">同じ側が続くのはどのくらいあるか</h2>
+<p><b>100回のうちに、同じ側が7連勝以上する確率は、54.7%です。</b>珍しく見えますが、100回を通して見ると、ほぼ半々で起きます。</p>
+<figure class="tiles t3"><div class="tl"><p class="tn">3.6%</p><p class="tt">アンダルが次の5回に全部勝つ</p></div><div class="tl"><p class="tn">2.7%</p><p class="tt">バハールが次の5回に全部勝つ</p></div><div class="tl"><p class="tn">54.7%</p><p class="tt">100回のうちに7連勝以上</p></div><figcaption>※各回は独立。最初の2つは、5回が決まった状態から数えた確率</figcaption></figure>
+<div class="tablebox fit cmp"><table><caption>※100回のうち、同じ側が続けて勝つ回数の最大が、その数以上になる確率。厳密な計算（状態を持つ確率の更新）</caption><thead><tr><th scope="col">連勝の長さ</th><th scope="col">100回のうちに起きる確率（%）</th></tr></thead><tbody><tr><th scope="row">5連勝以上</th><td>97.2</td></tr><tr><th scope="row">6連勝以上</th><td>81.0</td></tr><tr><th scope="row">7連勝以上</th><td>54.7</td></tr><tr><th scope="row">8連勝以上</th><td>32.0</td></tr><tr><th scope="row">9連勝以上</th><td>17.2</td></tr><tr><th scope="row">10連勝以上</th><td>8.9</td></tr></tbody></table></div>
+<ul>
+<li>連勝が続いたあとでも、次の回の確率は、変わりません。アンダルは51.50%、バハールは48.50%のままです。</li>
+<li>6連勝以上は81.0%、10連勝以上は8.9%です。長い連勝は、100回の中なら、そこまで珍しくありません。</li>
+<li>同じ仕組みの、2択の勝負は、<a href="/betting/dragon-tiger">ドラゴンタイガー</a>や<a href="/betting/baccarat">バカラの確率</a>でも数えています。</li>
+</ul>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>この記事は、場札と同じ数字の3枚が、51枚のどこにあるかの全組合せ（20,825通り）を、全部数えました。</b>確率は、戻さずに配る、厳密な値です。</p>
+<ol>
+<li>51枚の位置に1から番号をつけ、場札と同じ数字の3枚の位置を決めます。</li>
+<li>いちばん小さい番号が、最初に出る位置です。奇数ならアンダル、偶数ならバハールの勝ちです。</li>
+<li>位置が決まる確率は、残りの2枚が、それより後ろにある組合せの数÷20,825です。</li>
+</ol>
+<figure class="tiles t3"><div class="tl"><p class="tn">20,825</p><p class="tt">3枚の位置の組合せ（全数）</p></div><div class="tl"><p class="tn">3つ</p><p class="tt">全数・別実装・実カード乱数</p></div><div class="tl"><p class="tn">80億</p><p class="tt">実カード乱数のラウンド数</p></div><figcaption>※違いは、いずれも誤差の範囲</figcaption></figure>
+<div class="tablebox fit txt wrap1"><table><caption>※当方の計算と、別実装・乱数・外部の値との照合（2026年12月14日時点）</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">全数（分数）：先に配る側の勝率</th><td>429/833（51.50%）。onlinegamblers.org・japan-101.comの約51.5%と一致</td></tr><tr><th scope="row">別実装：場札と同じ数字3枚の位置の全組合せ（20,825通り）</th><td>同じ429/833（分数で完全に一致）</td></tr><tr><th scope="row">全数：1〜5枚目で決まる確率</th><td>27.11%。japan-101.comの約27.1%と一致</td></tr><tr><th scope="row">全数：1枚目で決まる確率</th><td>1/17（5.88%）。onlinegamblers.orgの5.88%と一致</td></tr><tr><th scope="row">全数：決着までの枚数の平均</th><td>13枚ちょうど。onlinegamblers.orgの平均13枚目と一致</td></tr><tr><th scope="row">乱数（実カード）：先に配る側の勝率</th><td>51.5012%（80億ラウンド・差は標準誤差の1.1倍）</td></tr><tr><th scope="row">乱数：7連勝以上の確率</th><td>54.6%（40万回）。厳密な値54.7%</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>全数・別実装は、どちらも同じ「奇数枚目ならアンダル」という読み方で数えています。乱数は、実カードを混ぜて配ったので、配り方の読み違いは、外部の値との照合でしか防げません。</li>
+<li>各回が独立（毎回新しい山）という前提で、使い回した山の偏りは入れていません。</li>
+<li>サービスの規則（先に配る側・配当表・マルチプライヤー等）は、確認していません。サイドベットの控除率は、配当表を見ていないため、計算していません。</li>
+<li>乱数のうち、4本の差は、すべて標準誤差の1.6倍以内で、全数と一致しています。</li>
+</ul>
+
+<h2 id="h-ref">参考資料</h2>
+<p><b>規則と確率は、3つのページで確認しました。</b>数字は、すべて当方の計算です。</p>
+<ul class="src">
+<li>onlinegamblers.org「Andar Bahar」（onlinegamblers.org/casino-games/andar-bahar）。規則・先に配る側の勝率約51.5%・平均13枚目・1枚目で決まる5.88%・標準の配当を確認しました（2026年12月14日に確認）。</li>
+<li>japan-101.com「アンダルバハールとは？」（japan-101.com/andar-bahar/）。アンダル0.9倍・バハール1倍・還元率97.85%と97.00%・サイドベットの1〜5枚目約27.1%を確認しました（2026年12月14日に確認）。</li>
+<li>Wizard of Vegas掲示板「Andar Bahar」（wizardofvegas.com/forum/gambling/other-games/33989-andar-bahar/）。サービスによって、先に配る側や配当（Ezugiは0.9対1と1対1）が違うことを確認しました（2026年12月14日に確認）。</li>
+</ul>
+<ul>
+<li>年齢にかかわらず、日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。未成年の人は、賭博に誘われても断ってください。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/gambling/index.html">警察庁</a>）。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">アンダルとバハールは、どちらが勝ちやすいですか？</span><br>先に配るほう（アンダル）です。勝つ確率は429/833（51.50%）で、バハールは48.50%です。1枚目で決まる17回に1回が、先に配る側に入るためです。</li>
+<li><span class="fq">控除率はいくらですか？</span><br>標準の配当（アンダル0.9倍・バハール1倍）で、アンダルが2.149%、バハールが3.001%です。配当が違うサービスでは、値も変わります。</li>
+<li><span class="fq">アンダルの配当が0.9倍なのは、なぜですか？</span><br>先に配る側が有利なので、釣り合わせるためです。アンダルを1倍にすると、お客さんの側が3.001%有利になってしまいます。損益が0になる配当は、0.9417倍です。</li>
+<li><span class="fq">何枚目で決まることが多いですか？</span><br>平均は13枚目で、中央値は11枚目です。範囲では、6〜10枚目が最も多く、21.7%です。1枚目で決まるのは5.88%です。</li>
+<li><span class="fq">同じ側が続いたら、次は反対側が出やすいですか？</span><br>いいえ。毎回、山は新しく混ぜられ、各回は独立です。次の回の確率は、アンダル51.50%、バハール48.50%のままです。100回のうちに7連勝以上が起きる確率は、54.7%あります。</li>
+<li><span class="fq">100回続けると、プラスで終われますか？</span><br>毎回1賭けて、アンダル（0.9倍）に賭け続けると、100回の合計がプラスで終わるのは42.1%です。バハール（1倍）では34.4%です。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">51.50%</p><p class="tt">先に配る側の勝率</p></div><div class="tl"><p class="tn">2.149%</p><p class="tt">アンダル（0.9倍）</p></div><div class="tl"><p class="tn">3.001%</p><p class="tt">バハール（1倍）</p></div><figcaption>※全数（分数）の値</figcaption></figure>
+<ul>
+<li>先に配る側が勝つのは429/833（51.50%）、あとの側は404/833（48.50%）です。</li>
+<li>標準の配当では、控除率はアンダル2.149%、バハール3.001%です。</li>
+<li>決着までの枚数は、平均13枚、中央値11枚です。1枚目で決まるのは17回に1回です。</li>
+<li>100回続けて、アンダルでプラスで終わるのは42.1%です。</li>
+</ul>
+<p>次の1アクションは、同じ「1回の賭けあたり」で、別のゲームと並べることです。<a href="/betting/red-dog">レッドドッグ</a>・<a href="/betting/dragon-tiger">ドラゴンタイガー</a>・<a href="/betting/casino-war">カジノウォー</a>を、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>と<a href="/edge/">還元率ランキング</a>で、見比べられます。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/crazy-4-poker">クレイジー4ポーカーの控除率</a>
+  <a href="/betting/trente-et-quarante">トラント・エ・カラントの控除率</a>
+  <a href="/betting/red-dog">レッドドッグの控除率</a>
+  <a href="/betting/andar-bahar">アンダルバハールの控除率</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-12-14">2026年12月14日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
