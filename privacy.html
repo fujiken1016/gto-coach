@@ -26,7 +26,7 @@
   footer a{margin-right:12px;}
   .fl{display:flex;flex-wrap:wrap;gap:0 18px}.fl a{margin:0;white-space:nowrap;padding:12px 0}
 </style><!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
-<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)shoubu-lab\.com$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-2VF02QTTNV');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2VF02QTTNV';document.head.appendChild(s);})();</script>
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
 <script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>
 /* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
@@ -115,4 +115,5 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<footer><nav class="fl"><a href="./">GTO Coach</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></nav></footer></div></body></html>
+<footer><nav class="fl"><a href="./">GTO Coach</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></nav></footer></div><section id="sl-consent-note"><h2>Cookie等の同意と撤回</h2><p>アクセス解析（Googleアナリティクス）と広告（Google AdSense、使っているサイトのみ）は、画面下の案内で「同意する」を押したあとにだけ読み込みます。「同意しない」を選ぶか、何も選ばないあいだは、どちらも読み込みません。選んだ結果は、お使いのブラウザの localStorage（キー名 sl_consent）に保存します。変えたいときは、下のリンクから選び直せます。</p><p><a href="#" data-sl-consent-open>同意の設定を開く（撤回もここから）</a></p></section>
+</body></html>
