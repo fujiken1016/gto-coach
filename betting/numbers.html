@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>ナンバーズ3・4の当せん確率と期待値｜ストレートは1000分の1、どの買い方でも200円あたり90円</title>
+<meta name="description" content="ナンバーズ3・4の当せん確率を、全数を数えて求めました。ストレート1/1,000、ボックス約1/167、ミニ1/100。申込タイプによらず、確率×理論値は200円あたり90円。買い続けたときの確率も。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/numbers">
+<meta property="og:title" content="ナンバーズ3・4の当せん確率と期待値｜ストレートは1000分の1、どの買い方でも200円あたり90円">
+<meta property="og:image" content="https://shoubu-lab.com/og_numbers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_numbers.jpg">
+<meta property="og:description" content="ナンバーズ3・4の当せん確率を、全数を数えて求めました。ストレート1/1,000、ボックス約1/167、ミニ1/100。申込タイプによらず、確率×理論値は200円あたり90円。買い続けたときの確率も。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/numbers">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ナンバーズ3・4の当せん確率と期待値｜ストレートは1000分の1、どの買い方でも200円あたり90円","description":"ナンバーズ3・4の当せん確率を、全数を数えて求めました。ストレート1/1,000、ボックス約1/167、ミニ1/100。申込タイプによらず、確率×理論値は200円あたり90円。買い続けたときの確率も。","mainEntityOfPage":"https://shoubu-lab.com/betting/numbers","inLanguage":"ja","datePublished":"2026-12-28T05:00:00+09:00","dateModified":"2026-12-28T05:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"ナンバーズの当せん確率","item":"https://shoubu-lab.com/betting/numbers"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
+<link rel="stylesheet" href="/betting/gm.css?v=j1434">
+<style>
+/* /betting/numbers 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.wrap1 th[scope=row],.bt2 .tablebox.wrap1 th[scope=col]{white-space:normal;min-width:0;vertical-align:middle}.bt2 .tablebox.wrap1 td{white-space:normal}.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}.bt2 .tablebox.gr table{min-width:0;width:100%;table-layout:fixed}.bt2 .tablebox.gr th,.bt2 .tablebox.gr td{padding:0;text-align:center;font-size:14px;line-height:1.2;height:36px;white-space:nowrap}.bt2 .tablebox.gr th[scope=row]{width:2.6em;min-width:0;font-size:14px;text-align:center}.bt2 .tablebox.gr thead th{height:34px}.bt2 .tablebox.gr::before{display:none}.bt2 .tablebox.gr td.a3{background:color-mix(in srgb,var(--mint) 34%,transparent);color:#fff;font-weight:700}.bt2 .tablebox.gr td.a1{background:color-mix(in srgb,var(--gold) 26%,transparent);color:#fff}.bt2 .tablebox.gr td.a0{background:rgba(255,255,255,.05);color:var(--sub)}.bt2 .tablebox.gr td.mx{opacity:.62;font-style:italic}.bt2 .gkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;font-size:14px;line-height:1.6}.bt2 .gkey span{display:inline-flex;align-items:center;gap:6px}.bt2 .gkey i{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-style:normal;font-size:14px}.bt2 .tablebox.rn td,.bt2 .tablebox.rn th[scope=col]:not(:first-child){text-align:right}.bt2 .tablebox.rn td{white-space:nowrap}.bt2 .tablebox.rn th[scope=row]{min-width:0;width:2.6em;text-align:center}.bt2 .tablebox.rn th,.bt2 .tablebox.rn td{padding-left:8px;padding-right:8px}.bt2 .tablebox.rn th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.n2 td:nth-child(2),.bt2 .tablebox.n2 th[scope=col]:nth-child(2){text-align:right}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ ナンバーズの当せん確率</div>
+<h1>ナンバーズ3・4の当せん確率と期待値：どの申込タイプでも200円あたり90円</h1>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-28">2026年12月28日</time></dd></div><div><dt>検証方法</dt><dd>全数（1,000通り・10,000通りを列挙）＋分数計算＋C言語の乱数（各2億回）・公式ページの確率と理論値と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<figure class="eye"><img src="/betting/img/lottery-1024.webp" srcset="/betting/img/lottery-640.webp 640w, /betting/img/lottery-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="色つきの丸い玉が散らばる、無地の背景のイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>ナンバーズ3のストレートは1/1,000、ボックスは約1/167、ミニは1/100です。</b>全数を数えて確かめました。</p>
+<p>確率が高いほど、当せん金の理論値は低くなります。確率と理論値をかけ合わせると、ストレート・ボックス・セット・ミニの<b>どれも1口200円あたり90円</b>になりました。</p>
+<p>ナンバーズ4も同じです。ストレートは1/10,000で、ボックスは並びの型で0.04〜0.24%と開きます。</p>
+<figure class="tiles "><div class="tl"><p class="tn">1/1,000</p><p class="tt">3けたのストレート</p></div><div class="tl"><p class="tn">1/10,000</p><p class="tt">4けたのストレート</p></div><div class="tl"><p class="tn">90円</p><p class="tt">全タイプ200円あたり</p></div><figcaption>※確率は全数、理論値は公式ページ（2026年12月28日確認）</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（10項目）</summary><ol>
+<li><a href="#h-rule">申込タイプと公式の確率</a></li>
+<li><a href="#h-type">数字の並びの型で変わること</a></li>
+<li><a href="#h-ev">200円あたりの期待値</a></li>
+<li><a href="#h-n4">ナンバーズ4の場合</a></li>
+<li><a href="#h-buy">買い続けたときの確率</a></li>
+<li><a href="#h-all">全部の数字を買うと</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-ref">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+<li><a href="#h-end">まとめと次の一歩</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">申込タイプと公式の確率</h2>
+<p><b>ナンバーズ3は、0〜9の数字を3つ選ぶ宝くじです。</b>申込タイプは4つあり、当たる条件と確率が違います。1口は200円で、抽せんは月〜金曜日（年末年始を除く）です。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※公式ページ（宝くじ公式サイト）の「当せん金額（理論値）・当せん確率」。1口200円。セット（ボックス分）は、ストレートに当たらないボックスの当たり。当せん金額は売上と当せん口数で毎回変わる</caption><thead><tr><th scope="col">申込タイプ</th><th scope="col">当せん条件</th><th scope="col">理論値</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row">ストレート</th><td data-label="当せん条件">3けたの数字と並び順が一致</td><td data-label="理論値">90,000円</td><td data-label="確率">1/1,000</td></tr><tr><th scope="row">ボックス</th><td data-label="当せん条件">3つの数字が一致（順不同）</td><td data-label="理論値">15,000円</td><td data-label="確率">約1/167</td></tr><tr><th scope="row">セット（ストレート分）</th><td data-label="当せん条件">ストレートと一致</td><td data-label="理論値">52,500円</td><td data-label="確率">1/1,000</td></tr><tr><th scope="row">セット（ボックス分）</th><td data-label="当せん条件">ボックスのみ一致</td><td data-label="理論値">7,500円</td><td data-label="確率">1/200</td></tr><tr><th scope="row">ミニ</th><td data-label="当せん条件">下2けたの数字と並び順が一致</td><td data-label="理論値">9,000円</td><td data-label="確率">1/100</td></tr></tbody></table></div>
+<ul>
+<li>セットは、1口でストレートとボックスに半分ずつ申し込む買い方です。どちらかに当たれば当せんです。</li>
+<li>ボックスとセットは、111のような3つ同じ数字では申し込めません。</li>
+<li>理論値は、全部の数字に同じ口数が売れたと仮定した金額です。実際の当せん金額は、売上と当せん口数で毎回変わります。1口あたりの最高額は2,000万円です。</li>
+</ul>
+
+<h2 id="h-type">数字の並びの型で変わること</h2>
+<p><b>3つの数字は、並びの型で3つに分かれます。</b>全部違う数字が72%を占め、3つ同じ数字は1%です。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※ナンバーズ3。選んだ数字（または当せん数字）の「並びの型」ごとの数。全1,000通りを数えた値</caption><thead><tr><th scope="col">型</th><th scope="col">例</th><th scope="col">個数</th><th scope="col">割合</th><th scope="col">ボックスの当たる並び</th></tr></thead><tbody><tr><th scope="row">全部違う</th><td data-label="例">123</td><td data-label="個数">720</td><td data-label="割合">72.0%</td><td data-label="ボックスの当たる並び">6通り</td></tr><tr><th scope="row">2つ同じ</th><td data-label="例">112</td><td data-label="個数">270</td><td data-label="割合">27.0%</td><td data-label="ボックスの当たる並び">3通り</td></tr><tr><th scope="row">3つ同じ</th><td data-label="例">111</td><td data-label="個数">10</td><td data-label="割合">1.0%</td><td data-label="ボックスの当たる並び">申込不可</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">全部違う（123など）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:72.00%"></i></span><span class="bv2">72.0%</span></div></div><div class="bg2"><p class="bn2">2つ同じ（112など）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:27.00%"></i></span><span class="bv2">27.0%</span></div></div><div class="bg2"><p class="bn2">3つ同じ（111など）</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:1.00%"></i></span><span class="bv2">1.0%</span></div></div><figcaption>※ナンバーズ3の全1,000通りに占める型の割合。当せん数字もこの割合で出る</figcaption></figure>
+<p>ストレートは、どの型でも1/1,000です。ボックスは、型によって当たる並びの数が変わります。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※ナンバーズ3のボックス。当たる並びの数で、確率と理論値が逆に動く</caption><thead><tr><th scope="col">選ぶ数字の型</th><th scope="col">確率</th><th scope="col">理論値</th><th scope="col">確率×理論値</th></tr></thead><tbody><tr><th scope="row">全部違う（123など）</th><td data-label="確率">0.6%（約1/167）</td><td data-label="理論値">15,000円</td><td data-label="確率×理論値">90円</td></tr><tr><th scope="row">2つ同じ（112など）</th><td data-label="確率">0.3%（約1/333）</td><td data-label="理論値">30,000円</td><td data-label="確率×理論値">90円</td></tr></tbody></table></div>
+<ul>
+<li>123は、132・213・231・312・321も当たりです。6通りなので、確率は0.6%です。</li>
+<li>112は、121・211も当たりです。3通りなので、確率は0.3%です。</li>
+<li>2つ同じ数字を選ぶと、確率は半分になり、理論値は2倍になります。</li>
+</ul>
+<p>当たりやすさと金額は、引き換えです。どちらかが得になる型はありません。</p>
+
+<h2 id="h-ev">200円あたりの期待値</h2>
+<p><b>確率と理論値をかけ合わせると、全申込タイプで200円あたり90円になります。</b>200円に対する90円は、45%です。</p>
+<div class="tablebox fit cmp kv"><table><caption>※ナンバーズ3の申込タイプ別。1口200円あたりの「確率×理論値」の合計。確率は全数、理論値は公式ページ（2026年12月28日確認）。ダブル型の15,000円と60,000円は、ストレートとの比から計算</caption><thead><tr><th scope="col">申込タイプ</th><th scope="col">確率×理論値</th><th scope="col">200円あたり</th></tr></thead><tbody><tr><th scope="row">ストレート</th><td data-label="確率×理論値">0.1% × 90,000円</td><td data-label="200円あたり">90円</td></tr><tr><th scope="row">ボックス（6通り）</th><td data-label="確率×理論値">0.6% × 15,000円</td><td data-label="200円あたり">90円</td></tr><tr><th scope="row">ボックス（3通り）</th><td data-label="確率×理論値">0.3% × 30,000円</td><td data-label="200円あたり">90円</td></tr><tr><th scope="row">セット（6通り）の<br>ストレート分</th><td data-label="確率×理論値">0.1% × 52,500円</td><td data-label="200円あたり">52.5円</td></tr><tr><th scope="row">セット（6通り）の<br>ボックス分</th><td data-label="確率×理論値">0.5% × 7,500円</td><td data-label="200円あたり">37.5円</td></tr><tr><th scope="row">セット（6通り）の合計</th><td data-label="確率×理論値">52.5円＋37.5円</td><td data-label="200円あたり">90円</td></tr><tr><th scope="row">セット（3通り）の<br>ストレート分</th><td data-label="確率×理論値">0.1% × 60,000円</td><td data-label="200円あたり">60円</td></tr><tr><th scope="row">セット（3通り）の<br>ボックス分</th><td data-label="確率×理論値">0.2% × 15,000円</td><td data-label="200円あたり">30円</td></tr><tr><th scope="row">セット（3通り）の合計</th><td data-label="確率×理論値">60円＋30円</td><td data-label="200円あたり">90円</td></tr><tr><th scope="row">ミニ</th><td data-label="確率×理論値">1% × 9,000円</td><td data-label="200円あたり">90円</td></tr></tbody></table></div>
+<figure class="tiles neu"><div class="tl"><p class="tn">90円</p><p class="tt">200円あたりの戻り（理論値）</p></div><div class="tl"><p class="tn">45%</p><p class="tt">200円に対する割合</p></div><div class="tl"><p class="tn">110円</p><p class="tt">差額（理論値で見た平均）</p></div><figcaption>※確率×理論値の合計。全数と分数計算で、6つの買い方すべてがちょうど90円</figcaption></figure>
+<ul>
+<li>型を選んでも、申込タイプを変えても、この平均は変わりません。変わるのは、当たる頻度と1回の金額の組合せです。</li>
+<li>ストレートは当たりにくく、金額が大きい買い方です。ミニは当たりやすく、金額が小さい買い方です。</li>
+<li>「理論値」は全部の数字が同じ口数売れた場合の金額です。ある数字を買う人が多いと、その数字に当たったときの1口あたりの金額は下がります。計算式は、記事の末尾の参考資料にあります。</li>
+</ul>
+
+<h2 id="h-n4">ナンバーズ4の場合</h2>
+<p><b>ナンバーズ4は、4つの数字を選びます。</b>ストレートは1/10,000で、理論値は90万円です。ボックスは、型で当たる並びの数が4〜24通りに分かれます。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※ナンバーズ4。並びの型ごとの個数と、ボックスの確率・理論値。全10,000通りを数えた値。理論値は、24通りの37,500円（公式）を除き、ストレート90万円を当たる並びの数で割った計算値</caption><thead><tr><th scope="col">型（例）</th><th scope="col">個数</th><th scope="col">ボックス</th><th scope="col">理論値</th></tr></thead><tbody><tr><th scope="row">全部違う（1234）</th><td data-label="個数">5,040</td><td data-label="ボックス">0.24%</td><td data-label="理論値">37,500円</td></tr><tr><th scope="row">2つ同じ（1123）</th><td data-label="個数">4,320</td><td data-label="ボックス">0.12%</td><td data-label="理論値">75,000円</td></tr><tr><th scope="row">2つと2つ（1122）</th><td data-label="個数">270</td><td data-label="ボックス">0.06%</td><td data-label="理論値">150,000円</td></tr><tr><th scope="row">3つ同じ（1112）</th><td data-label="個数">360</td><td data-label="ボックス">0.04%</td><td data-label="理論値">225,000円</td></tr><tr><th scope="row">4つ同じ（1111）</th><td data-label="個数">10</td><td data-label="ボックス">―</td><td data-label="理論値">―</td></tr></tbody></table></div>
+<figure class="fg"><div class="bg2"><p class="bn2">全部違う</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:50.40%"></i></span><span class="bv2">50.4%</span></div></div><div class="bg2"><p class="bn2">2つ同じ</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:43.20%"></i></span><span class="bv2">43.2%</span></div></div><div class="bg2"><p class="bn2">3つ同じ</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:3.60%"></i></span><span class="bv2">3.6%</span></div></div><div class="bg2"><p class="bn2">2つと2つ</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:2.70%"></i></span><span class="bv2">2.7%</span></div></div><div class="bg2"><p class="bn2">4つ同じ</p><div class="br2"><span class="bl2">割合</span><span class="bt2x"><i style="width:0.10%"></i></span><span class="bv2">0.1%</span></div></div><figcaption>※ナンバーズ4の全10,000通りに占める型の割合</figcaption></figure>
+<ul>
+<li>ストレートの確率×理論値は、0.01%×90万円＝90円です。</li>
+<li>全部違う数字のボックスは、0.24%×37,500円＝90円です。ほかの型も、すべて90円になります。</li>
+<li>ナンバーズ4のセットについては、公式ページの確認が足りず、この記事では扱いません。4つ同じ数字のボックスの扱いも、確認していません。</li>
+</ul>
+
+<h2 id="h-buy">買い続けたときの確率</h2>
+<p><b>毎回同じ数字を買い続けても、当たる確率は少しずつしか上がりません。</b>前回の結果は、次の抽せんに影響しません。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※毎回同じ数字・同じ申込タイプを買い続けたとき、n回のうち1回以上当たる確率（毎回独立として計算）。ボックスは6通りの数字</caption><thead><tr><th scope="col">購入回数</th><th scope="col">3ストレート</th><th scope="col">3ボックス</th><th scope="col">3ミニ</th><th scope="col">4ストレート</th></tr></thead><tbody><tr><th scope="row">1回</th><td data-label="3ストレート">0.10%</td><td data-label="3ボックス">0.6%</td><td data-label="3ミニ">1.0%</td><td data-label="4ストレート">0.01%</td></tr><tr><th scope="row">50回</th><td data-label="3ストレート">4.88%</td><td data-label="3ボックス">26.0%</td><td data-label="3ミニ">39.5%</td><td data-label="4ストレート">0.50%</td></tr><tr><th scope="row">250回</th><td data-label="3ストレート">22.13%</td><td data-label="3ボックス">77.8%</td><td data-label="3ミニ">91.9%</td><td data-label="4ストレート">2.47%</td></tr><tr><th scope="row">500回</th><td data-label="3ストレート">39.36%</td><td data-label="3ボックス">95.1%</td><td data-label="3ミニ">99.3%</td><td data-label="4ストレート">4.88%</td></tr><tr><th scope="row">1,000回</th><td data-label="3ストレート">63.2%</td><td data-label="3ボックス">99.8%</td><td data-label="3ミニ">99.99%超</td><td data-label="4ストレート">9.5%</td></tr><tr><th scope="row">2,500回</th><td data-label="3ストレート">91.8%</td><td data-label="3ボックス">99.99%超</td><td data-label="3ミニ">99.99%超</td><td data-label="4ストレート">22.1%</td></tr></tbody></table></div>
+<figure class="tiles neu"><div class="tl"><p class="tn">22.1%</p><p class="tt">3ストレートを約1年（250回）買って、1回以上当たる</p></div><div class="tl"><p class="tn">2.5%</p><p class="tt">4ストレートを約1年（250回）買って、1回以上当たる</p></div><div class="tl"><p class="tn">63.2%</p><p class="tt">3ストレートを1,000回買って、1回以上当たる</p></div><figcaption>※毎回200円、同じ数字。約1年は、月〜金で年末年始を除くおよそ250回とした</figcaption></figure>
+<p>約1年は250回としました。3ストレートを毎回買うと、約1年で1回以上当たるのは5回に1回ほどです。1,000回買っても、63.2%です。</p>
+<div class="tablebox fit cmp kv"><table><caption>※当たる確率が50%を超える最初の回数（1回ごとの確率pから、(1−p)のn乗が0.5以下になる最小のn）</caption><thead><tr><th scope="col">申込</th><th scope="col">1回の確率</th><th scope="col">50%を超える回数</th></tr></thead><tbody><tr><th scope="row">3ミニ</th><td data-label="1回の確率">1%</td><td data-label="50%を超える回数">69回</td></tr><tr><th scope="row">3ボックス（6通り）</th><td data-label="1回の確率">0.6%</td><td data-label="50%を超える回数">116回</td></tr><tr><th scope="row">3ストレート</th><td data-label="1回の確率">0.1%</td><td data-label="50%を超える回数">693回</td></tr><tr><th scope="row">4ボックス（24通り）</th><td data-label="1回の確率">0.24%</td><td data-label="50%を超える回数">289回</td></tr><tr><th scope="row">4ストレート</th><td data-label="1回の確率">0.01%</td><td data-label="50%を超える回数">6,932回</td></tr></tbody></table></div>
+<ul>
+<li>3ストレートを毎回買って、当たる確率が50%を超えるのは、693回目です。250回で1年とすると、およそ2年9か月です。</li>
+<li>4ストレートでは、6,932回です。月〜金に毎回買っても、約28年です。</li>
+<li>「1,000分の1だから、1,000回買えば当たる」は誤りです。1,000回買っても、外れる確率が36.8%あります。</li>
+</ul>
+
+<h2 id="h-all">全部の数字を買うと</h2>
+<p><b>3けたの数字を、ストレートで1,000通りすべて1口ずつ買うと、200,000円です。</b>当たりは必ず1つ含まれますが、戻るのは、理論値で90,000円です。</p>
+<figure class="tiles neu"><div class="tl"><p class="tn">20万円</p><p class="tt">3ストレートを全1,000通り買う</p></div><div class="tl"><p class="tn">9万円</p><p class="tt">戻る当せん金（理論値）</p></div><div class="tl"><p class="tn">200万円</p><p class="tt">4ストレートを全10,000通り買う</p></div><figcaption>※200円×通り数。4ストレートの理論値は90万円</figcaption></figure>
+<p>ナンバーズ4で全10,000通りを買うと、200万円で、理論値は90万円です。どちらも、45%が戻る計算です。</p>
+<p>ほかのゲームの、購入額に対する戻りの割合は、<a href="/betting/house-edge">ゲーム別ハウスエッジ一覧</a>で比べられます。ロトの確率は<a href="/betting/loto">ロト6・ロト7・ミニロトの当せん確率</a>にまとめています。</p>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>全数は、000〜999・0000〜9999のすべてを1つずつ列挙して数えました。</b>確率は、当たる並びの数を全体の数で割ったものです。</p>
+<ol>
+<li>すべての数字を列挙し、並びの型（全部違う・2つ同じなど）に分けます。</li>
+<li>型ごとに、ボックスで当たる並びの数、ミニで当たる数、セットで当たる数を数えます。</li>
+<li>確率に公式の理論値をかけ、200円あたりの平均を分数で計算します。</li>
+</ol>
+<figure class="tiles t3"><div class="tl"><p class="tn">1,000通り</p><p class="tt">ナンバーズ3の全数字</p></div><div class="tl"><p class="tn">10,000通り</p><p class="tt">ナンバーズ4の全数字</p></div><div class="tl"><p class="tn">各2億回</p><p class="tt">乱数での確かめ</p></div><figcaption>※全数と分数計算、乱数が一致</figcaption></figure>
+<div class="tablebox fit txt wrap1"><table><caption>※当方の計算と、別実装・乱数・公式との照合（2026年12月28日時点）</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">全数の列挙</th><td>型の個数（720/270/10、5,040/4,320/270/360/10）、ボックスの当たる並び（6/3/1、24/12/6/4/1）、ミニ10通り、セットの当たり数（1と5、1と2）を数えた</td></tr><tr><th scope="row">分数計算（Fraction）</th><td>全申込タイプの「確率×理論値」が、いずれもちょうど90円になる</td></tr><tr><th scope="row">別実装：C言語の乱数（各2億回）</th><td>ストレート0.100%・ボックス0.599%・ミニ0.999%・4ボックス0.240%。全数との差は0.01ポイント以内</td></tr><tr><th scope="row">公式ページ</th><td>確率（1/1,000・約1/167・1/200・1/100）と理論値（90,000・15,000・52,500・7,500・9,000・37,500円）が、全数・計算と一致</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>みずほ銀行の公式ページは、自動取得ができず（アクセス拒否）、確認に使っていません。決まりと理論値は、宝くじ公式サイトのページで確認しました。</li>
+<li>過去の当せん番号の集計は、していません。確率は、全数を数えた理論の値です。</li>
+<li>セット（3けた）の理論値のうち、ダブル型（2つ同じ数字）の60,000円と15,000円は、ストレートの理論値との比から求めました。公式ページに載っているのは、全部違う数字の値です。</li>
+<li>2026年12月28日時点の決まりです。変わった場合は、公式の案内を確認してください。</li>
+</ul>
+
+<h2 id="h-ref">参考資料</h2>
+<p><b>決まりと理論値は、公式サイトの2ページで確認しました。</b>型の個数・期待値・買い続けたときの確率は、すべて当方の計算です。</p>
+<ul class="src">
+<li>宝くじ公式サイト「商品紹介 ナンバーズ3」（takarakuji-official.jp/brand/suji/lineup-numbers3/）。申込タイプ、理論値、確率、1口200円、最高額2,000万円を確認しました（2026年12月28日に確認）。</li>
+<li>宝くじ公式サイト「ナンバーズ4ってどんな宝くじ？」（takarakuji-official.jp/kuji/numbers/numbers4/feature.html）。ストレートの理論値90万円、ボックスの理論値37,500円、抽せん日（月〜金・年末年始を除く）を確認しました（2026年12月28日に確認）。</li>
+<li>「ナンバーズ3当せん金額理論値の計算」（lotnum.shichihuku.com/numbers3/n3_02calrironti.html）。ダブル型のボックスがストレートの1/3であること、当せん金額が当せん者数で割り振られる式を確認しました（2026年12月28日に確認）。</li>
+</ul>
+<ul>
+<li>宝くじは、20歳以上の人が買う決まりです。賭け事で無理をしないでください。日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/gambling/index.html">警察庁</a>）。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<ul class="faq">
+<li><span class="fq">ナンバーズ3のストレートが当たる確率は？</span><br>1/1,000（0.1%）です。000〜999の1,000通りから、1つが選ばれます。ナンバーズ4は、1/10,000です。</li>
+<li><span class="fq">ボックスはストレートの何倍当たりやすい？</span><br>全部違う数字なら6倍（0.6%）、2つ同じ数字なら3倍（0.3%）です。そのぶん、理論値は15,000円・30,000円と、ストレートの1/6・1/3になります。</li>
+<li><span class="fq">どの申込タイプが一番得？</span><br>確率×理論値は、どれも200円あたり90円で、差はありません。違うのは、当たる頻度と1回の金額です。</li>
+<li><span class="fq">当たる数字の偏りはある？</span><br>ありません。ただし、型の割合はあります。ナンバーズ3の72%は全部違う数字で、3つ同じ数字は1%です。1つ1つの数字の確率は、どれも同じです。</li>
+<li><span class="fq">前回出た数字は、次に出にくい？</span><br>関係ありません。抽せんは毎回独立で、前の結果は次の確率に影響しません。</li>
+</ul>
+
+<h2 id="h-end">まとめと次の一歩</h2>
+<figure class="tiles "><div class="tl"><p class="tn">1/1,000</p><p class="tt">3ストレート</p></div><div class="tl"><p class="tn">約1/167</p><p class="tt">3ボックス</p></div><div class="tl"><p class="tn">90円</p><p class="tt">全タイプ・200円あたり</p></div><figcaption>※全数の値と、確率×理論値</figcaption></figure>
+<ul>
+<li>ナンバーズ3のストレートは1/1,000、ボックスは約1/167（2つ同じ数字なら約1/333）、ミニは1/100です。</li>
+<li>ナンバーズ4のストレートは1/10,000で、ボックスは型で0.04〜0.24%です。</li>
+<li>確率×理論値は、全申込タイプで200円あたり90円（45%）です。当たりやすいほど、金額は小さくなります。</li>
+<li>買い続けても、前回の結果は関係ありません。3ストレートを約1年毎回買って、1回以上当たるのは22.1%です。</li>
+</ul>
+<p>次の1アクションは、同じ見方で、ほかの確率を並べることです。<a href="/betting/loto">ロトの当せん確率</a>、<a href="/betting/keno">キノの当たる確率</a>、<a href="/betting/renpai">連敗確率の計算</a>を、あわせて読めます。</p>
+
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/crazy-4-poker">クレイジー4ポーカーの控除率</a>
+  <a href="/betting/trente-et-quarante">トラント・エ・カラントの控除率</a>
+  <a href="/betting/red-dog">レッドドッグの控除率</a>
+  <a href="/betting/andar-bahar">アンダルバハールの控除率</a>
+  <a href="/betting/teen-patti">ティーンパッティの役の確率</a>
+  <a href="/betting/chinchiro">チンチロの役の確率と親子の期待値</a>
+  <a href="/betting/loto">ロト6・ロト7・ミニロトの当せん確率</a>
+  <a href="/betting/numbers">ナンバーズ3・4の当せん確率と期待値</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-11-12">2026年11月12日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
