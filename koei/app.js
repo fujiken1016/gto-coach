@@ -202,7 +202,7 @@
   };
 
   function roundBet(x) {
-    var v = Math.ceil(x / UNIT) * UNIT;
+    var v = Math.ceil(x / UNIT - 1e-9) * UNIT;   // J1604: 1000/(1.2-1)=5000.000000000001 が5100円に切り上がる誤差を除く
     return v < UNIT ? UNIT : v;
   }
 
@@ -584,6 +584,7 @@
         setTimeout(function () {
           if (view !== 'batch') return;
           var c = cfg();
+          if ((c.betMax < c.base || c.bankroll < c.base) && window.fx) window.fx.toast('ベース賭け金が、初期資金または1レースの上限より大きいため、1回も賭けられません（収支0円・続行不能100%と出ます）', { err: true, long: true });   // J1609
           trackRun('batch', c.system, c.ticket, c.runs);
           lastBatch = runBatch(c, seedOf(c), c.runs);
           renderBatch(false);

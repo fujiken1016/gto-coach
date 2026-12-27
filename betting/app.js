@@ -561,6 +561,8 @@
         setTimeout(function () {
           if (view !== 'batch') return;   // 途中でタブが変わっていたら結果を捨てる
           var c = cfg();
+          if (c.bankroll < c.base && window.fx) window.fx.toast('初期資金がベース賭け金より少ないため、1回も賭けられません（収支0円・破綻100%と出ます）', { err: true, long: true });   // J1604
+          if (c.base > c.tableMax && window.fx) window.fx.toast('ベース賭け金がテーブル上限を超えているため、1回も賭けられません（収支0円・破綻100%と出ます）', { err: true, long: true });   // J1609
           trackRun('batch', c, c.runs);
           lastBatch = runBatch(c, seedOf(c), c.runs);
           renderBatch(false);
