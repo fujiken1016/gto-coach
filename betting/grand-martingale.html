@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101018">
+<title>グランマーチンゲール法とは？必要資金・破産確率・期待値｜n回目に勝てば+n単位、8回続けるなら502単位</title>
+<meta name="description" content="グランマーチンゲール法（負けたら前回の2倍＋1単位）を、ヨーロピアンルーレットの赤黒で厳密に計算。n回目に勝つと+n単位、8回分の必要資金は502単位、8連敗は約207回に1回。期待値は−2.70%のまま。">
+<link rel="canonical" href="https://shoubu-lab.com/betting/grand-martingale">
+<meta property="og:title" content="グランマーチンゲール法とは？必要資金・破産確率・期待値｜n回目に勝てば+n単位、8回続けるなら502単位">
+<meta property="og:image" content="https://shoubu-lab.com/og_gto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://shoubu-lab.com/og_gto.jpg">
+<meta property="og:description" content="グランマーチンゲール法（負けたら前回の2倍＋1単位）を、ヨーロピアンルーレットの赤黒で厳密に計算。n回目に勝つと+n単位、8回分の必要資金は502単位、8連敗は約207回に1回。期待値は−2.70%のまま。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://shoubu-lab.com/betting/grand-martingale">
+<meta property="og:site_name" content="勝負ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"グランマーチンゲール法とは？必要資金・破産確率・期待値｜n回目に勝てば+n単位、8回続けるなら502単位","description":"グランマーチンゲール法（負けたら前回の2倍＋1単位）を、ヨーロピアンルーレットの赤黒で厳密に計算。n回目に勝つと+n単位、8回分の必要資金は502単位、8連敗は約207回に1回。期待値は−2.70%のまま。","mainEntityOfPage":"https://shoubu-lab.com/betting/grand-martingale","inLanguage":"ja","datePublished":"2026-12-29T12:00:00+09:00","dateModified":"2026-12-29T12:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"グランマーチンゲール法","item":"https://shoubu-lab.com/betting/grand-martingale"}]}</script>
+<link rel="stylesheet" href="/betting/app.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script src="/consent.js" data-ga="G-2VF02QTTNV" data-host="(^|\.)shoubu-lab\.com$"></script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>
+/* === 勝負ラボ 共通ツールナビ (SL-TOOLS-NAV v1) === */
+.sl-tools{
+  --slt-ink:var(--text,var(--ink,var(--txt,var(--d-text,#f2f2f7))));
+  --slt-sub:var(--sub,var(--ink-dim,var(--d-text-muted,#a9a9be)));
+  --slt-line:var(--border,var(--line,var(--d-line,#2b2b3a)));
+  --slt-acc:var(--gold,var(--warn,#ffd23e));
+  margin:32px 0 20px;padding:18px 0 2px;
+  border-top:1px solid var(--slt-line);
+}
+.sl-tools__lead{margin:0 0 12px;padding:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--slt-acc);}
+.sl-tools__list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.sl-tools__list li{margin:0;padding:0;}
+.sl-tools__list li::before{content:none;}
+.sl-tools a,.sl-tools .sl-tools__cur{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  min-height:48px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--slt-line);background:rgba(0,0,0,.28);
+  color:var(--slt-ink);text-decoration:none;margin:0;
+}
+.sl-tools a:hover{border-color:var(--slt-acc);background:rgba(0,0,0,.45);}
+.sl-tools .sl-tools__cur{border-style:dashed;}
+.sl-tools__t{font-size:16px;font-weight:700;line-height:1.3;}
+.sl-tools__d{font-size:14px;line-height:1.8;color:var(--slt-sub);}
+@media(max-width:420px){.sl-tools__list{grid-template-columns:1fr;}}
+</style>
+<style id="j936-typo">
+/* J936 孤立文字：文節の途中で折らず、行の長さをそろえる（K86・日本語組版） */
+h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.back,.tn,.tt{word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:360px){.tn{font-size:20px}}
+</style>
+<!-- cta:v1 --><link rel="stylesheet" href="/cta.css?v=20261204"><link rel="stylesheet" href="/cta-tokens.css?v=20261204"><!-- wp7:v1 --><link rel="stylesheet" href="/wp7.css?v=20261204"><!-- /wp7:v1 --><link rel="stylesheet" href="/slhd.css?v=j1399">
+<link rel="stylesheet" href="/j1446.css?v=4">
+<link rel="stylesheet" href="/betting/gm.css?v=j1434">
+<style>
+/* /betting/grand-martingale 専用（共通の app.css は変更しない） */
+.bt2 .notice,.bt2 .notice b,.bt2 .lead{font-size:14px}
+.bt2 .tablebox th{white-space:nowrap;vertical-align:bottom}
+.bt2 .tablebox th[scope=row]{text-align:left;white-space:nowrap}
+.bt2 .tablebox td{white-space:nowrap}
+.bt2 .tablebox table{min-width:420px;font-size:14px}.bt2 .tablebox th{font-size:14px}
+.bt2 .tablebox caption{white-space:normal;text-align:left;font-size:14px;color:var(--sub);padding:6px 10px}
+.fg{margin:14px 0 18px}.bg2{margin:0 0 12px}.bn2{margin:0 0 2px;font-weight:700;font-size:14.5px;color:#fff}
+.br2{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.7;color:#dcdce8}
+.bl2{flex:0 0 5.4em;color:var(--sub)}.bt2x{flex:1;display:block;background:var(--panel2);border-radius:9999px;height:10px;overflow:hidden}
+.bt2x i{display:block;height:10px;border-radius:9999px;background:var(--cyan)}.bv2{flex:0 0 5.8em;text-align:right;font-variant-numeric:tabular-nums}
+.fg figcaption{color:var(--sub);font-size:14px;margin-top:6px;line-height:1.7}
+.bt2 h2,.bt2 h3,.bt2 .toc a{word-break:auto-phrase;text-wrap:pretty}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.tocT{font-weight:700;margin:0 0 2px;color:#fff;font-size:14.5px}
+.toc ol{margin:0 0 0 20px}.toc li{margin:0}.toc a{display:inline-block;padding:13px 0;line-height:1.6;font-size:14.5px}
+.bt2 .crumb,.bt2 footer,.bt2 footer div,.bt2 .eq .small{font-size:14px}
+.bt2 .tablebox::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:6px 10px 0}
+@media(min-width:640px){.bt2 .tablebox::before{display:none}}
+.bt2 .tnote{font-size:14px;color:var(--sub);margin:-4px 0 12px}
+.bt2 article li>a:first-child:last-child{display:inline-block;padding:11px 0}
+
+/* J701: 数字を大きく出すタイル（D7）と、図の凡例 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.tl{background:var(--panel2);border-radius:14px;padding:12px 12px}
+.tl p{margin:0}.tn{font-size:28px;line-height:1.25;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums}
+.tt{font-size:14px;line-height:1.6;color:var(--sub);margin-top:4px}
+.tiles figcaption{grid-column:1/-1;color:var(--sub);font-size:14px;line-height:1.7}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{overflow-wrap:anywhere}
+@media(max-width:420px){.tl{padding:10px 9px}.tn{font-size:22px}.tt{font-size:14px;line-height:1.5}}
+.tablebox.fit::before{display:none}.tablebox.fit table{min-width:0}.tablebox.fit th,.tablebox.fit td{white-space:normal}.tablebox.fit th[scope=row]{text-align:left}
+.bt2 .tablebox.fit th,.bt2 .tablebox.fit th[scope=row],.bt2 .tablebox.fit td{white-space:normal;vertical-align:middle}
+.bt2 .tablebox.fit td:first-child{max-width:none}
+.bt2 .fq{color:#fff;font-weight:600}.bt2 ul.faq{margin:0 0 0 18px}.bt2 ul.faq li{margin:0 0 10px}
+.bt2 .tablebox.wrap1 th[scope=row],.bt2 .tablebox.wrap1 th[scope=col]{white-space:normal;min-width:0;vertical-align:middle}.bt2 .tablebox.wrap1 td{white-space:normal}.bt2 .tablebox.kv tbody td[data-label]::before{font-size:16px}.bt2 .tt{font-size:16px}.bt2 details.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--cyan);font-size:16px}.bt2 details.more{margin:0 0 14px}.bt2 .tablebox td,.bt2 .tablebox th{font-variant-numeric:tabular-nums}.bt2 .tiles.neu .tn{color:var(--text)}.bt2 .tablebox.fit th[scope=col]{white-space:nowrap}.bt2 .tablebox.txt td,.bt2 .tablebox.txt th[scope=col]{text-align:left}.bt2 .tablebox.txt th[scope=row]{min-width:6.5em;white-space:nowrap}.bt2 .tablebox.fit th[scope=row]{min-width:6em;text-wrap:balance}.bt2 .tablebox.fit td:not(:first-child){white-space:nowrap}.bt2 .tablebox.txt td:not(:first-child){white-space:normal}.bt2 .tablebox.cmp th[scope=row]{min-width:0;white-space:normal}.bt2 .tablebox.cmp th,.bt2 .tablebox.cmp td{padding-left:7px;padding-right:7px}.bt2 .tablebox.cmp th[scope=col]{white-space:nowrap;line-height:1.4}.bt2 .tablebox.cmp td{white-space:nowrap}@media(max-width:420px){.bt2 .tiles{grid-template-columns:1fr}.bt2 .tn{font-size:26px;white-space:nowrap}}@media(min-width:700px){.bt2 .tablebox.cmp th[scope=row]{white-space:nowrap}}.bt2 .tablebox.pad th,.bt2 .tablebox.pad td{padding-left:8px;padding-right:8px}.bt2 .tablebox.pad th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.sd th[scope=row]{min-width:9em;white-space:nowrap}.bt2 .tablebox.txt th[scope=row]{min-width:7.8em}.bt2 .tablebox.gr table{min-width:0;width:100%;table-layout:fixed}.bt2 .tablebox.gr th,.bt2 .tablebox.gr td{padding:0;text-align:center;font-size:14px;line-height:1.2;height:36px;white-space:nowrap}.bt2 .tablebox.gr th[scope=row]{width:2.6em;min-width:0;font-size:14px;text-align:center}.bt2 .tablebox.gr thead th{height:34px}.bt2 .tablebox.gr::before{display:none}.bt2 .tablebox.gr td.a3{background:color-mix(in srgb,var(--mint) 34%,transparent);color:#fff;font-weight:700}.bt2 .tablebox.gr td.a1{background:color-mix(in srgb,var(--gold) 26%,transparent);color:#fff}.bt2 .tablebox.gr td.a0{background:rgba(255,255,255,.05);color:var(--sub)}.bt2 .tablebox.gr td.mx{opacity:.62;font-style:italic}.bt2 .gkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px;font-size:14px;line-height:1.6}.bt2 .gkey span{display:inline-flex;align-items:center;gap:6px}.bt2 .gkey i{display:inline-block;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-style:normal;font-size:14px}.bt2 .tablebox.rn td,.bt2 .tablebox.rn th[scope=col]:not(:first-child){text-align:right}.bt2 .tablebox.rn td{white-space:nowrap}.bt2 .tablebox.rn th[scope=row]{min-width:0;width:2.6em;text-align:center}.bt2 .tablebox.rn th,.bt2 .tablebox.rn td{padding-left:8px;padding-right:8px}.bt2 .tablebox.rn th[scope=col]{white-space:normal;line-height:1.4;vertical-align:bottom}.bt2 .tablebox.n2 td:nth-child(2),.bt2 .tablebox.n2 th[scope=col]:nth-child(2){text-align:right}</style>
+</head>
+<body class="bt2">
+<div class="wrap">
+
+<div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ グランマーチンゲール法</div>
+<h1>グランマーチンゲール法の必要資金と期待値：8回続けるなら502単位</h1>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-29">2026年12月29日</time></dd></div><div><dt>検証方法</dt><dd>分数による厳密計算＋全経路の列挙による別実装＋乱数（400万サイクル）との照合・Wikipediaの63単位の例の再現</dd></div></dl><p class="gm-go"><a href="/betting/martingale">マーチンゲール法</a><a href="/betting/hasan">破産確率の計算機</a></p></aside>
+<figure class="eye"><img src="/betting/img/chips-1024.webp" srcset="/betting/img/chips-640.webp 640w, /betting/img/chips-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="積み上がるチップのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
+<div class="notice">
+<b>このページについて</b>：賭け金の増え方と確率の計算を確かめるための学習用の解説です。
+<b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b>
+表示される数値はすべて計算上のもので、オンラインカジノ等の紹介・誘導も行いません。賭けを勧めるページでも、勝つ方法を案内するページでもありません。
+</div>
+<div class="lead">
+<p><b>グランマーチンゲール法は、負けたら「前回の2倍＋1単位」を賭け、勝つまで続ける方法です。</b>賭け金は1→3→7→15→31と増えます。</p>
+<p>n回目に初めて勝つと、それまでの負けを取り戻したうえで、<b>ちょうどn単位</b>が残ります。8回まで続けるための資金は<b>502単位</b>で、マーチンゲール法の255単位の約2倍です。</p>
+<p>ヨーロピアンルーレットの赤黒で計算すると、8連敗は約207回に1回です。期待値は、平均の賭け総額の−2.70%のまま変わりません。</p>
+<figure class="tiles "><div class="tl"><p class="tn">502単位</p><p class="tt">8回分の必要資金（マーチンゲール法は255）</p></div><div class="tl"><p class="tn">0.48%</p><p class="tt">8連敗して続けられなくなる確率</p></div><div class="tl"><p class="tn">−2.70%</p><p class="tt">平均の賭け総額に対する期待値</p></div><figcaption>※ヨーロピアンルーレットの赤黒。分数で厳密に計算</figcaption></figure>
+</div>
+
+<details class="toc" id="toc"><summary>目次（9項目）</summary><ol>
+<li><a href="#h-rule">賭け方と、勝ったときの利益</a></li>
+<li><a href="#h-need">必要資金はマーチンゲール法の約2倍</a></li>
+<li><a href="#h-lose">連敗はどれくらい起きるか</a></li>
+<li><a href="#h-ev">期待値は変わらない</a></li>
+<li><a href="#h-same">同じ資金で比べると</a></li>
+<li><a href="#h-long">繰り返すと、資金はどうなるか</a></li>
+<li><a href="#h-how">数え方と確かめ方</a></li>
+<li><a href="#h-ref">参考資料</a></li>
+<li><a href="#h-faq">よくある質問</a></li>
+</ol></details>
+
+
+<h2 id="h-rule">賭け方と、勝ったときの利益</h2>
+<p><b>最初は基準額（1単位）を賭け、負けたら次は「直前の賭け金×2＋1単位」を賭けます。</b>勝ったら、最初の1単位に戻します。</p>
+<p>基準額が100円なら、賭け金は次のように増えます。</p>
+<ul>
+<li>1回目：100円</li><li>2回目：300円</li><li>3回目：700円</li><li>4回目：1,500円</li><li>5回目：3,100円</li>
+</ul>
+<p class="tnote">※基準額100円の例。賭け金は2のn乗−1単位（2026年12月29日時点の当方の計算）</p>
+<p>どこで勝っても、利益はきれいに決まります。<b>n回目に初めて勝つと、利益はn単位</b>です。</p>
+<ul>
+<li>n回目の賭け金は、2のn乗−1単位です。</li>
+<li>それまでの負けの合計は、2のn乗−n−1単位です。</li>
+<li>差し引きすると、n単位が残ります。3回目に勝てば+3、8回目に勝てば+8です。</li>
+</ul>
+<div class="tablebox fit cmp kv"><table><caption>※基準額を1単位としたとき。「それまでの負け」は、n−1回続けて負けた時点の損失の合計。マーチンゲール法は、同じn回目の賭け金と、n回目まで負けたときの累計</caption><thead><tr><th scope="col">回目</th><th scope="col">賭け金</th><th scope="col">それまでの負け</th><th scope="col">勝ったときの利益</th><th scope="col">n回目まで負けたときの累計</th><th scope="col">（参考）マーチンゲール法の賭け金</th><th scope="col">（参考）同・累計</th></tr></thead><tbody><tr><th scope="row">1回目</th><td data-label="賭け金">1</td><td data-label="それまでの負け">0</td><td data-label="勝ったときの利益">+1</td><td data-label="n回目まで負けたときの累計">1</td><td data-label="（参考）マーチンゲール法の賭け金">1</td><td data-label="（参考）同・累計">1</td></tr><tr><th scope="row">2回目</th><td data-label="賭け金">3</td><td data-label="それまでの負け">1</td><td data-label="勝ったときの利益">+2</td><td data-label="n回目まで負けたときの累計">4</td><td data-label="（参考）マーチンゲール法の賭け金">2</td><td data-label="（参考）同・累計">3</td></tr><tr><th scope="row">3回目</th><td data-label="賭け金">7</td><td data-label="それまでの負け">4</td><td data-label="勝ったときの利益">+3</td><td data-label="n回目まで負けたときの累計">11</td><td data-label="（参考）マーチンゲール法の賭け金">4</td><td data-label="（参考）同・累計">7</td></tr><tr><th scope="row">4回目</th><td data-label="賭け金">15</td><td data-label="それまでの負け">11</td><td data-label="勝ったときの利益">+4</td><td data-label="n回目まで負けたときの累計">26</td><td data-label="（参考）マーチンゲール法の賭け金">8</td><td data-label="（参考）同・累計">15</td></tr><tr><th scope="row">5回目</th><td data-label="賭け金">31</td><td data-label="それまでの負け">26</td><td data-label="勝ったときの利益">+5</td><td data-label="n回目まで負けたときの累計">57</td><td data-label="（参考）マーチンゲール法の賭け金">16</td><td data-label="（参考）同・累計">31</td></tr><tr><th scope="row">6回目</th><td data-label="賭け金">63</td><td data-label="それまでの負け">57</td><td data-label="勝ったときの利益">+6</td><td data-label="n回目まで負けたときの累計">120</td><td data-label="（参考）マーチンゲール法の賭け金">32</td><td data-label="（参考）同・累計">63</td></tr><tr><th scope="row">7回目</th><td data-label="賭け金">127</td><td data-label="それまでの負け">120</td><td data-label="勝ったときの利益">+7</td><td data-label="n回目まで負けたときの累計">247</td><td data-label="（参考）マーチンゲール法の賭け金">64</td><td data-label="（参考）同・累計">127</td></tr><tr><th scope="row">8回目</th><td data-label="賭け金">255</td><td data-label="それまでの負け">247</td><td data-label="勝ったときの利益">+8</td><td data-label="n回目まで負けたときの累計">502</td><td data-label="（参考）マーチンゲール法の賭け金">128</td><td data-label="（参考）同・累計">255</td></tr><tr><th scope="row">9回目</th><td data-label="賭け金">511</td><td data-label="それまでの負け">502</td><td data-label="勝ったときの利益">+9</td><td data-label="n回目まで負けたときの累計">1,013</td><td data-label="（参考）マーチンゲール法の賭け金">256</td><td data-label="（参考）同・累計">511</td></tr><tr><th scope="row">10回目</th><td data-label="賭け金">1,023</td><td data-label="それまでの負け">1,013</td><td data-label="勝ったときの利益">+10</td><td data-label="n回目まで負けたときの累計">2,036</td><td data-label="（参考）マーチンゲール法の賭け金">512</td><td data-label="（参考）同・累計">1,023</td></tr></tbody></table></div>
+<p>マーチンゲール法は、いつ勝っても利益は1単位です。グランマーチンゲール法は、遅く勝つほど利益が増えます。そのかわり、賭け金も累計も速く増えます。</p>
+<ul>
+<li>この賭け方の定義は、解説サイトの説明（「前回の2倍＋最初の賭け金」）に沿っています。一次資料にあたる出典は見つけられませんでした。</li>
+<li>実際のカジノでは、賭け金の上限があります。このページでは、上限は考えず、資金だけで続けられる回数を計算しています。</li>
+</ul>
+
+<h2 id="h-need">必要資金はマーチンゲール法の約2倍</h2>
+<p><b>8回まで続けるための資金は、グランマーチンゲール法で502単位、マーチンゲール法で255単位です。</b>どの回数でも約2倍で、回数が増えるほど2倍に近づきます（5回で1.8倍、8回で1.97倍）。</p>
+<p>基準額が100円なら、8回分の502単位は50,200円です。10回分の2,036単位は203,600円になります。</p>
+<figure class="tiles neu"><div class="tl"><p class="tn">255</p><p class="tt">マーチンゲール法・8回分（単位）</p></div><div class="tl"><p class="tn">502</p><p class="tt">グランマーチンゲール法・8回分（単位）</p></div><div class="tl"><p class="tn">2,036</p><p class="tt">グランマーチンゲール法・10回分（単位）</p></div><figcaption>※基準額を1単位とした累計。表は上の項目</figcaption></figure>
+<p class="tnote">※基準額100円に直した金額（2026年12月29日時点の当方の計算）</p>
+<p>利益は、8回目に勝ってやっと+8単位です。502単位を用意しても、約86.5%は3回目までに勝ち、利益は1〜3単位です。次の項目で、連敗の起きやすさを見ます。</p>
+
+<h2 id="h-lose">連敗はどれくらい起きるか</h2>
+<p><b>赤黒で負ける確率は、1回あたり51.35%です。</b>0があるので、50%を少し上回ります。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※ヨーロピアンルーレット（0を含む37マス）の赤黒。1回に負ける確率は19/37＝51.35%。k回続けて負ける確率は(19/37)のk乗。すべて分数で計算</caption><thead><tr><th scope="col">連敗数</th><th scope="col">確率</th><th scope="col">頻度の目安</th></tr></thead><tbody><tr><th scope="row">1連敗</th><td data-label="確率">51.35%</td><td data-label="頻度の目安">約1.9回に1回</td></tr><tr><th scope="row">2連敗</th><td data-label="確率">26.37%</td><td data-label="頻度の目安">約3.8回に1回</td></tr><tr><th scope="row">3連敗</th><td data-label="確率">13.54%</td><td data-label="頻度の目安">約7.4回に1回</td></tr><tr><th scope="row">4連敗</th><td data-label="確率">6.95%</td><td data-label="頻度の目安">約14回に1回</td></tr><tr><th scope="row">5連敗</th><td data-label="確率">3.57%</td><td data-label="頻度の目安">約28回に1回</td></tr><tr><th scope="row">6連敗</th><td data-label="確率">1.83%</td><td data-label="頻度の目安">約55回に1回</td></tr><tr><th scope="row">7連敗</th><td data-label="確率">0.942%</td><td data-label="頻度の目安">約106回に1回</td></tr><tr><th scope="row">8連敗</th><td data-label="確率">0.484%</td><td data-label="頻度の目安">約207回に1回</td></tr><tr><th scope="row">9連敗</th><td data-label="確率">0.248%</td><td data-label="頻度の目安">約403回に1回</td></tr><tr><th scope="row">10連敗</th><td data-label="確率">0.128%</td><td data-label="頻度の目安">約784回に1回</td></tr></tbody></table></div>
+<figure class="tiles neu"><div class="tl"><p class="tn">約28回</p><p class="tt">5連敗は、これに1回</p></div><div class="tl"><p class="tn">約207回</p><p class="tt">8連敗は、これに1回</p></div><div class="tl"><p class="tn">約784回</p><p class="tt">10連敗は、これに1回</p></div><figcaption>※上の表の値。ヨーロピアンルーレット赤黒の実測ではなく厳密計算（2026年12月29日時点）</figcaption></figure>
+<ul>
+<li>5連敗は約28回に1回、8連敗は約207回に1回です。</li>
+<li>8連敗は、平均で約207回に1回です。200回続けても1回も起きない可能性が、約38%あります。</li>
+<li>直前に負けても、次に勝ちやすくはなりません。毎回独立です。</li>
+</ul>
+
+<h2 id="h-ev">期待値は変わらない</h2>
+<p><b>賭け金の増やし方を変えても、期待値は「平均の賭け総額×−2.70%」のままです。</b>ヨーロピアンルーレットの赤黒は、1回あたりの期待値が賭け金の−1/37（−2.70%）だからです。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※グランマーチンゲール法。資金の都合で最大m回まで賭け、m連敗したら打ち切る（続けられなくなる＝このページでの「破綻」）として、1サイクル（最初の勝ちか、m連敗で終わるまで）を厳密に計算。単位は基準額。ヨーロピアンルーレット赤黒</caption><thead><tr><th scope="col">最大回数</th><th scope="col">必要資金（単位）</th><th scope="col">m連敗（破綻）</th><th scope="col">勝ちで終わったときの平均利益</th><th scope="col">1サイクルの期待値</th><th scope="col">平均の賭け総額</th><th scope="col">期待値÷賭け総額</th></tr></thead><tbody><tr><th scope="row">5回まで</th><td data-label="必要資金（単位）">57</td><td data-label="m連敗（破綻）">3.571%</td><td data-label="勝ちで終わったときの平均利益">+1.87</td><td data-label="1サイクルの期待値">-0.232</td><td data-label="平均の賭け総額">8.57</td><td data-label="期待値÷賭け総額">-2.70%</td></tr><tr><th scope="row">6回まで</th><td data-label="必要資金（単位）">120</td><td data-label="m連敗（破綻）">1.834%</td><td data-label="勝ちで終わったときの平均利益">+1.94</td><td data-label="1サイクルの期待値">-0.293</td><td data-label="平均の賭け総額">10.82</td><td data-label="期待値÷賭け総額">-2.70%</td></tr><tr><th scope="row">8回まで</th><td data-label="必要資金（単位）">502</td><td data-label="m連敗（破綻）">0.484%</td><td data-label="勝ちで終わったときの平均利益">+2.02</td><td data-label="1サイクルの期待値">-0.420</td><td data-label="平均の賭け総額">15.55</td><td data-label="期待値÷賭け総額">-2.70%</td></tr><tr><th scope="row">10回まで</th><td data-label="必要資金（単位）">2,036</td><td data-label="m連敗（破綻）">0.128%</td><td data-label="勝ちで終わったときの平均利益">+2.04</td><td data-label="1サイクルの期待値">-0.556</td><td data-label="平均の賭け総額">20.56</td><td data-label="期待値÷賭け総額">-2.70%</td></tr></tbody></table></div>
+<ul>
+<li>最右列は、どの回数でも−2.70%です。計算で確かめました。</li>
+<li>1サイクルの期待値がマイナスに大きくなるのは、必要資金を増やすほど、平均の賭け総額が増えるからです。</li>
+<li>8回まで続けると、勝ちで終わったときの平均利益は+2.02単位です。破綻（0.48%）したときの損失502単位が、これを打ち消して、期待値は−0.42単位になります。</li>
+</ul>
+<p class="tnote">※表の値は、400万サイクルの乱数でも確かめた（実測：8回で平均−0.447単位）</p>
+<p>大きな損失が、まれに起きて、小さな利益が、たびたび続く形です。「勝てることが多い」ことと、「得をする」ことは別です。</p>
+
+<h2 id="h-same">同じ資金で比べると</h2>
+<p><b>同じ資金なら、グランマーチンゲール法は続けられる回数が1回ぶん少なくなります。</b>利益は大きくなりますが、破綻する確率は、約2倍です。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※手持ち資金B単位で、払える最大回数まで賭けるとして比較。カッコ内は、その回数ぶん連敗して続けられなくなる確率。期待値は1サイクルあたり（単位）</caption><thead><tr><th scope="col">手持ち資金（単位）</th><th scope="col">グランマーチンゲール法</th><th scope="col">期待値</th><th scope="col">マーチンゲール法</th><th scope="col">期待値</th></tr></thead><tbody><tr><th scope="row">100</th><td data-label="グランマーチンゲール法">5回（3.57%）</td><td data-label="期待値">-0.232</td><td data-label="マーチンゲール法">6回（1.83%）</td><td data-label="期待値">-0.174</td></tr><tr><th scope="row">500</th><td data-label="グランマーチンゲール法">7回（0.94%）</td><td data-label="期待値">-0.355</td><td data-label="マーチンゲール法">8回（0.48%）</td><td data-label="期待値">-0.238</td></tr><tr><th scope="row">1,000</th><td data-label="グランマーチンゲール法">8回（0.48%）</td><td data-label="期待値">-0.420</td><td data-label="マーチンゲール法">9回（0.25%）</td><td data-label="期待値">-0.271</td></tr><tr><th scope="row">5,000</th><td data-label="グランマーチンゲール法">11回（0.07%）</td><td data-label="期待値">-0.626</td><td data-label="マーチンゲール法">12回（0.03%）</td><td data-label="期待値">-0.377</td></tr></tbody></table></div>
+<ul>
+<li>資金1,000単位なら、グランマーチンゲール法は8回まで、マーチンゲール法は9回まで続けられます。</li>
+<li>破綻する確率は、0.48%と0.25%です。約2倍です。</li>
+<li>資金が増えても、期待値はグランマーチンゲール法のほうが、マイナスが大きくなります。</li>
+</ul>
+<figure class="tiles neu"><div class="tl"><p class="tn">0.48%</p><p class="tt">グランマーチンゲール法・資金1,000単位で破綻</p></div><div class="tl"><p class="tn">0.25%</p><p class="tt">マーチンゲール法・同じ資金で破綻</p></div><div class="tl"><p class="tn">2.0倍</p><p class="tt">勝ちで終わったときの平均利益（約2単位対1単位）</p></div><figcaption>※ヨーロピアンルーレットの赤黒。破綻は、続けられる最大回数まで連敗する確率</figcaption></figure>
+<p class="tnote">※破綻確率0.48%・0.25%は、上の表の値（2026年12月29日時点の計算）</p>
+<p>平均利益は約2倍、破綻の確率も約2倍です。賭け方を変えても、リスクを買って利益を増やしただけで、有利にはなりません。</p>
+
+<h2 id="h-long">繰り返すと、資金はどうなるか</h2>
+<p><b>1サイクルの破綻が小さくても、繰り返すと積み上がります。</b>(1−破綻確率)をサイクル数だけかけると、無事に続く確率が出ます。毎サイクル資金が1,000単位に戻る前提の計算です。実際は期待値がマイナスで資金が減るため、これより早く続けられなくなります。</p>
+<div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※手持ち資金1,000単位、ヨーロピアンルーレット赤黒。1サイクル＝最初の勝ちか、最大回数まで連敗して終わるまで。破綻は、最大回数まで連敗して、次の賭け金が払えず続けられなくなること。(1−破綻確率)のn乗</caption><thead><tr><th scope="col">方法</th><th scope="col">1サイクルの破綻</th><th scope="col">破綻までの平均</th><th scope="col">100サイクル無事</th><th scope="col">500サイクル無事</th></tr></thead><tbody><tr><th scope="row">グランマーチンゲール法（8回まで・必要502）</th><td data-label="1サイクルの破綻">0.48%</td><td data-label="破綻までの平均">約207サイクル</td><td data-label="100サイクル無事">61.6%</td><td data-label="500サイクル無事">8.9%</td></tr><tr><th scope="row">マーチンゲール法（9回まで・必要511）</th><td data-label="1サイクルの破綻">0.25%</td><td data-label="破綻までの平均">約403サイクル</td><td data-label="100サイクル無事">78.0%</td><td data-label="500サイクル無事">28.9%</td></tr></tbody></table></div>
+<figure class="tiles neu"><div class="tl"><p class="tn">38.4%</p><p class="tt">グランマーチンゲール法：100サイクルで一度は破綻する確率</p></div><div class="tl"><p class="tn">8.9%</p><p class="tt">同：500サイクル無事</p></div><div class="tl"><p class="tn">28.9%</p><p class="tt">マーチンゲール法：500サイクル無事</p></div><figcaption>※資金1,000単位。上の表の値（厳密計算・2026年12月29日時点）</figcaption></figure>
+<ul>
+<li>グランマーチンゲール法は、100サイクル続けるうちに、38.4%の確率で一度は破綻します。</li>
+<li>500サイクルまで無事に続く確率は、8.9%です。マーチンゲール法は、28.9%です。</li>
+<li>破綻すると、それまでに賭けた502単位が一度に失われます。</li>
+</ul>
+<p class="tnote">※100サイクル・500サイクルの値は、表の破綻確率から計算（2026年12月29日時点）</p>
+<p>500サイクルでは、91.1%の確率で一度は破綻する計算です。1サイクルごとの利益は小さく、損失は一度に大きく出ます。</p>
+<p>ほかの賭け方との比較は、<a href="/betting/martingale">マーチンゲール法</a>、<a href="/betting/dalembert">ダランベール法</a>、<a href="/betting/paroli">パーレー法</a>のページで確かめられます。連敗の確率は<a href="/betting/renpai">連敗確率の計算機</a>、資金が尽きる確率は<a href="/betting/hasan">破産確率の計算機</a>で出せます。</p>
+
+<h2 id="h-how">数え方と確かめ方</h2>
+<p><b>1サイクルを「n回目に初めて勝つ」か「m連敗」に分け、確率と損益をかけて足しました。</b>ヨーロピアンルーレットの赤黒は、勝つ確率が18/37、負ける確率が19/37、配当は1倍です。</p>
+<ol>
+<li>n回目に初めて勝つ確率は、(19/37)のn−1乗×18/37です。</li>
+<li>そのときの損益は、n回目の賭け金−それまでの負けの合計で、n単位になります。</li>
+<li>m連敗する確率は(19/37)のm乗で、損失はm回分の賭け金の合計です。</li>
+<li>確率と損益をかけて足したものが、1サイクルの期待値です。</li>
+</ol>
+<div class="tablebox fit txt wrap1"><table><caption>※当方の計算と、別実装・乱数・外部の例との照合（2026年12月29日）</caption><thead><tr><th scope="col">突き合わせ</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">分数計算（Fraction）</th><td>n回目に勝った利益がnになること、期待値÷賭け総額が全回数で−1/37になることを確かめた</td></tr><tr><th scope="row">別実装：全経路の列挙</th><td>5回・8回・10回まで。確率の合計が1になり、期待値が一致（8回で−0.4203単位、破綻0.4835%）</td></tr><tr><th scope="row">乱数（400万サイクル・8回まで）</th><td>平均−0.447単位・破綻0.489%。厳密値との差は、標準誤差の約1.6倍以内</td></tr><tr><th scope="row">外部の例の再現</th><td>Wikipediaの「63単位でマーチンゲール法（米国式の0と00あり）」の期待値−0.360374を、同じ方法で再現</td></tr></tbody></table></div>
+<p>確認していないことも、書いておきます。</p>
+<ul>
+<li>実際のカジノの賭け金の上限やルールは、確認していません。上限があれば、続けられる回数はもっと少なくなります。</li>
+<li>グランマーチンゲール法の定義の一次資料は、見つけられていません。上の定義は、解説サイトの説明に沿ったものです。</li>
+<li>0で賭け金が半分戻るルール（ラ・パルタージュ）などは、計算に入れていません。控除率は約1.35%に下がります。</li>
+</ul>
+
+<h2 id="h-ref">参考資料</h2>
+<p><b>賭け方の定義は解説サイト、ルーレットのルールは百科事典で確認しました。</b>必要資金・確率・期待値は、すべて当方の計算です。</p>
+<ul class="src">
+<li>EBC「グランマーチンゲール法｜特徴と使い方」（ebc.com/jp/forex/266834.html）。「前回の2倍＋最初の賭け金」の定義と、100円・300円・700円の例を確認しました。必要資金・破綻の確率・期待値の数字は載っていませんでした（2026年12月29日に確認）。</li>
+<li>Wikipedia「Roulette」（en.wikipedia.org/wiki/Roulette）。ヨーロピアンは37マス、赤黒の配当は1倍、控除率は2.70%（2026年12月29日に確認）。</li>
+<li>Wikipedia「Martingale (betting system)」（en.wikipedia.org/wiki/Martingale_(betting_system)）。63単位の例（期待値約−0.360374単位）を、計算の検算に使いました（2026年12月29日に確認）。</li>
+</ul>
+<ul>
+<li>日本国内でのオンラインカジノ等の賭博は、賭博罪の対象になり得ます。賭け事で無理をしないでください。</li>
+<li>2025年9月25日に、ギャンブル等依存症対策基本法の一部を改正する法律（改正法・令和7年法律第76号）が施行されました。国内の不特定の者に向けた、違法オンラインギャンブル等への誘導は、禁じられています（<a href="https://www.npa.go.jp/bureau/safetylife/hoan/onlinecasino/onlinecasino.html">警察庁</a>）。</li>
+</ul>
+<p>賭け事で悩んでいるときは、お近くの保健所や精神保健福祉センターで、ギャンブル等依存症の相談ができます（こころの健康相談統一ダイヤル：0570-064-556、<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000070789.html">厚生労働省「依存症対策」</a>）。</p>
+
+<h2 id="h-faq">よくある質問</h2>
+<p class="tnote">※FAQの数値は、すべて上の表の値（ヨーロピアンルーレット赤黒・2026年12月29日時点の計算）</p>
+<ul class="faq">
+<li><span class="fq">グランマーチンゲール法とは？</span><br>負けたら「前回の賭け金×2＋1単位」を賭け、勝ったら1単位に戻す方法です。賭け金は1、3、7、15、31と増えます。</li>
+<li><span class="fq">勝ったら、いくら利益が出る？</span><br>n回目に初めて勝つと、n単位の利益です。3回目なら+3、8回目なら+8です。マーチンゲール法は、いつ勝っても+1です。</li>
+<li><span class="fq">必要資金はいくら？</span><br>8回分で502単位、10回分で2,036単位です。マーチンゲール法の255単位・1,023単位の約2倍です。</li>
+<li><span class="fq">マーチンゲール法より有利？</span><br>有利ではありません。勝ちで終わったときの平均利益は約2倍ですが、同じ資金なら破綻の確率も約2倍で、期待値は平均の賭け総額の−2.70%のままです。</li>
+<li><span class="fq">何連敗まで耐えられる？</span><br>資金1,000単位なら、8連敗までは続けられます（9回目の511単位が払えず、そこで続けられなくなります）。8連敗は約207回に1回ですが、100サイクル続けると、約38%の確率で一度は破綻します。</li>
+</ul>
+
+<h2 id="h-end">まとめ</h2>
+<figure class="tiles neu"><div class="tl"><p class="tn">+n単位</p><p class="tt">n回目に初めて勝ったときの利益</p></div><div class="tl"><p class="tn">502単位</p><p class="tt">8回分の必要資金</p></div><div class="tl"><p class="tn">−2.70%</p><p class="tt">平均の賭け総額に対する期待値</p></div><figcaption>※ヨーロピアンルーレットの赤黒</figcaption></figure>
+<ul>
+<li>n回目に勝つとn単位の利益で、マーチンゲール法の1単位より大きくなります。</li>
+<li>必要資金は約2倍で、同じ資金での破綻確率も約2倍です。</li>
+<li>期待値は、賭け方に関係なく平均の賭け総額の−2.70%です。</li>
+</ul>
+<p>次の1アクションは、同じ見方でほかの賭け方を比べることです。<a href="/betting/martingale">マーチンゲール法</a>のシミュレーターや、<a href="/betting/hasan">破産確率の計算機</a>で確かめられます。</p>
+
+<div class="related">
+  <b>ベッティングシステム検証室</b><br>
+  <a href="/betting/">検証室トップ</a>
+  <a href="/betting/martingale">マーチンゲール法</a>
+  <a href="/betting/grand-martingale">グランマーチンゲール法の必要資金</a>
+  <a href="/betting/1326">1-3-2-6法</a>
+  <a href="/betting/labouchere">ラブシェール法の必要資金</a>
+  <a href="/betting/baccarat">バカラの確率</a>
+  <a href="/betting/roulette-edge">ルーレットの控除率</a>
+  <a href="/betting/craps">クラップスの確率</a>
+  <a href="/betting/roulette-straight">ルーレットの数字1点賭け</a>
+  <a href="/betting/three-card-poker">スリーカードポーカー</a>
+  <a href="/betting/sic-bo">シックボーの確率</a>
+  <a href="/betting/casino-war">カジノウォーの確率</a>
+  <a href="/betting/video-poker">ビデオポーカーの還元率</a>
+  <a href="/betting/blackjack-edge">ブラックジャックのルール別控除率</a>
+  <a href="/betting/keno">キノ（ケノ）の確率と還元率</a>
+  <a href="/betting/big-six">ビッグシックスの確率と控除率</a>
+  <a href="/betting/let-it-ride">レットイットライドの確率と控除率</a>
+  <a href="/betting/deuces-wild">デューシズワイルドの還元率</a>
+  <a href="/betting/caribbean-stud">カリビアンスタッドの控除率</a>
+  <a href="/betting/blackjack-side-bets">21+3・パーフェクトペアの控除率</a>
+  <a href="/betting/joker-poker">ジョーカーポーカーの還元率</a>
+  <a href="/betting/casino-holdem">カジノホールデムの控除率</a>
+  <a href="/betting/pai-gow-poker">パイゴウポーカーの控除率</a>
+  <a href="/betting/dragon-tiger">ドラゴンタイガーの控除率</a>
+  <a href="/betting/baccarat-side-bets">バカラのサイドベットの控除率</a>
+  <a href="/betting/mississippi-stud">ミシシッピスタッドの控除率</a>
+  <a href="/betting/ultimate-texas-holdem">ウルティメットテキサスホールデムの控除率</a>
+  <a href="/betting/crazy-4-poker">クレイジー4ポーカーの控除率</a>
+  <a href="/betting/trente-et-quarante">トラント・エ・カラントの控除率</a>
+  <a href="/betting/red-dog">レッドドッグの控除率</a>
+  <a href="/betting/andar-bahar">アンダルバハールの控除率</a>
+  <a href="/betting/teen-patti">ティーンパッティの役の確率</a>
+  <a href="/betting/chinchiro">チンチロの役の確率と親子の期待値</a>
+  <a href="/betting/loto">ロト6・ロト7・ミニロトの当せん確率</a>
+  <a href="/betting/numbers">ナンバーズ3・4の当せん確率と期待値</a>
+  <a href="/betting/grand-martingale">グランマーチンゲール法の必要資金</a>
+  <a href="/betting/hasan">破産確率の計算機</a>
+  <a href="/betting/renpai">連敗確率の計算機</a>
+  <a href="/betting/kachikoshi">勝ち越し確率の計算機</a>
+  <a href="/edge/">還元率ランキング</a>
+</div>
+
+<!-- SL-TOOLS-NAV v1 -->
+<nav class="sl-tools" aria-label="勝負ラボのツール">
+  <p class="sl-tools__lead">勝負ラボのツール</p>
+  <ul class="sl-tools__list">
+  <li><a href="https://shoubu-lab.com/" data-sl="gto"><span class="sl-tools__t">GTO Coach</span><span class="sl-tools__d">ポーカーの正解手を全ストリートで練習</span></a></li>
+  <li><a href="https://rule.shoubu-lab.com/" data-sl="rules"><span class="sl-tools__t">ポーカー ルール入門</span><span class="sl-tools__d">役・進行・用語をゼロから対人デビューまで</span></a></li>
+  <li><a href="https://bj.shoubu-lab.com/" data-sl="bj"><span class="sl-tools__t">ブラックジャック</span><span class="sl-tools__d">ベーシックストラテジー＆カウンティング</span></a></li>
+  <li><span class="sl-tools__cur" aria-current="page"><span class="sl-tools__t">ベッティングシステム</span><span class="sl-tools__d">マーチンゲール法ほか5法の破綻を実測（いまここ）</span></span></li>
+  <li><a href="https://shoubu-lab.com/edge/" data-sl="edge"><span class="sl-tools__t">還元率ランキング</span><span class="sl-tools__d">控除率・期待値・ケリー基準の計算機</span></a></li>
+  <li><a href="https://shoubu-lab.com/koei/" data-sl="koei"><span class="sl-tools__t">公営競技の資金管理</span><span class="sl-tools__d">競馬・競艇で同じ手法を検証する</span></a></li>
+  <li><a href="https://shoubu-lab.com/hall/" data-sl="hall"><span class="sl-tools__t">ホールデータラボ</span><span class="sl-tools__d">城南8店の実測値と、外れた検証記録</span></a></li>
+  </ul>
+</nav>
+<script>
+/* SL-TOOLS-NAV v1: ツール間の回遊をGA4に送る */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('.sl-tools a[data-sl]'):null;
+  if(!a||typeof window.gtag!=='function')return;
+  window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
+},true);
+</script>
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<footer>
+  <div>公開：<time datetime="2026-12-29">2026年12月29日</time>　最終更新：<time datetime="2026-12-29">2026年12月29日</time></div>
+  <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
+  <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
+  <div>
+    <a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a>
+  </div>
+</footer>
+
+</div>
+<script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" data-tabular="0" defer></script><!-- /wp7:v1 --></body>
+</html>
