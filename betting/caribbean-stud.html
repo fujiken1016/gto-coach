@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="勝負ラボ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算","description":"カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/caribbean-stud","inLanguage":"ja","datePublished":"2026-12-02T05:00:00+09:00","dateModified":"2026-12-13T23:30:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"カリビアンスタッドポーカーの控除率5.22%｜降りる・レイズを全数で計算","description":"カリビアンスタッドポーカーの控除率と、降りる・レイズの境目を、配られた5枚×ディーラーの見せ札の全数で厳密に計算。最適に打っても5.22%、1,000ハンド後に合計がプラスは22.3%。現金は扱いません。","mainEntityOfPage":"https://shoubu-lab.com/betting/caribbean-stud","inLanguage":"ja","datePublished":"2026-12-02T05:00:00+09:00","dateModified":"2026-12-29T01:00:00+09:00","author":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"},"publisher":{"@type":"Organization","name":"勝負ラボ（Shoubu Lab）","url":"https://shoubu-lab.com/about"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"勝負ラボ","item":"https://shoubu-lab.com/"},{"@type":"ListItem","position":2,"name":"ベッティングシステム検証室","item":"https://shoubu-lab.com/betting/"},{"@type":"ListItem","position":3,"name":"カリビアンスタッドポーカーの控除率","item":"https://shoubu-lab.com/betting/caribbean-stud"}]}</script>
 <link rel="stylesheet" href="/betting/app.css">
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -102,7 +102,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ カリビアンスタッドポーカーの控除率</div>
 <h1>カリビアンスタッドポーカーの控除率は？最適に打っても5.22%、降りる手とレイズする手を全数で数えた</h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-13">2026年12月13日</time></dd></div><div><dt>検証方法</dt><dd>厳密解と別実装・乱数で突き合わせ</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-29">2026年12月29日</time></dd></div><div><dt>検証方法</dt><dd>厳密解と別実装・乱数で突き合わせ</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
 <figure class="eye"><img src="/betting/img/cs-1024.webp" srcset="/betting/img/cs-640.webp 640w, /betting/img/cs-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="AI生成の画像（卓に積まれた無地のチップ）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
@@ -227,7 +227,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-how">計算方法と突合</h2>
 <p>方法Aは、全数の厳密計算です。配られた5枚（スート違いを同じとみなして134,459クラス）と、ディーラーの見せ札（47枚）の全組合せについて、ディーラーの残り4枚（163,185通り）を、整数で数えました。</p>
-<figure class="tiles "><div class="tl"><p class="tn">122,151,120</p><p class="tt">全数で数えた「手札×見せ札」の数（スート同値134,459クラス×47枚）</p></div><div class="tl"><p class="tn">1,407組</p><p class="tt">別実装で、ディーラーの163,185通りを直接数えて照合（不一致0）</p></div><div class="tl"><p class="tn">8億</p><p class="tt">乱数で回したハンドの数</p></div><figcaption>手札の全数・総当たりの別実装・乱数・公開されている数字の4つを突き合わせました。</figcaption></figure>
+<figure class="tiles "><div class="tl"><p class="tn">6,319,573</p><p class="tt">全数で数えた「手札×見せ札」の数（スート同値134,459クラス×47枚）</p></div><div class="tl"><p class="tn">1,407組</p><p class="tt">別実装で、ディーラーの163,185通りを直接数えて照合（不一致0）</p></div><div class="tl"><p class="tn">8億</p><p class="tt">乱数で回したハンドの数</p></div><figcaption>手札の全数・総当たりの別実装・乱数・公開されている数字の4つを突き合わせました。</figcaption></figure>
 <ol>
 <li>方法Aは、ディーラーの5枚を「ランクの組（6,175通り）」に分けて、残りの札で作れる数を掛け算で出します。フラッシュは、スートごとに別に数え、ストレート・ストレートフラッシュは、ランクの並びから判定します。</li>
 <li>各（手札クラス×見せ札）で、レイズの期待値を整数で計算し、降りる（−1）より大きければレイズします。同値になった場面は、0件でした。</li>
@@ -359,7 +359,7 @@ document.addEventListener('click',function(e){
   window.gtag('event','tool_nav_click',{tool:a.getAttribute('data-sl'),from_host:location.hostname,link_url:a.href});
 },true);
 </script>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月13日</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。運営者が計算・集計・測定した数字は、そう分かるように書いています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月29日（全数で数えた組数の表記を訂正）</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
