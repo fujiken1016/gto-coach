@@ -100,7 +100,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <div class="crumb"><a href="/">勝負ラボ</a> ／ <a href="/betting/">ベッティングシステム検証室</a> ／ チンチロの役の確率</div>
 <h1>チンチロの役の確率：1投で目なしは50%、3投まで振れば12.5%</h1>
-<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-15">2026年12月15日</time></dd></div><div><dt>検証方法</dt><dd>全数（216通り・分数）＋別実装（numpy乱数2億）・外部3ページの記述と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
+<aside class="gm-meta" data-gm="1" aria-label="最終更新と検証方法"><dl><div><dt>最終更新</dt><dd><time datetime="2026-12-29">2026年12月29日</time></dd></div><div><dt>検証方法</dt><dd>全数（216通り・分数）＋別実装（numpy乱数2億）・外部3ページの記述と照合</dd></div></dl><p class="gm-go"><a href="/betting/house-edge">ゲーム別 ハウスエッジ一覧</a><a href="/betting/#calc">確率の計算機一覧</a></p></aside>
 <figure class="eye"><img src="/betting/img/dice-1024.webp" srcset="/betting/img/dice-640.webp 640w, /betting/img/dice-1024.webp 1024w" sizes="(max-width:720px) 100vw, 720px" width="1024" height="539" alt="転がるサイコロのイメージ（AI生成のイラスト）" fetchpriority="high"></figure>
 <div class="notice">
 <b>このページについて</b>：確率の計算を確かめるための学習用の解説です。
@@ -132,7 +132,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 <ul>
 <li>1回の勝負で、最大3投まで振れます。役か目が出たら、そこで止めます。</li>
 <li>3投で出なければ「目なし」で負けです。</li>
-<li>親がアラシ・シゴロ・6の目を出したら、親の勝ちです。1の目・ヒフミ・目なしなら、親の負けです。</li>
+<li>親がピンゾロ・アラシ・シゴロ・6の目を出したら、親の勝ちです。1の目・ヒフミ・目なしなら、親の負けです。</li>
 <li>親が2〜5の目なら、子が振ります。目の大きいほうが勝ち、同じなら引き分けです。</li>
 </ul>
 <div class="tablebox fit txt wrap1"><table><caption>※この記事の数え方。サイコロ3個の目の組合せは、6×6×6＝216通り（目の順番を区別する）</caption><thead><tr><th scope="col">役</th><th scope="col">出目</th><th scope="col">1投の確率</th></tr></thead><tbody><tr><th scope="row">ピンゾロ</th><td>1・1・1</td><td>0.46%</td></tr><tr><th scope="row">アラシ</th><td>2〜6のゾロ</td><td>2.31%</td></tr><tr><th scope="row">シゴロ</th><td>4・5・6</td><td>2.78%</td></tr><tr><th scope="row">目</th><td>2個同じ＋1個</td><td>41.67%</td></tr><tr><th scope="row">目なし</th><td>上のどれでもない</td><td>50.00%</td></tr><tr><th scope="row">ヒフミ</th><td>1・2・3</td><td>2.78%</td></tr></tbody></table></div>
@@ -162,7 +162,7 @@ h2,h3,caption,figcaption,label,li,.sl-tools__t,.sl-tools__d,.sl-tools__lead,.bac
 
 <h2 id="h-parent">親の結果と、子の勝つ確率</h2>
 <p><b>親は、3投まで振って、21.9%で即勝ち、29.5%で即負けです。</b>子が振るのは、残りの48.6%（親が2〜5の目）のときだけです。</p>
-<figure class="fg"><div class="bg2"><p class="bn2">親が即勝ち（アラシ・シゴロ・6の目）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:21.88%"></i></span><span class="bv2">21.88%</span></div></div><div class="bg2"><p class="bn2">親が即負け（1の目・ヒフミ・目なし）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:29.51%"></i></span><span class="bv2">29.51%</span></div></div><div class="bg2"><p class="bn2">子が振る（親が2〜5の目）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:48.61%"></i></span><span class="bv2">48.61%</span></div></div><figcaption>※全数の値。親は3投まで振る</figcaption></figure>
+<figure class="fg"><div class="bg2"><p class="bn2">親が即勝ち（ピンゾロ・アラシ・シゴロ・6の目）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:21.88%"></i></span><span class="bv2">21.88%</span></div></div><div class="bg2"><p class="bn2">親が即負け（1の目・ヒフミ・目なし）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:29.51%"></i></span><span class="bv2">29.51%</span></div></div><div class="bg2"><p class="bn2">子が振る（親が2〜5の目）</p><div class="br2"><span class="bl2">確率</span><span class="bt2x"><i style="width:48.61%"></i></span><span class="bv2">48.61%</span></div></div><figcaption>※全数の値。親は3投まで振る</figcaption></figure>
 <p>親が2〜5の目を出したあと、子が勝つ確率は、親の目で大きく変わります。</p>
 <div class="tablebox fit cmp kv"><table style="min-width:0"><caption>※親が2〜5の目を出したときの、子1人の勝ち・引き分け・負けの確率（子も3投まで）</caption><thead><tr><th scope="col">親の目</th><th scope="col">子が勝つ（%）</th><th scope="col">引き分け（%）</th><th scope="col">子が負ける（%）</th></tr></thead><tbody><tr><th scope="row">2の目</th><td data-label="子が勝つ（%）">58.33</td><td data-label="引き分け（%）">12.15</td><td data-label="子が負ける（%）">29.51</td></tr><tr><th scope="row">3の目</th><td data-label="子が勝つ（%）">46.18</td><td data-label="引き分け（%）">12.15</td><td data-label="子が負ける（%）">41.67</td></tr><tr><th scope="row">4の目</th><td data-label="子が勝つ（%）">34.03</td><td data-label="引き分け（%）">12.15</td><td data-label="子が負ける（%）">53.82</td></tr><tr><th scope="row">5の目</th><td data-label="子が勝つ（%）">21.88</td><td data-label="引き分け（%）">12.15</td><td data-label="子が負ける（%）">65.97</td></tr></tbody></table></div>
 <ul>
@@ -299,7 +299,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>数字や主張には、前提と計算の手順（または参照元）を本文に書き、読む人が自分で確かめられるようにしています。確認できなかった点は断定しません。</p><p style="margin:0 0 4px"><b>運営者：</b>勝負ラボ（Shoubu Lab）個人運営</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <footer>
-  <div>公開：<time datetime="2026-11-12">2026年11月12日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></div>
+  <div>公開：<time datetime="2026-11-12">2026年11月12日</time>　最終更新：<time datetime="2026-12-29">2026年12月29日</time></div>
   <div>© 2026 勝負ラボ（Shoubu Lab）個人運営 — 本サイトは確率と期待値の学習ツールであり、賭博行為を推奨・斡旋するものではありません。</div>
   <div><b>現金・賭け金・賞金・ポイント等を一切扱わず、換金・出金の仕組みもありません。</b></div>
   <div>
